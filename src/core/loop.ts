@@ -6,7 +6,7 @@ import { updateGrillSlot, grillTap, updateSteakCounterSlot } from "../stations/g
 import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
 import { useStock, stockHas } from "../game/stock";
 import { updateFountain } from "../stations/fountain";
-import { spawnCustomer, autoServe } from "../game/customers";
+import { spawnCustomer, autoServe, customerMood, customerFaceSvg } from "../game/customers";
 import { updateCombo, floatText } from "../game/economy";
 import { endService } from "../ui/screens";
 
@@ -69,7 +69,15 @@ export function tick(dt){
     const el=$('#cust-'+c.id);
     if(el){ const p=clamp(c.patience/c.maxP,0,1), bar=el.querySelector('.patience');
       bar.style.transform='scaleX('+p+')';
-      bar.style.background=p>.5?'var(--green)':p>.25?'var(--yellow)':'var(--red)'; }
+      bar.style.background=p>.5?'var(--green)':p>.25?'var(--yellow)':'var(--red)';
+      // urgent state when about to leave (pulse + red glow) — toggle only on change
+      el.classList.toggle('urgent', p<0.25);
+      // micro-expression: re-render face only when the mood threshold changes
+      const m=customerMood(p);
+      if(m!==c.mood){ c.mood=m; const face=el.querySelector('.face');
+        if(face){ face.innerHTML=customerFaceSvg(c,m);
+          face.classList.remove('pop'); void face.offsetWidth; face.classList.add('pop'); } }
+    }
     if(c.patience<=0){ S.lost++;
       if(el){ el.classList.add('leaving'); floatText(el,'😡','var(--red)'); setTimeout(()=>el.remove(),400); }
       S.customers.splice(i,1);

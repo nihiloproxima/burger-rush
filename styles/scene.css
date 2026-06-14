@@ -48,9 +48,16 @@
     background:linear-gradient(180deg,var(--hair,#5a3d28),color-mix(in srgb,var(--hair,#5a3d28) 70%,#000));z-index:2;
     box-shadow:inset 0 2px 2px rgba(255,255,255,.18)}
   .body .head .hair::after{content:"";position:absolute;left:6px;top:5px;width:10px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}
-  /* the expressive face emoji */
-  .body .head .face{position:absolute;inset:0;top:6px;display:flex;align-items:center;justify-content:center;font-size:19px;z-index:3}
-  .patience{position:absolute;bottom:-9px;left:6px;right:6px;height:7px;border-radius:5px;background:var(--green);transform-origin:left;
+  /* the expressive face — now a drawn SVG cartoon */
+  .body .head .face{position:absolute;inset:0;top:6px;display:flex;align-items:center;justify-content:center;z-index:3}
+  .body .head .face svg{display:block;width:88%;height:88%;overflow:visible}
+  /* micro-expression pop: quick scale bounce when the mood changes */
+  .body .head .face.pop{animation:facePop .32s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes facePop{0%{transform:scale(.8)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
+  /* patience gauge: track behind + coloured fill (.patience) the loop scaleX's */
+  .ptrack{position:absolute;bottom:-9px;left:6px;right:6px;height:7px;border-radius:5px;z-index:0;
+    background:rgba(40,24,10,.34);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+  .patience{position:absolute;bottom:-9px;left:6px;right:6px;height:7px;border-radius:5px;background:var(--green);transform-origin:left;z-index:1;
     box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.2)}
 
   #pass{flex:0 0 auto;min-height:62px;display:flex;align-items:center;gap:9px;padding:8px 12px;overflow-x:auto;touch-action:pan-x;z-index:3;
@@ -119,7 +126,7 @@
   .cust .bubble{padding:11px 10px 10px;border-radius:18px;min-width:82px;gap:7px}
   .cust .tkt{width:50px;height:50px;border-radius:14px;font-size:27px}
   .cust .tkt.ok::after{width:19px;height:19px;font-size:13px}
-  .cust .patience{height:8px;bottom:-11px;left:8px;right:8px}
+  .cust .patience,.cust .ptrack{height:8px;bottom:-11px;left:8px;right:8px}
   .cust .badge{font-size:21px;top:-24px}
   .cust .marks{font-size:13px}
 
@@ -248,6 +255,28 @@
       inset 0 -4px 8px rgba(0,0,0,.30),
       0 8px 18px rgba(0,0,0,.42),        /* ombre portée du comptoir sur la cuisine */
       0 2px 4px rgba(0,0,0,.30) !important}
+
+  /* ============================================================
+     PATIENCE GAUGE — "temps avant de partir" (plein = beaucoup de temps)
+     + état URGENT quand le client est sur le départ
+     ============================================================ */
+  /* petite horloge au départ de la jauge pour la lire comme un minuteur */
+  .cust .ptrack::before{content:"⏱";position:absolute;left:-15px;top:50%;transform:translateY(-50%);
+    font-size:12px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+  /* quand le client est sur le point de partir : pulsation de la jauge + halo rouge + tremblement léger */
+  .cust.urgent .patience{animation:patPulse .6s ease-in-out infinite}
+  @keyframes patPulse{0%,100%{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 0 0 rgba(232,69,60,.0)}
+    50%{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 8px 2px rgba(232,69,60,.85)}}
+  .cust.urgent .body{animation:urgentShake .5s ease-in-out infinite}
+  .cust.urgent .head{filter:drop-shadow(0 0 6px rgba(232,69,60,.55))}
+  @keyframes urgentShake{0%,100%{transform:translateX(0) rotate(0)}
+    25%{transform:translateX(-2px) rotate(-1.5deg)}
+    75%{transform:translateX(2px) rotate(1.5deg)}}
+  /* halo rouge global discret derrière le client pressé */
+  .cust.urgent::after{content:"";position:absolute;left:50%;top:30%;width:96px;height:96px;transform:translateX(-50%);
+    border-radius:50%;z-index:-1;pointer-events:none;
+    background:radial-gradient(circle,rgba(232,69,60,.35),transparent 70%);animation:urgentGlow .6s ease-in-out infinite}
+  @keyframes urgentGlow{0%,100%{opacity:.4}50%{opacity:.9}}
 
   /* --- LAYER 3 : PLAN DE TRAVAIL INOX (la cuisine repose sur l'inox brossé) --- */
   /* (cf. kitchen.css pour le worktop ; ici on assure la bonne séparation visuelle) */

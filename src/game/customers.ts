@@ -9,8 +9,88 @@ import { repLevel } from "../core/save";
 import { showBanner, updateStars, buildDecor } from "../ui/screens";
 import { updateCounterSlot } from "../stations/fryer";
 
-const FACES=['🙂','😀','😋','😎','🤓','😊','🥳','🤠','😐','🧐','😄','🙃'];
 const BODY_COLORS=[['#6ab0e8','#4a90d0'],['#e88fb0','#d06a90'],['#8fd99a','#5fb877'],['#f3c66b','#e0a23a'],['#b89ae8','#9a72d0'],['#7ad0c8','#4aaaa0']];
+
+// ===================================================================
+//  DRAWN CARTOON FACES (replace emoji)  — variety from c.id, expression from mood
+// ===================================================================
+// small deterministic palettes; chosen look is stored on c.look at spawn so
+// re-rendering for a mood change keeps the SAME character (only expression changes).
+const SKINS=['#ffe0bd','#f1c27d','#e0ac69','#c68642','#8d5524','#ffdbac'];
+const EYE_STYLES=['round','oval','wide'];       // pupil/eye shaping
+const MOUTH_STYLES=[0,1];                        // subtle mouth-line variants
+const HAIR_HUES=[28,42,200,330,275,12,60];       // a few hair colours
+
+export function pickLook(id){
+  const i=Math.abs(id);
+  return {
+    skin:SKINS[i%SKINS.length],
+    eye:EYE_STYLES[(i*3)%EYE_STYLES.length],
+    mouth:MOUTH_STYLES[(i*5)%MOUTH_STYLES.length],
+    hairHue:HAIR_HUES[(i*7)%HAIR_HUES.length],
+  };
+}
+
+// mood from patience ratio p (0..1). 0 happy → 3 angry.
+export function customerMood(p){
+  if(p>0.6) return 0;
+  if(p>0.35) return 1;
+  if(p>0.15) return 2;
+  return 3;
+}
+
+// returns an inline SVG cartoon face. viewBox 0..56, fills the .face box.
+export function customerFaceSvg(c,mood){
+  const look=(c&&c.look)||pickLook((c&&c.id)||0);
+  const skin=look.skin;
+  // eye geometry per style
+  const eye=look.eye;
+  const erx = eye==='wide'?6.2:eye==='oval'?4.4:5.2;
+  const ery = eye==='oval'?5.6:eye==='wide'?4.4:5.2;
+  // per-mood deltas
+  // mood 0 happy, 1 neutral, 2 worried, 3 angry
+  const eyeScaleY = mood===3?0.62 : mood===2?0.82 : mood===0?1.08 : 1;
+  const pupY = mood===3?1.2 : mood===2?-0.6 : 0;
+  const ery2 = ery*eyeScaleY;
+  // brows
+  let browL, browR;
+  if(mood===0){ browL='M14 16 Q19 13 24 16'; browR='M32 16 Q37 13 42 16'; }
+  else if(mood===1){ browL='M14 17 L24 17'; browR='M32 17 L42 17'; }
+  else if(mood===2){ browL='M14 14 Q19 18 24 17'; browR='M32 17 Q37 18 42 14'; } // up-inner
+  else { browL='M14 18 Q19 14 24 16'; browR='M32 16 Q37 14 42 18'; }            // down-inner furrow
+  // mouth
+  let mouth;
+  if(mood===0){ // open smile
+    mouth = look.mouth===0
+      ? '<path d="M20 36 Q28 46 36 36 Q28 40 20 36Z" fill="#b5403a"/><path d="M22 37 Q28 40 34 37" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+      : '<path d="M21 36 Q28 44 35 36" stroke="#7a3530" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  } else if(mood===1){ mouth='<path d="M22 38 Q28 40 34 38" stroke="#7a3530" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; }
+  else if(mood===2){ mouth='<path d="M22 40 Q28 36 34 40" stroke="#7a3530" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; }
+  else { mouth='<path d="M21 41 Q28 35 35 41" stroke="#7a3530" stroke-width="2.8" fill="none" stroke-linecap="round"/>'; }
+  // pupils: shrink when angry/worried
+  const pr = mood>=2?1.7:2.2;
+  const pupil=(cx,cy)=>`<circle cx="${cx}" cy="${cy+pupY}" r="${pr}" fill="#23303a"/><circle cx="${cx-0.9}" cy="${cy+pupY-0.9}" r="0.8" fill="#fff"/>`;
+  // an eye (sclera + pupil)
+  const eyeEl=(cx,cy)=>`<ellipse cx="${cx}" cy="${cy}" rx="${erx}" ry="${ery2}" fill="#fff" stroke="#d9cbb8" stroke-width="0.7"/>${pupil(cx,cy)}`;
+  const lx=19, rx=37, ey=24;
+  // extras: sweat drop (worried), anger mark (angry)
+  const sweat = mood===2?'<path d="M44 20 Q47 26 44 28 Q41 26 44 20Z" fill="#7fd0ff" opacity=".9"/>':'';
+  const anger = mood===3?'<g stroke="#e23b2e" stroke-width="2" stroke-linecap="round"><path d="M42 9 L48 13"/><path d="M48 9 L42 13"/><path d="M45 7 L45 15"/></g>':'';
+  const nose = `<path d="M27 26 Q26 31 28 32" stroke="${shade(skin,-22)}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  const cheeks = mood===0?`<circle cx="14" cy="33" r="3.4" fill="#ff9a9a" opacity=".45"/><circle cx="42" cy="33" r="3.4" fill="#ff9a9a" opacity=".45"/>`:'';
+  return `<svg viewBox="0 0 56 56" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden="true">`
+    +`<path d="${browL}" stroke="${shade(skin,-40)}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    +`<path d="${browR}" stroke="${shade(skin,-40)}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    +eyeEl(lx,ey)+eyeEl(rx,ey)+nose+cheeks+mouth+sweat+anger
+    +`</svg>`;
+}
+// darken/lighten a hex colour by amt (-100..100)
+function shade(hex,amt){
+  const m=/^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+  if(!m) return hex;
+  const f=(h)=>{ let v=parseInt(h,16)+Math.round(255*amt/100); v=Math.max(0,Math.min(255,v)); return v.toString(16).padStart(2,'0'); };
+  return '#'+f(m[1])+f(m[2])+f(m[3]);
+}
 
 // ===================================================================
 //  PASS chips
@@ -63,7 +143,8 @@ export function spawnCustomer(){
   const c={id:++S.cid,order,value,type,
     filledB:order.burgers.map(()=>false), filledF:0, filledS:0,
     maxP:patienceMax()*pmul,patience:patienceMax()*pmul,
-    face:FACES[Math.floor(Math.random()*FACES.length)],col};
+    look:null,mood:0,col};
+  c.look=pickLook(c.id); c.mood=0;
   S.customers.push(c);
   const hint=$('#emptyHint'); if(hint)hint.style.display='none';
   const el=document.createElement('div'); el.className='cust'+(type!=='normal'?' '+type:''); el.id='cust-'+c.id;
@@ -75,9 +156,9 @@ export function spawnCustomer(){
   const badge = type!=='normal'?`<div class="badge">${TYPE_BADGE[type]}</div>`:'';
   // friendly cartoon avatar: head (skin + hair + face), shoulders/torso, patience bar.
   // NOTE: keep classes .bubble .tkt .body .head .patience .badge — other code relies on them.
-  const hairHue=(c.id*47)%360;
+  const hairHue=c.look.hairHue;
   el.innerHTML=`<div class="bubble">${tickets}</div>
-    <div class="body" style="--bc:${c.col[0]};--bc2:${c.col[1]};--hair:hsl(${hairHue} 38% 32%)">${badge}<div class="collar"></div><div class="head"><div class="hair"></div><div class="face">${c.face}</div></div><div class="patience"></div></div>`;
+    <div class="body" style="--bc:${c.col[0]};--bc2:${c.col[1]};--hair:hsl(${hairHue} 38% 32%);--skin:${c.look.skin}">${badge}<div class="collar"></div><div class="head"><div class="hair"></div><div class="face">${customerFaceSvg(c,0)}</div></div><i class="ptrack"></i><div class="patience"></div></div>`;
   $('#clients').appendChild(el);
 }
 export function deliverBurger(c,comp,consume){
@@ -157,7 +238,8 @@ export function serve(c){
   updateCombo(); checkGoals();
   sfx.serve(); if(S.combo>1) sfx.combo(S.combo);
   const el=$('#cust-'+c.id);
-  if(el){ el.classList.add('served');
+  if(el){ el.classList.add('served'); el.classList.remove('urgent');
+    c.mood=0; const f=el.querySelector('.face'); if(f) f.innerHTML=customerFaceSvg(c,0);   // big happy face on serve
     burstParticles(el, S.combo>1?'⭐':'💰', 6+Math.min(8,S.combo));
     dropCoin(el,total,tip); }
   setTimeout(()=>el&&el.remove(),450);
