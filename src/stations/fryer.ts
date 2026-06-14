@@ -11,8 +11,8 @@ export function buildFryer(){
   st.innerHTML=`<div class="shead">🍟 Friteuse <span class="stk" id="stk-fries" style="display:none"></span>
       <span class="cap" id="cap-fryer"></span><button class="power" id="fryPower">éteinte</button></div>
     <div class="fryrow">
-      <div class="rawbin" id="rawFriesBin" title="glisse des frites crues dans le panier">${ICONS.friesRaw}<span>crues</span></div>
-      <div class="slots fbaskets" id="fryerSlots" data-drop="fryer"></div>
+      <div class="rawbin" id="rawFriesBin" title="glisse des frites crues dans le panier"><span class="binShine" aria-hidden="true"></span><span class="rawHeap">${ICONS.friesRaw}${ICONS.friesRaw}${ICONS.friesRaw}</span><span>crues</span></div>
+      <div class="vat" aria-hidden="false"><span class="oilSurface" aria-hidden="true"></span><div class="slots fbaskets" id="fryerSlots" data-drop="fryer"></div></div>
     </div>
     <div class="cwrap"><span class="clabel">comptoir</span><div class="slots cslots" id="friesCounter"></div></div>`;
   $('#cap-fryer').textContent='x'+G.up.fryer;

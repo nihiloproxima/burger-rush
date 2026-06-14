@@ -1,7 +1,7 @@
 import { getS } from "../core/state";
 import { $ } from "../core/util";
 import { FLAVORS } from "../config/data";
-import { drinkSvg, cupSvg, lidSvg } from "../assets/icons";
+import { drinkSvg, cupSvg, lidSvg, cupStackSvg, lidStackSvg } from "../assets/icons";
 import { unlockedFlavors } from "../game/economy";
 import { useStock, flashStock, stockHas } from "../game/stock";
 import { sfx } from "../audio/audio";
@@ -14,10 +14,14 @@ export function buildFountain(){
   $('#fountain').innerHTML=
    `<div class="fountTop">
       <div class="srcs">
-        <div class="cupSrc" id="cupSrc" title="glisse un gobelet sous la machine">${cupSvg()}<span>gobelets</span></div>
-        <div class="lidSrc" id="lidSrc" title="glisse un chapeau sur la boisson">${lidSvg()}<span>chapeaux</span></div>
+        <div class="cupSrc" id="cupSrc" title="glisse un gobelet sous la machine"><span class="srcStack">${cupStackSvg()}</span><span>gobelets</span></div>
+        <div class="lidSrc" id="lidSrc" title="glisse un chapeau sur la boisson"><span class="srcStack">${lidStackSvg()}</span><span>chapeaux</span></div>
       </div>
-      <div class="spouts">${spouts}</div>
+      <div class="dispenser">
+        <div class="dispTop" aria-hidden="true"><span class="dispBrand">SODA</span></div>
+        <div class="spouts">${spouts}</div>
+        <span class="nozzle" aria-hidden="true"></span>
+      </div>
     </div>
     <div class="holder" id="cupHolder" data-drop="cupholder"></div>
     <div class="sauces" aria-hidden="true"><span class="bottle kup"></span><span class="bottle must"></span><span class="bottle mayo"></span></div>`;
