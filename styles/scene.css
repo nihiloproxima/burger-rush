@@ -17,19 +17,26 @@
   .cust.served .body{animation:happy .5s}
   @keyframes happy{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) scale(1.05)}}
   .cust.hover .bubble{box-shadow:0 0 0 3px var(--green),0 8px 16px rgba(0,0,0,.2)}
-  .bubble{background:linear-gradient(180deg,#ffffff,#eef1f5);border-radius:16px;padding:8px;position:relative;display:flex;gap:5px;flex-wrap:wrap;
-    justify-content:center;min-width:56px;overflow:visible;border:1px solid #e3e8ee;transition:box-shadow .12s;
+  .bubble{background:linear-gradient(180deg,#ffffff,#eef1f5);border-radius:16px;padding:9px 16px 9px 9px;position:relative;display:flex;gap:6px;flex-wrap:wrap;
+    justify-content:center;min-width:64px;overflow:visible;border:1px solid #e3e8ee;transition:box-shadow .12s;z-index:8;
     box-shadow:0 8px 18px rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.05),var(--inset-hi)}
   /* little "order" tab on the order card */
   .bubble::before{content:"COMMANDE";position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:7px;font-weight:900;letter-spacing:.6px;
     color:#fff;background:linear-gradient(180deg,#ff8a5b,#ef6a3c);padding:2px 8px;border-radius:999px;white-space:nowrap;
     box-shadow:0 2px 4px rgba(0,0,0,.22)}
   .bubble::after{content:"";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);border:8px solid transparent;border-top-color:#eef1f5;filter:drop-shadow(0 2px 1px rgba(0,0,0,.08))}
-  .tkt{width:36px;height:36px;border-radius:11px;position:relative;display:flex;align-items:center;justify-content:center;font-size:19px;
+  .tkt{width:42px;height:42px;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;font-size:22px;
     background:radial-gradient(circle at 50% 32%,#fff,#eef1f5);border:1px solid #e0e6ec;box-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(0,0,0,.1)}
+  /* burger ticket that lists extra ingredients grows to fit a chip row underneath */
+  .tkt.hasTops{flex-direction:column;height:auto;min-height:42px;padding:3px 4px 4px;gap:2px}
   .tkt.ok{background:linear-gradient(180deg,#62d487,#39a85c);border-color:#2c8d49;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-  .tkt.ok::after{content:"✓";position:absolute;right:-5px;top:-6px;font-size:11px;color:#fff;background:#2c8d49;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.3)}
-  .marks{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:11px;line-height:1;white-space:nowrap;letter-spacing:-2px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+  .tkt.ok::after{content:"✓";position:absolute;right:-5px;top:-6px;font-size:11px;color:#fff;background:#2c8d49;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.3);z-index:2}
+  .marks{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:13px;line-height:1;white-space:nowrap;letter-spacing:-1px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+  /* legible row of requested extra-ingredient chips under the burger */
+  .tops{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:60px}
+  .tops .top{font-size:14px;line-height:1;width:18px;height:18px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+    background:radial-gradient(circle at 50% 35%,#fffdf6,#ffe9c9);border:1px solid #e7c98f;box-shadow:0 1px 2px rgba(0,0,0,.18),inset 0 1px 0 #fff}
+  .tkt.ok .tops .top{background:radial-gradient(circle at 50% 35%,#eafff0,#bdebcb);border-color:#7fc99a}
   /* torso / shirt — rounded shoulders so the customer reads as a person at the counter */
   .body{width:58px;height:50px;border-radius:28px 28px 11px 11px;position:relative;background:linear-gradient(180deg,var(--bc,#6ab0e8),var(--bc2,#4a90d0));
     box-shadow:0 6px 12px rgba(0,0,0,.24),inset 0 3px 0 rgba(255,255,255,.3),inset 0 -5px 9px rgba(0,0,0,.14)}
@@ -48,16 +55,48 @@
     background:linear-gradient(180deg,var(--hair,#5a3d28),color-mix(in srgb,var(--hair,#5a3d28) 70%,#000));z-index:2;
     box-shadow:inset 0 2px 2px rgba(255,255,255,.18)}
   .body .head .hair::after{content:"";position:absolute;left:6px;top:5px;width:10px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}
+  /* ---- HAIRSTYLES (deterministic per customer, c.look.hair → .hair-0..5) ----
+     shared dark shade used by the long/bun/ponytail masses */
+  .body .head .hair{--hair2:color-mix(in srgb,var(--hair,#5a3d28) 72%,#000)}
+  /* 0 — short / cropped: the default neat cap (slightly lower fringe) */
+  .body .head .hair.hair-0{height:19px;border-radius:50% 50% 46% 46%/64% 64% 36% 36%}
+  /* 1 — side part: parting line on the left, swept fringe */
+  .body .head .hair.hair-1{height:21px;
+    background:linear-gradient(105deg,var(--hair,#5a3d28) 0 38%,var(--hair2) 38% 41%,var(--hair,#5a3d28) 41%)}
+  /* 2 — spiky / short: jagged top edge via a conic/zig clip */
+  .body .head .hair.hair-2{height:18px;border-radius:34% 34% 44% 44%/40% 40% 40% 40%;
+    clip-path:polygon(0 38%,9% 4%,20% 34%,32% 0,44% 32%,56% 2%,68% 32%,80% 0,91% 34%,100% 40%,100% 100%,0 100%)}
+  /* 3 — long hair: cap + two strands framing the face down to the shoulders */
+  .body .head .hair.hair-3{height:22px;overflow:visible}
+  .body .head .hair.hair-3::before{content:"";position:absolute;top:8px;left:-3px;right:-3px;height:34px;z-index:-1;
+    border-radius:46% 46% 40% 40%/22% 22% 60% 60%;
+    background:linear-gradient(180deg,var(--hair,#5a3d28),var(--hair2));
+    -webkit-mask:radial-gradient(circle at 50% 0,transparent 0 42%,#000 43%);mask:radial-gradient(circle at 50% 0,transparent 0 42%,#000 43%)}
+  /* 4 — ponytail: tied tail sweeping off to the side */
+  .body .head .hair.hair-4{height:20px;overflow:visible}
+  .body .head .hair.hair-4::before{content:"";position:absolute;top:2px;right:-9px;width:14px;height:30px;z-index:-1;
+    border-radius:60% 40% 50% 50%/30% 30% 70% 70%;transform:rotate(14deg);
+    background:linear-gradient(160deg,var(--hair,#5a3d28),var(--hair2));
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.18)}
+  /* 5 — bun: rounded top-knot above the head */
+  .body .head .hair.hair-5{height:20px;overflow:visible}
+  .body .head .hair.hair-5::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;
+    background:radial-gradient(circle at 38% 32%,var(--hair,#5a3d28),var(--hair2));
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.2),0 1px 2px rgba(0,0,0,.25)}
   /* the expressive face — now a drawn SVG cartoon */
   .body .head .face{position:absolute;inset:0;top:6px;display:flex;align-items:center;justify-content:center;z-index:3}
   .body .head .face svg{display:block;width:88%;height:88%;overflow:visible}
   /* micro-expression pop: quick scale bounce when the mood changes */
   .body .head .face.pop{animation:facePop .32s cubic-bezier(.3,1.6,.5,1)}
   @keyframes facePop{0%{transform:scale(.8)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
-  /* patience gauge: depleting bar on the order card (.patience = coloured fill the loop scaleX's, .ptrack = track behind) */
-  .bubble .ptrack{position:absolute;bottom:-11px;left:4px;right:4px;height:9px;border-radius:6px;z-index:4;
+  /* patience gauge: VERTICAL bar on the right edge of the order card.
+     .patience = coloured fill the loop scaleY's (full at bottom = lots of time, depletes upward),
+     .ptrack = dark rounded track behind. ⏱ icon sits just above the bar. */
+  .bubble .ptrack{position:absolute;top:6px;bottom:6px;right:4px;width:10px;border-radius:6px;z-index:9;
     background:rgba(40,24,10,.38);box-shadow:inset 0 1px 2px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.5)}
-  .bubble .patience{position:absolute;bottom:-11px;left:4px;right:4px;height:9px;border-radius:6px;background:var(--green);transform-origin:left;z-index:5;
+  .bubble .ptrack::before{content:"⏱";position:absolute;left:50%;top:-13px;transform:translateX(-50%);
+    font-size:11px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+  .bubble .patience{position:absolute;top:6px;bottom:6px;right:4px;width:10px;border-radius:6px;background:var(--green);transform-origin:bottom;z-index:10;
     box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.25)}
 
   #pass{flex:0 0 auto;min-height:62px;display:flex;align-items:center;gap:9px;padding:8px 12px;overflow-x:auto;touch-action:pan-x;z-index:3;
@@ -123,12 +162,17 @@
   .cust .body .head .hair{height:31px}
   .cust .body .head .hair::after{left:9px;top:7px;width:15px;height:10px}
   .cust .body .head .face{top:9px;font-size:28px}
-  .cust .bubble{padding:11px 10px 10px;border-radius:18px;min-width:82px;gap:7px}
-  .cust .tkt{width:50px;height:50px;border-radius:14px;font-size:27px}
+  .cust .bubble{padding:12px 22px 12px 11px;border-radius:18px;min-width:90px;gap:8px}
+  .cust .tkt{width:54px;height:54px;border-radius:14px;font-size:30px}
+  .cust .tkt.hasTops{height:auto;min-height:54px;padding:4px 5px 5px;gap:3px}
   .cust .tkt.ok::after{width:19px;height:19px;font-size:13px}
-  .cust .patience,.cust .ptrack{height:8px;bottom:-11px;left:8px;right:8px}
+  /* vertical gauge on the right edge, full card height */
+  .cust .patience,.cust .ptrack{width:12px;top:8px;bottom:8px;right:6px;height:auto;left:auto}
+  .cust .ptrack::before{font-size:13px;top:-15px}
   .cust .badge{font-size:21px;top:-24px}
-  .cust .marks{font-size:13px}
+  .cust .marks{font-size:15px}
+  .cust .tops{max-width:80px;gap:3px}
+  .cust .tops .top{width:23px;height:23px;font-size:17px}
 
   /* ============================================================
      WARM-WOOD DINER — comptoir façon maquette-A
@@ -229,8 +273,10 @@
   .dr-frame1{left:7%;transform:rotate(-3deg)}
   .dr-frame2{right:7%;transform:rotate(3deg)}
 
-  /* clients toujours au-dessus de la salle + scrim de lisibilité derrière les bulles */
-  #clients{position:relative;z-index:2}
+  /* clients toujours au-dessus de la salle + scrim de lisibilité derrière les bulles.
+     z-index 6 : les CARTES de commande passent au-dessus de la vignette (#counterArea::after z4)
+     et du rebord (z5) pour rester nettes et jamais assombries/occultées. */
+  #clients{position:relative;z-index:6;padding-top:30px}
   /* scrim doux derrière la zone des clients pour que les bulles « COMMANDE » restent lisibles */
   #clients::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;z-index:-1;pointer-events:none;
     background:radial-gradient(120% 100% at 50% 0%, rgba(35,20,8,.34), transparent 72%)}
@@ -260,9 +306,7 @@
      PATIENCE GAUGE — "temps avant de partir" (plein = beaucoup de temps)
      + état URGENT quand le client est sur le départ
      ============================================================ */
-  /* petite horloge au départ de la jauge pour la lire comme un minuteur */
-  .cust .ptrack::before{content:"⏱";position:absolute;left:-15px;top:50%;transform:translateY(-50%);
-    font-size:12px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+  /* (la petite horloge ⏱ est posée au-dessus de la jauge verticale via .bubble .ptrack::before) */
   /* quand le client est sur le point de partir : pulsation de la jauge + halo rouge + tremblement léger */
   .cust.urgent .patience{animation:patPulse .6s ease-in-out infinite}
   @keyframes patPulse{0%,100%{box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 0 0 0 rgba(232,69,60,.0)}

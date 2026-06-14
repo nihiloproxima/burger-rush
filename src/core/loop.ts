@@ -68,7 +68,7 @@ export function tick(dt){
   for(let i=S.customers.length-1;i>=0;i--){ const c=S.customers[i]; c.patience-=dt;
     const el=$('#cust-'+c.id);
     if(el){ const p=clamp(c.patience/c.maxP,0,1), bar=el.querySelector('.patience');
-      bar.style.transform='scaleX('+p+')';
+      bar.style.transform='scaleY('+p+')';
       bar.style.background=p>.5?'var(--green)':p>.25?'var(--yellow)':'var(--red)';
       // urgent state when about to leave (pulse + red glow) — toggle only on change
       el.classList.toggle('urgent', p<0.25);

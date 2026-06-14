@@ -1,6 +1,7 @@
 import { getS, G, patienceMax } from "../core/state";
 import { $, clamp } from "../core/util";
 import { ICONS, compMarks, drinkSvg, OUT } from "../assets/icons";
+import { TOPPINGS } from "../config/data";
 import { COMBO_WINDOW } from "../config/defaults";
 import { orderValue, makeOrder, updateCombo, dropCoin, floatText, burstParticles, checkGoals, compEq } from "./economy";
 import { sfx } from "../audio/audio";
@@ -21,6 +22,8 @@ const EYE_STYLES=['round','oval','wide'];       // pupil/eye shaping
 const MOUTH_STYLES=[0,1];                        // subtle mouth-line variants
 const HAIR_HUES=[28,42,200,330,275,12,60];       // a few hair colours
 
+// number of distinct hairstyles (see .hair.hair-0..N in scene.css)
+const HAIRSTYLES=6; // 0 short, 1 side-part, 2 spiky, 3 long, 4 ponytail, 5 bun
 export function pickLook(id){
   const i=Math.abs(id);
   return {
@@ -28,6 +31,7 @@ export function pickLook(id){
     eye:EYE_STYLES[(i*3)%EYE_STYLES.length],
     mouth:MOUTH_STYLES[(i*5)%MOUTH_STYLES.length],
     hairHue:HAIR_HUES[(i*7)%HAIR_HUES.length],
+    hair:i%HAIRSTYLES,            // deterministic hairstyle from the customer id
   };
 }
 
@@ -127,6 +131,14 @@ export function pickType(){
   return 'normal';
 }
 const TYPE_BADGE={vip:'⭐',hurry:'⏰',big:'🛍️'};
+// row of legible topping chips for a burger (extra ingredients requested).
+// keeps the small overlaid .marks too (other CSS references it); this adds a clear,
+// readable row of labelled icons under the burger so the order is obvious.
+function toppingChips(b){
+  let row='';
+  TOPPINGS.forEach(t=>{ if(b&&b[t.k]) row+=`<span class="top" title="${t.name}">${t.ico}</span>`; });
+  return row?`<span class="tops">${row}</span>`:'';
+}
 export function spawnCustomer(){
   const S=getS();
   const type=pickType();
@@ -150,7 +162,7 @@ export function spawnCustomer(){
   const el=document.createElement('div'); el.className='cust'+(type!=='normal'?' '+type:''); el.id='cust-'+c.id;
   el.dataset.drop='cust'; el.dataset.cid=c.id;
   let tickets='';
-  order.burgers.forEach((b,i)=>{ tickets+=`<div class="tkt" data-b="${i}">${ICONS.burger}${compMarks(b)}</div>`; });
+  order.burgers.forEach((b,i)=>{ tickets+=`<div class="tkt${toppingChips(b)?' hasTops':''}" data-b="${i}">${ICONS.burger}${compMarks(b)}${toppingChips(b)}</div>`; });
   if(order.fries) tickets+=`<div class="tkt" data-k="fries">${ICONS.fries}</div>`;
   if(order.soda)  tickets+=`<div class="tkt" data-k="soda">${drinkSvg(order.soda)}</div>`;
   const badge = type!=='normal'?`<div class="badge">${TYPE_BADGE[type]}</div>`:'';
@@ -158,7 +170,7 @@ export function spawnCustomer(){
   // NOTE: keep classes .bubble .tkt .body .head .patience .badge — other code relies on them.
   const hairHue=c.look.hairHue;
   el.innerHTML=`<div class="bubble">${tickets}<i class="ptrack"></i><div class="patience"></div></div>
-    <div class="body" style="--bc:${c.col[0]};--bc2:${c.col[1]};--hair:hsl(${hairHue} 38% 32%);--skin:${c.look.skin}">${badge}<div class="collar"></div><div class="head"><div class="hair"></div><div class="face">${customerFaceSvg(c,0)}</div></div></div>`;
+    <div class="body" style="--bc:${c.col[0]};--bc2:${c.col[1]};--hair:hsl(${hairHue} 38% 32%);--skin:${c.look.skin}">${badge}<div class="collar"></div><div class="head"><div class="hair hair-${c.look.hair}"></div><div class="face">${customerFaceSvg(c,0)}</div></div></div>`;
   $('#clients').appendChild(el);
 }
 export function deliverBurger(c,comp,consume){
