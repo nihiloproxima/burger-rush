@@ -43,6 +43,25 @@ export function updateStars(){
 }
 export function buildDecor(){
   const d=$('#decor'); if(!d)return;
+  // --- arrière-plan « salle de resto » (purement décoratif, derrière les clients) ---
+  // injecté une seule fois dans #counterArea pour donner de la profondeur (mur + fenêtre + lampes + banquettes)
+  const ca=d.parentElement;
+  if(ca && !ca.querySelector('.diningRoom')){
+    const room=document.createElement('div');
+    room.className='diningRoom';
+    room.setAttribute('aria-hidden','true');
+    room.innerHTML=
+      '<div class="dr-window"><span class="dr-mullion"></span><span class="dr-sill"></span></div>'+
+      '<div class="dr-lamp dr-lamp1"></div>'+
+      '<div class="dr-lamp dr-lamp2"></div>'+
+      '<div class="dr-lamp dr-lamp3"></div>'+
+      '<div class="dr-booth dr-booth1"></div>'+
+      '<div class="dr-booth dr-booth2"></div>'+
+      '<div class="dr-frame dr-frame1"></div>'+
+      '<div class="dr-frame dr-frame2"></div>';
+    ca.insertBefore(room, ca.firstChild); // tout au fond
+  }
+  // --- déco murale qui grandit avec la réputation (inchangé) ---
   const n=stars(); let h='';
   const items=['🪴','🖼️','💡','🌿','🏆']; // déco qui s'ajoute avec la réputation
   for(let i=0;i<n;i++) h+=`<span style="left:${6+i*20}%">${items[i%items.length]}</span>`;
