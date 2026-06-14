@@ -54,6 +54,12 @@ export function updateGrillSlot(i){
     else { el.classList.add('ready'); bar.classList.remove('on'); } }
   else { em.innerHTML=ICONS.pattyBurnt; el.classList.add('burnt'); bar.classList.remove('on'); }
 }
+export function updateSteakCounterSlot(i){ const S=getS(); const el=$('#scount-'+i); if(!el)return; const has=S.steakCounter[i];
+  el.className='slot cslot scslot'+(has?' full ready':''); let em=el.querySelector('.em');
+  if(!has){ if(em)em.remove(); return; }
+  if(!em){ em=document.createElement('span'); em.className='em'; el.appendChild(em); }
+  em.innerHTML=ICONS.pattyCooked;
+}
 export function updateSideSlot(type,i){
   const S=getS();
   const el=$('#'+type+'-'+i); if(!el)return; const s=S[type][i];

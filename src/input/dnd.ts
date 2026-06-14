@@ -6,7 +6,7 @@ import { sfx } from "../audio/audio";
 import { stockHas, useStock, flashStock } from "../game/stock";
 import { updateGrillSlot } from "../stations/grill";
 import { updateMontagePlate } from "../stations/montage";
-import { updateFountain, placeCup, capCup } from "../stations/fountain";
+import { updateFountain } from "../stations/fountain";
 import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
 import { deliverBurger, deliverSide, deliverDrink, addChip, removeChip } from "../game/customers";
 
@@ -74,7 +74,6 @@ export function hoverHi(x,y){
     if(K==='steak'||K==='bun'||K==='cheese'||K==='salad'||K==='tomato'||K==='onion') valid = t.kind==='montage';
     else if(K==='rawsteak') valid = t.kind==='grillplate';
     else if(K==='burger') valid = (t.kind==='cust'||t.kind==='pass');
-    else if(K==='cup'||K==='lid') valid = t.kind==='cupholder';
     else if(K==='rawfries') valid = t.kind==='fryer';
     else if(K==='cookedfries') valid = t.kind==='frycounter';
     else if(K==='drink'||K==='fries') valid = (t.kind==='cust'||t.kind==='pass');  // servir OU stocker au passe
@@ -114,10 +113,6 @@ export function handleDrop(d,target){
     } else if(target&&target.kind==='pass'){
       if(d.source.type==='montage'){ addChip('burger',S.montage[d.source.i]); S.montage[d.source.i]=null; updateMontagePlate(d.source.i); }
     }
-  } else if(d.dragKind==='cup'){
-    if(target&&target.kind==='cupholder') placeCup();
-  } else if(d.dragKind==='lid'){
-    if(target&&target.kind==='cupholder'){ const cup=S.fount.cup; if(cup&&cup.state==='filled') capCup(); }
   } else if(d.dragKind==='drink'){
     if(target&&target.kind==='cust'){
       const c=S.customers.find(x=>x.id===target.cid);
@@ -155,5 +150,5 @@ export function consumeSide(src){
   if(!src) return;
   if(src.type==='pass') removeChip(src.id);
   else if(src.type==='fcount'){ S.fryCounter[src.i]=null; updateCounterSlot(src.i); }
-  else if(src.type==='holder'){ S.fount.cup=null; updateFountain(); }
+  else if(src.type==='holder'){ S.fount.cups[src.i]=null; updateFountain(src.i); }
 }

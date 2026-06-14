@@ -1,9 +1,10 @@
-import { getS, G, staffCookInterval, staffServerInterval, grillSide, grillChar, burnLimit, maxQueue, pourRate } from "../core/state";
+import { getS, G, staffCookInterval, staffServerInterval, grillSide, grillChar, burnLimit, maxQueue, pourRate, cookT, spawnBase } from "../core/state";
 import { $, clamp } from "../core/util";
 import { SERVICE_TIME, COMBO_WINDOW } from "../config/defaults";
 import { sfx } from "../audio/audio";
-import { updateGrillSlot, grillTap } from "../stations/grill";
-import { updateFryerSlot } from "../stations/fryer";
+import { updateGrillSlot, grillTap, updateSteakCounterSlot } from "../stations/grill";
+import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
+import { useStock, stockHas } from "../game/stock";
 import { updateFountain } from "../stations/fountain";
 import { spawnCustomer, autoServe } from "../game/customers";
 import { updateCombo, floatText } from "../game/economy";
@@ -18,20 +19,36 @@ export function tick(dt){
   // grill : 2 faces (à retourner), ne cuit que si allumé, peut brûler
   for(let i=0;i<S.grill.length;i++){ const s=S.grill[i]; if(!s)continue;
     const SI=grillSide();
-    if(s.phase==='A'){ if(S.grillOn) s.t+=dt; if(s.t>=SI+grillChar()){ s.phase='burnt'; sfx.burn(); } updateGrillSlot(i); }
+    if(s.phase==='A'){ if(S.grillOn) s.t+=dt;
+      if(G.up.autoflip && s.t>=SI){ s.phase='B'; s.t=0; }                               // 🔄 retournement auto
+      else if(!G.up.noburn && s.t>=SI+grillChar()){ s.phase='burnt'; sfx.burn(); }       // 🧊 anti-cramage
+      updateGrillSlot(i); }
     else if(s.phase==='B'){ if(S.grillOn) s.t+=dt; if(s.t>=SI){ s.phase='ready'; s.readyT=0; } updateGrillSlot(i); }
-    else if(s.phase==='ready'){ s.readyT+=dt; if(s.readyT>=burnLimit()){ s.phase='burnt'; sfx.burn(); } updateGrillSlot(i); }
+    else if(s.phase==='ready'){ s.readyT+=dt; if(!G.up.noburn && s.readyT>=burnLimit()){ s.phase='burnt'; sfx.burn(); } updateGrillSlot(i); }
+  }
+  // 🤖 tapis à steaks : les steaks prêts filent au comptoir tout seuls
+  if(G.up.autosteak && S.steakCounter.length){
+    for(let i=0;i<S.grill.length;i++){ const s=S.grill[i]; if(s&&s.phase==='ready'){
+      const slot=S.steakCounter.findIndex(x=>x==null);
+      if(slot>=0){ S.steakCounter[slot]=true; S.grill[i]=null; updateGrillSlot(i); updateSteakCounterSlot(slot); } } }
   }
   // friteuse : ne cuit que si elle est allumée
   for(let i=0;i<S.fryer.length;i++){ const b=S.fryer[i]; if(!b||b.state!=='cooking')continue;
-    if(S.fryerOn){ b.t+=dt; if(b.t>=b.dur){ b.state='cooked'; sfx.pop(); } }
+    if(S.fryerOn){ b.t+=dt; if(b.t>=b.dur){ b.state='cooked'; sfx.pop();
+      const slot=S.fryCounter.findIndex(x=>x==null);          // frites cuites -> direct au comptoir si place
+      if(slot>=0){ S.fryCounter[slot]=true; S.fryer[i]=null; updateCounterSlot(slot); }
+    } }
     updateFryerSlot(i);
   }
+  // 🍟 friteuse auto : remplit les paniers vides tant qu'il y a du stock
+  if(G.up.autofry && S.fryerOn){
+    for(let i=0;i<S.fryer.length;i++){ if(!S.fryer[i] && stockHas('fries')){ useStock('fries'); S.fryer[i]={state:'cooking',t:0,dur:cookT('fries')}; updateFryerSlot(i); } }
+  }
   // fountain : remplissage auto jusqu'à plein
-  if(S.fount.cup && S.fount.cup.state==='filling'){
-    S.fount.cup.fill+=dt*pourRate();
-    if(S.fount.cup.fill>=1){ S.fount.cup.fill=1; S.fount.cup.state='filled'; sfx.pop(); }
-    updateFountain();
+  for(let i=0;i<S.fount.cups.length;i++){ const cup=S.fount.cups[i]; if(!cup||cup.state!=='filling')continue;
+    cup.fill+=dt*pourRate();
+    if(cup.fill>=1){ cup.fill=1; cup.state='filled'; sfx.pop(); if(G.up.autocap) cup.state='capped'; }   // 🧢 capsule auto
+    updateFountain(i);
   }
   // combo timer
   if(S.combo>0){ S.comboT+=dt; if(S.comboT>COMBO_WINDOW){ S.combo=0; updateCombo(); } }
@@ -45,8 +62,7 @@ export function tick(dt){
   S.spawnT-=dt;
   if(S.spawnT<=0 && S.customers.length<maxQueue() && S.time>10){   // plus de nouveaux clients à 10s de la fin
     spawnCustomer();
-    const base=Math.max(2.2,5.0-G.level*0.18);
-    S.spawnT=base*(0.8+Math.random()*0.6);
+    S.spawnT=spawnBase()*(0.85+Math.random()*0.6);
   }
   // patience
   for(let i=S.customers.length-1;i>=0;i--){ const c=S.customers[i]; c.patience-=dt;

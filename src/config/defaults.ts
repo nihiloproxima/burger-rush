@@ -4,6 +4,6 @@ export const BASE_COOK={steak:5.0,fries:10.0};   // steak: 5s par face -> 10s to
 export const POUR_RATE_BASE=0.46;        // fill/sec at fountain lvl 0
 export const DRAG_THRESH=8;
 export const COMBO_WINDOW=4.5;           // s between serves to keep combo
-export const DEFAULT_UP={grill:1,fryer:1,friesCounter:1,montage:1,fountain:0,speed:0,chef:0,queue:0,patience:0,price:0,icetea:0,fanta:0};
+export const DEFAULT_UP={grill:1,fryer:1,friesCounter:1,montage:1,fountain:0,speed:0,chef:0,queue:0,patience:0,price:0,icetea:0,fanta:0,autoflip:0,noburn:0,autofry:0,steakCounter:0,autosteak:0,cupslots:1,autocap:0};
 export const DEFAULT_STAFF={cook:0,server:0};
 export const DEFAULT_STOCK={steak:0,bun:0,fries:0,soda:0};

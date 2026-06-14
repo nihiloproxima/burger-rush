@@ -9,7 +9,7 @@ import { UPGRADES } from "./config/data";
 import { unlockedFlavors } from "./game/economy";
 import { grillTap, updateGrillPower } from "./stations/grill";
 import { updatePower } from "./stations/fryer";
-import { placeCup, spoutTap, capCup } from "./stations/fountain";
+import { spoutTap, capCup } from "./stations/fountain";
 import { addChip, deliverBurger, deliverSide, deliverDrink, isComplete, autoServe, spawnCustomer } from "./game/customers";
 import { handleDrop } from "./input/dnd";
 import { startService, updateStars, refreshStart, goToService } from "./ui/screens";
@@ -38,7 +38,7 @@ updateMoney();
   renovate, autoServe, stars, checkGoals, spawnCustomer, buildShop,
   forecast, buildStockScreen, buyStock, buyReco, goToService, stockOn,
   repInfo, repLevel, UPGRADES, unlockedFlavors,
-  placeCup, spoutTap, capCup, deliverDrink, collectCoin,
+  spoutTap, capCup, deliverDrink, collectCoin,
   toggleFryer:()=>{getS().fryerOn=!getS().fryerOn;updatePower();},
   fryDropRaw:()=>handleDrop({dragKind:'rawfries',source:{type:'rawbin'}},{kind:'fryer'}),
   fryToCounter:(bi,ci)=>handleDrop({dragKind:'cookedfries',source:{type:'basket',i:bi}},{kind:'frycounter',idx:ci}),

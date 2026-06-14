@@ -15,11 +15,12 @@ describe("stock", () => {
     expect(typeof f.need.bun).toBe("number");
     expect(typeof f.need.fries).toBe("number");
     expect(typeof f.need.soda).toBe("number");
-    // at level 1: estClients clamps to 40 (very busy service),
-    // steak/bun = ceil(40 * 1.06) = 43
-    expect(f.estClients).toBe(40);
-    expect(f.need.steak).toBe(43);
-    expect(f.need.bun).toBe(43);
+    // at level 1 (HTML spawnBase: max(3.6, 8.0-level*0.22) = 7.78, avgInt = 8.558):
+    // estClients = clamp(round((300-8)/8.558)+2, 4, 40) = 36
+    // steak/bun = ceil(36 * 1.06) = 39
+    expect(f.estClients).toBe(36);
+    expect(f.need.steak).toBe(39);
+    expect(f.need.bun).toBe(39);
   });
   it("stockHas is true when stock tracking is off (fresh level 1)", () => {
     // stockOn() returns G.level >= 2; at fresh level 1, stockOn() is false,

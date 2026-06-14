@@ -1,4 +1,4 @@
-import { G } from "../core/state";
+import { G, spawnBase } from "../core/state";
 import { $, fmt, clamp } from "../core/util";
 import { INGREDIENTS } from "../config/data";
 import { SERVICE_TIME } from "../config/defaults";
@@ -7,7 +7,7 @@ import { saveGame } from "../core/save";
 
 export const stockOn=()=>G.level>=2;
 export function forecast(){
-  const L=G.level, base=Math.max(2.2,5.0-L*0.18), avgInt=base*1.1;
+  const L=G.level, base=spawnBase(), avgInt=base*1.1;
   const estClients=clamp(Math.round((SERVICE_TIME-8)/avgInt)+2,4,40);
   const avgBurg=1+Math.min(.4,.06*L), pF=clamp(.3+.07*L,0,.85), pS=clamp(.2+.07*L,0,.8);
   const b=Math.ceil(estClients*avgBurg);

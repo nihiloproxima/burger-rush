@@ -19,6 +19,8 @@ export const burnLimit=()=>4.8+G.up.chef*1.1;
 export const pourRate=()=>POUR_RATE_BASE*(1+0.22*G.up.fountain);
 export const maxQueue=()=>3+G.up.queue;
 export const patienceMax=()=>40+G.up.patience*6;   // 40s de patience de base par client
+// arrivée des clients plus espacée -> on a le temps de préparer en avance
+export const spawnBase=()=>Math.max(3.6,8.0-G.level*0.22);
 export const staffCookInterval=()=>Math.max(3.2,7.5-G.staff.cook*0.9);
 export const staffServerInterval=()=>Math.max(2.6,6.5-G.staff.server*0.8);
 export const priceMult=()=>(1+G.up.price*0.2)*(1+G.prestige*0.25);
@@ -29,8 +31,9 @@ export function createService(): any {
     grill: new Array(G.up.grill).fill(null), grillOn: false,
     fryer: new Array(G.up.fryer).fill(null), fryerOn: false,
     fryCounter: new Array(G.up.friesCounter).fill(null),
+    steakCounter: new Array(G.up.steakCounter).fill(null),
     montage: new Array(G.up.montage).fill(null),
-    fount: {cup: null}, coins: [],
+    fount: {cups: new Array(Math.max(1, G.up.cupslots)).fill(null)}, coins: [],
     pass: [], chipId: 0, cid: 0,
     customers: [], served: 0, lost: 0, earned: 0, tips: 0,
     combo: 0, comboT: 0, maxCombo: 0, cookT: staffCookInterval(), serverT: staffServerInterval(),
