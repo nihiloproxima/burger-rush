@@ -27,3 +27,25 @@
   .stocknote{max-width:620px;margin:10px auto 0;width:100%;font-size:11.5px;color:var(--ink-soft);text-align:center;line-height:1.4}
   #stockWrap .shopfoot{position:sticky;bottom:0;padding-top:10px;max-width:620px;margin:10px auto 0;width:100%;background:linear-gradient(180deg,transparent,#f6ead8 40%)}
   #stockWrap .shopfoot .bigbtn{width:100%}
+
+  /* ---- THÈME bois-chaud + inox cohérent avec la cuisine (Task 23) ---- */
+  #stockScreen{background:
+      radial-gradient(120% 90% at 50% 0%, #fff, #f6ead8 62%, #efdcc2),
+      repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 46px, rgba(120,70,20,.025) 46px 48px)}
+  .shophead2{align-items:center;padding:9px 13px;border-radius:14px;
+    background:var(--brushed),linear-gradient(180deg,#fff,#f3e7d4);
+    border:1px solid #ecd9bf;box-shadow:0 4px 11px rgba(120,80,40,.14),var(--inset-hi)}
+  .shophead2 h2{text-shadow:0 1px 0 #fff}
+  /* prévision : liseré chaud d'accent en tête */
+  .forecast{border:1px solid #ecd9bf;position:relative;overflow:hidden}
+  .forecast::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,var(--yellow),var(--red) 50%,var(--yellow));opacity:.85}
+  /* lignes de stock : finition chaude + reflet net + casier inox pour l'icône */
+  .stockrow{position:relative;overflow:hidden;border-color:#ecd9bf}
+  .stockrow::after{content:"";position:absolute;left:6%;right:55%;top:8%;height:34%;z-index:0;
+    pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.5;
+    background:linear-gradient(180deg,rgba(255,255,255,.7),transparent)}
+  .stockrow > *{position:relative;z-index:1}
+  .stockrow .sico{width:46px;height:46px;display:flex;align-items:center;justify-content:center;
+    border-radius:12px;background:radial-gradient(circle at 50% 35%,#fff,#ffe9cf);
+    box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(120,80,40,.16),inset 0 -2px 4px rgba(160,110,50,.12)}

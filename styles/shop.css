@@ -39,3 +39,25 @@
   #prestigeBox{max-width:620px;margin:4px auto 10px}
   #prestigeBox .bigbtn{width:100%}
 
+  /* ---- THÈME bois-chaud + inox cohérent avec la cuisine (Task 23) ---- */
+  /* fond d'écran : halo chaud + très léger grain de bois comme #kitchen */
+  #shop{background:
+      radial-gradient(120% 90% at 50% 0%, #fff, #f6ead8 62%, #efdcc2),
+      repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 46px, rgba(120,70,20,.025) 46px 48px)}
+  /* en-tête : barre inox chaude façon plan de travail */
+  .shophead{align-items:center;gap:10px;padding:9px 13px;border-radius:14px;
+    background:var(--brushed),linear-gradient(180deg,#fff,#f3e7d4);
+    border:1px solid #ecd9bf;box-shadow:0 4px 11px rgba(120,80,40,.14),var(--inset-hi)}
+  .shophead h2{text-shadow:0 1px 0 #fff}
+  /* result card : liseré chaud + accent inox en tête */
+  .resultcard{border:1px solid #ecd9bf;position:relative;overflow:hidden}
+  .resultcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,var(--yellow),var(--red) 50%,var(--yellow));opacity:.85}
+  /* cartes d'amélioration : finition chaude + reflet net cohérent */
+  .upgrade{position:relative;overflow:hidden;border-color:#ecd9bf}
+  .upgrade::after{content:"";position:absolute;left:8%;right:48%;top:6%;height:30%;z-index:0;
+    pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.5;
+    background:linear-gradient(180deg,rgba(255,255,255,.7),transparent)}
+  .upgrade > *{position:relative;z-index:1}
+  .upgrade .uico{box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(120,80,40,.16),inset 0 -2px 4px rgba(160,110,50,.12)}
+

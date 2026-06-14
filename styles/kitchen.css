@@ -547,10 +547,16 @@
   #kitchen::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;z-index:2;pointer-events:none;
     background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.05) 55%, rgba(0,0,0,.18));
     box-shadow:0 2px 5px rgba(0,0,0,.25)}
-  /* reflet doux qui balaie le worktop inox */
+  /* reflet doux + sheen poli mobile qui balaie le worktop inox */
   #kitchen::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(60% 120% at 22% 0%, rgba(255,255,255,.10), transparent 50%),
-      radial-gradient(60% 120% at 80% 0%, rgba(255,255,255,.07), transparent 52%)}
+    background:
+      linear-gradient(105deg,transparent 38%,rgba(255,255,255,.10) 48%,rgba(255,255,255,.20) 50%,rgba(255,255,255,.08) 53%,transparent 62%),
+      radial-gradient(60% 120% at 22% 0%, rgba(255,255,255,.10), transparent 50%),
+      radial-gradient(60% 120% at 80% 0%, rgba(255,255,255,.07), transparent 52%);
+    background-size:220% 100%, 100% 100%, 100% 100%;
+    background-repeat:no-repeat;mix-blend-mode:screen;
+    animation:inoxSheen 11s ease-in-out infinite}
+  @keyframes inoxSheen{0%{background-position:-140% 0,0 0,0 0}55%,100%{background-position:240% 0,0 0,0 0}}
   #kitchen .krow{position:relative;z-index:1}
   /* la hotte garde sa place au-dessus du worktop */
   #kitchen .hood{z-index:3}
@@ -858,3 +864,103 @@
   #fountain .holder .hint::after{content:"🥤";font-size:30px;opacity:.4}
   .holder .cupwrap{position:relative;z-index:2}
   .holder .ftag{position:relative;z-index:2;color:#56636d;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+  /* ============================================================
+     IMMERSION + POLISH PASS — visible fountain cups, steam, inox sheen
+     ============================================================ */
+
+  /* ---- FONTAINE : rangée de porte-gobelets clairement visibles ----
+     Le markup réel est #fountain > .spouts + .cupRow > .holder[#cup-i].
+     La .cupRow n'avait aucun layout : les holders s'effondraient et le
+     SVG (width:1em) restait minuscule. On en fait une vraie grille et on
+     impose une font-size lisible sur .cupwrap pour que le gobelet 1em
+     fasse ~48-58px. */
+  #fountain .cupRow{flex:1;min-height:108px;display:grid;
+    grid-auto-flow:column;grid-auto-columns:1fr;gap:7px;align-items:stretch}
+  #fountain .cupRow .holder{flex:initial;min-height:0;height:auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:6px 4px;gap:3px;overflow:hidden;position:relative}
+  /* GOBELET bien grand et net dans chaque emplacement */
+  #fountain .cupRow .holder .cupwrap{font-size:clamp(46px,7.2vh,60px) !important;
+    line-height:1;display:flex;align-items:center;justify-content:center;
+    filter:drop-shadow(0 4px 6px rgba(20,30,40,.35))}
+  /* EMPLACEMENT VIDE : lit clairement « pose un gobelet sous la buse » */
+  #fountain .cupRow .holder:not(.full){
+    background:
+      radial-gradient(70% 45% at 50% 0%, rgba(255,255,255,.6), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(120,140,155,.10) 0 6px, rgba(120,140,155,.03) 6px 12px),
+      linear-gradient(180deg,#e7eef2,#cdd8df) !important;
+    border-style:dashed !important;border-color:#9fb0ba !important}
+  #fountain .cupRow .holder:not(.full) .hint{font-size:0 !important}
+  #fountain .cupRow .holder:not(.full) .hint::after{content:"🥤" !important;
+    font-size:34px !important;opacity:.45 !important;
+    filter:grayscale(.25) drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+  /* EN REMPLISSAGE : le gobelet monte, jet + jauge bien visibles */
+  #fountain .cupRow .holder.full .cupwrap{filter:drop-shadow(0 4px 7px rgba(20,30,40,.4))}
+  #fountain .cupRow .holder .pour{height:54px}
+  #fountain .cupRow .holder .fbar{width:78%;margin-top:5px;z-index:2}
+  /* PRÊT À FERMER (.ready) vs FERMÉ (.capped) : états nettement distincts */
+  #fountain .cupRow .holder.ready{border-color:var(--yellow-d) !important}
+  #fountain .cupRow .holder.ready .ftag{color:#9a6b00}
+  #fountain .cupRow .holder.capped{border-color:var(--green) !important}
+  #fountain .cupRow .holder.capped .ftag{color:var(--green-d)}
+
+  /* ---- STEAM / CHALEUR : vapeur qui monte uniquement en état "on" ---- */
+  @keyframes steamRise{
+    0%{opacity:0;transform:translate(-50%,4px) scaleX(.7)}
+    25%{opacity:.5}
+    70%{opacity:.32}
+    100%{opacity:0;transform:translate(-50%,-30px) scaleX(1.25)}}
+  @keyframes heatShimmer{
+    0%,100%{opacity:.18;transform:translateX(0) scaleY(1)}
+    50%{opacity:.42;transform:translateX(2px) scaleY(1.08)}}
+
+  /* FRITEUSE : volutes de vapeur au-dessus de la cuve quand allumée.
+     .vat est en overflow:hidden, donc la vapeur vit sur #fryStation. */
+  #fryStation.fryon{position:relative}
+  #fryStation.fryon::before,
+  #fryStation.fryon::after{content:"";position:absolute;left:50%;z-index:6;
+    pointer-events:none;width:60%;height:34px;border-radius:50%;
+    /* la cuve occupe la moitié médiane de la friteuse */
+    top:38%;
+    background:
+      radial-gradient(9px 16px at 30% 70%, rgba(255,255,255,.5), transparent 70%),
+      radial-gradient(11px 20px at 55% 60%, rgba(255,255,255,.42), transparent 72%),
+      radial-gradient(8px 15px at 78% 72%, rgba(255,255,255,.46), transparent 70%);
+    filter:blur(3px);
+    animation:steamRise 3.2s ease-in-out infinite}
+  #fryStation.fryon::after{animation-delay:1.6s;width:46%;height:28px;top:34%}
+
+  /* GRILL : léger mirage de chaleur + fine vapeur au-dessus de la plancha */
+  .grillst.gril-on{position:relative}
+  .grillst.gril-on::after{content:"";position:absolute;left:50%;top:30%;z-index:6;
+    pointer-events:none;width:72%;height:30px;border-radius:50%;
+    transform:translateX(-50%);
+    background:
+      radial-gradient(10px 18px at 25% 65%, rgba(255,245,225,.4), transparent 70%),
+      radial-gradient(12px 22px at 52% 55%, rgba(255,240,210,.34), transparent 72%),
+      radial-gradient(9px 16px at 80% 68%, rgba(255,245,225,.38), transparent 70%);
+    filter:blur(3px);
+    animation:steamRise 3.6s ease-in-out infinite}
+  /* mirage de chaleur (ondulation discrète) sur la surface du grill allumé */
+  .grillst.gril-on #grillSlots::before{will-change:transform,opacity}
+
+  /* HOT FOOD : fine volute de vapeur sur les plats cuits/prêts (subtil) */
+  #grillSlots .slot.ready,
+  .fryst .vat .fbasket.ready,
+  .cwrap .cslot.full.ready{position:relative}
+  #grillSlots .slot.ready::before,
+  .fryst .vat .fbasket.ready::before,
+  .cwrap .cslot.full.ready .em::before{content:"";position:absolute;left:50%;top:-6px;z-index:5;
+    pointer-events:none;width:60%;height:18px;border-radius:50%;transform:translateX(-50%);
+    background:radial-gradient(8px 13px at 50% 70%, rgba(255,255,255,.45), transparent 72%);
+    filter:blur(2px);animation:steamRise 3s ease-in-out infinite;opacity:.6}
+
+  /* ---- INOX / REFLETS : spéculaires nets et cohérents ----
+     (le sheen poli mobile du worktop est porté par #kitchen::after, raffiné plus haut) */
+  /* spéculaire net et cohérent sur les corps métalliques et assiettes */
+  .fryst .vat,#grillSlots,#montageRow .plate,.dispenser,#fountain .cupRow .holder.full{position:relative}
+  .fryst .vat::after,#montageRow .plate::before{content:"";position:absolute;left:10%;right:42%;top:5%;height:26%;
+    z-index:4;pointer-events:none;border-radius:50%;
+    background:linear-gradient(180deg,rgba(255,255,255,.5),transparent);filter:blur(1px);opacity:.65}
+  #montageRow .plate::before{top:9%;height:18%;left:16%;right:46%;opacity:.8}

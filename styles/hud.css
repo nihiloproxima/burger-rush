@@ -24,3 +24,19 @@
     background:linear-gradient(180deg,#ffe27a,#f2a900);color:#7a3b00;font-weight:bold;font-size:14px;padding:10px 20px;border-radius:999px;
     box-shadow:0 10px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap;max-width:92%;text-align:center}
   #banner.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---- HUD : finition diner + inox cohérente (Task 23) ---- */
+  /* fin reflet vitré en haut de la barre rouge */
+  #hud::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;z-index:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);border-radius:0}
+  #hud > *{position:relative;z-index:1}
+  /* pills neutres (service / timer / réputation) : verre teinté chaud lisible */
+  #serviceLabel.pill,#timerPill.pill,#starsPill.pill{
+    background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.14));
+    border:1px solid rgba(255,255,255,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 3px rgba(120,30,20,.25)}
+  /* pills "valeur" (argent / combo) : carte crème comme les écrans shop/stock */
+  #money.pill,#combo.pill{border:1px solid rgba(255,255,255,.6);
+    box-shadow:inset 0 1px 0 #fff,0 2px 5px rgba(120,30,20,.3)}
+  /* timer faible : pulsation d'alerte douce reste pilotée par le JS si besoin */
+  #timerBar{box-shadow:0 0 6px rgba(255,235,200,.6)}
