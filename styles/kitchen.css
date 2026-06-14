@@ -1,0 +1,382 @@
+  #kitchen{flex:0 0 auto;padding:11px;display:flex;flex-direction:column;gap:9px;position:relative;
+    background:linear-gradient(180deg,rgba(0,0,0,.14),transparent 50px),repeating-conic-gradient(#e2ebf1 0% 25%,#d2dde5 0% 50%) 0 0/46px 46px}
+  .krow{display:flex;gap:9px;align-items:stretch}
+  .station{position:relative;border-radius:17px;padding:9px 11px;display:flex;flex-direction:column;gap:7px;
+    background:var(--brushed),linear-gradient(180deg,var(--steel1),var(--steel2) 48%,var(--steel3));border:1px solid #c6d0d7;
+    box-shadow:var(--soft),var(--inset-hi),inset 0 -3px 6px rgba(0,0,0,.06)}
+  .shead{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:bold;color:var(--ink)}
+  .shead .cap{margin-left:auto;font-size:10px;color:var(--ink-soft);background:#fff;border:1px solid #d8e0e6;border-radius:999px;padding:1px 8px;box-shadow:inset 0 1px 0 #fff}
+  .slots{display:flex;gap:7px}
+  .slot{flex:1;aspect-ratio:1/1;max-width:60px;border-radius:12px;position:relative;cursor:pointer;font-size:26px;touch-action:none;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#cdd8e0,#dde6ec);border:1px solid #b9c6cf;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.22),inset 0 -1px 0 rgba(255,255,255,.6);transition:.1s}
+  .slot:active{transform:scale(.96)}
+  .slot .em{line-height:1;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+  .slot .plus{color:#9fb0bb;font-size:28px;font-weight:bold;text-shadow:0 1px 0 #fff}
+  .slot .bar{position:absolute;left:6px;right:6px;bottom:5px;height:6px;border-radius:4px;background:rgba(0,0,0,.18);overflow:hidden;display:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+  .slot .bar.on{display:block}
+  .slot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#62d487,#39a85c);border-radius:4px}
+  .slot.full{background:radial-gradient(circle at 50% 30%,#fff,#e9eef2)}
+  .slot.ready{cursor:grab;background:radial-gradient(circle at 50% 35%,#d6ffe2,#a9ecc0);border-color:var(--green);
+    box-shadow:0 0 0 2px rgba(70,192,107,.3),0 0 14px rgba(70,192,107,.5),inset 0 1px 0 #fff}
+  .slot.ready .em{animation:rdy 1s infinite}
+  @keyframes rdy{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .slot.warn{background:radial-gradient(circle at 50% 35%,#fff0d2,#ffd98c);border-color:var(--yellow-d);box-shadow:0 0 12px rgba(242,169,0,.5),inset 0 1px 0 #fff}
+  .slot.warn .bar i{background:linear-gradient(90deg,#ffd95c,#f2a900)}
+  .slot.burnt{background:linear-gradient(180deg,#5a4a40,#3d322b);border-color:#2a221d}
+  .slot.burnt .em{filter:grayscale(.6) brightness(.5)}
+  .slot.burnt::after{content:"jeter ✕";position:absolute;bottom:4px;font-size:8px;color:#d9c4b3;font-weight:bold}
+  .slot.dragging{opacity:.35}
+
+  #montageRow .plate{flex:1;border-radius:12px;position:relative;padding:6px 4px;min-height:128px;transition:.12s;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border:1px solid #cdd8df;
+    background:radial-gradient(120% 80% at 50% 25%,#fff,#e7edf2);box-shadow:inset 0 2px 5px rgba(0,0,0,.14),inset 0 -2px 0 rgba(255,255,255,.7)}
+  #montageRow .plate.has{background:radial-gradient(120% 80% at 50% 25%,#fff,#eef3f6);cursor:grab;box-shadow:0 4px 10px rgba(0,0,0,.14),inset 0 1px 0 #fff}
+  #montageRow .plate.hover{border-color:var(--green);box-shadow:0 0 0 3px rgba(70,192,107,.4),0 4px 10px rgba(0,0,0,.14)}
+  #montageRow .plate.dragging{opacity:.4}
+  .stack{flex:1;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;line-height:.7;pointer-events:none}
+  .stack span{font-size:22px;margin-top:-8px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.22))}
+  .plate .ph{color:#9fb0bb;font-size:11px;text-align:center;line-height:1.2;padding:6px;pointer-events:none;text-shadow:0 1px 0 #fff}
+  .toppings{display:flex;gap:5px;margin-top:5px}
+  .tbtn{width:28px;height:28px;border-radius:9px;border:1px solid #d3dde4;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.55;
+    background:linear-gradient(180deg,#fff,#e9eef2);box-shadow:0 2px 0 #c4cfd6,inset 0 1px 0 #fff}
+  .tbtn:active{transform:translateY(2px);box-shadow:none}
+  .tbtn.on{opacity:1;background:linear-gradient(180deg,#ffe27a,#f2a900);border-color:#c98b00;box-shadow:0 2px 0 #c98b00,inset 0 1px 0 rgba(255,255,255,.6)}
+  .plate.has .tbtn{opacity:.9}
+  .plate.has .tbtn.on{opacity:1}
+
+  #fountain{flex:1;display:flex;flex-direction:column;gap:5px}
+  .fountBody{flex:1;border-radius:12px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:8px;min-height:128px;cursor:pointer;touch-action:none;overflow:hidden;
+    background:var(--brushed),linear-gradient(180deg,#dde6ec,#c7d2da);border:1px solid #b9c6cf;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.18),inset 0 -2px 0 rgba(255,255,255,.5)}
+  .fountBody:active{filter:brightness(.98)}
+  .fountBody.autof{box-shadow:inset 0 2px 6px rgba(0,0,0,.18),0 0 0 2px rgba(95,184,119,.4)}
+  .nozzle{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:34px;height:18px;border-radius:0 0 9px 9px;
+    background:linear-gradient(180deg,#aeb9c2,#727d87);box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6)}
+  .nozzle::after{content:"";position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);width:8px;height:7px;background:#5f6a73;border-radius:0 0 3px 3px}
+  .stream{position:absolute;top:28px;left:50%;transform:translateX(-50%);width:6px;background:linear-gradient(180deg,rgba(150,210,255,.95),rgba(110,180,240,.8));border-radius:3px;height:0;transition:height .05s;box-shadow:0 0 6px rgba(120,200,255,.6)}
+  .glass{width:46px;height:58px;border:2px solid rgba(255,255,255,.7);border-top:none;border-radius:5px 5px 13px 13px;position:relative;overflow:hidden;display:none;
+    background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.15) 30%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.4));box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 3px 6px rgba(0,0,0,.18)}
+  .glass.show{display:block}
+  .glass .liq{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#8fd0ff,#4a9fe0);box-shadow:inset 0 2px 4px rgba(255,255,255,.4)}
+  .glass .zone{position:absolute;left:0;right:0;bottom:70%;height:30%;border-top:2px dashed rgba(70,192,107,.9);border-bottom:2px dashed rgba(70,192,107,.5)}
+  .fountHint{position:absolute;top:8px;left:0;right:0;text-align:center;color:#7e8c95;font-size:9px;font-weight:bold;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  .fountBody.autof .fountHint{color:#5fb877}
+  .fountBody.overflow{animation:ovf .4s}
+  @keyframes ovf{0%,100%{box-shadow:inset 0 2px 6px rgba(0,0,0,.18)}50%{box-shadow:inset 0 0 0 3px #6cc6ff,inset 0 2px 6px rgba(0,0,0,.18)}}
+
+  .ghost{position:fixed;transform:translate(-50%,-50%);font-size:40px;pointer-events:none;z-index:999;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));will-change:left,top}
+  .ghost .marks{top:-10px;font-size:16px;position:absolute;left:50%;transform:translateX(-50%)}
+
+  /* stock indicator sur les stations */
+  .stk{font-size:10px;font-weight:bold;color:#6a7a84;background:#fff;border:1px solid #d8e0e6;border-radius:999px;padding:1px 6px;box-shadow:inset 0 1px 0 #fff}
+  .stk.out{animation:stkout .5s} @keyframes stkout{0%,100%{background:#fff;color:#6a7a84}40%{background:var(--red);color:#fff}}
+
+  /* ---- friteuse ---- */
+  .fryst{gap:5px}
+  .power{border:none;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:bold;cursor:pointer;
+    background:#cdd7de;color:#5a6a73;box-shadow:inset 0 1px 0 #fff;margin-left:4px}
+  .power.on{background:linear-gradient(180deg,#ff8a4a,#e8453c);color:#fff;box-shadow:0 0 8px rgba(232,69,60,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+  .fryrow{display:flex;gap:6px;align-items:stretch}
+  .rawbin{flex:0 0 auto;width:46px;border-radius:11px;background:linear-gradient(180deg,#fff,#eef2ea);border:2px solid #d6ddcf;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:grab;touch-action:none;padding:3px 2px;
+    box-shadow:0 3px 0 #cdd4c4,inset 0 1px 0 #fff;font-size:20px}
+  .rawbin:active{transform:translateY(2px);box-shadow:0 1px 0 #cdd4c4}
+  .rawbin span{font-size:8px;font-weight:bold;color:var(--ink-soft);margin-top:1px}
+  .fbaskets{flex:1;border-radius:11px;padding:3px;transition:.2s}
+  .fryst.fryon .fbaskets{background:radial-gradient(120% 100% at 50% 120%,rgba(255,150,60,.28),transparent 70%)}
+  .fbasket.paused{opacity:.65}
+  .fbasket.ready{cursor:grab;background:radial-gradient(circle at 50% 35%,#fff4d2,#ffd98c);border-color:var(--yellow-d);
+    box-shadow:0 0 10px rgba(242,169,0,.45),inset 0 1px 0 #fff}
+  .fbasket.ready .em{animation:rdy 1s infinite}
+  .cwrap{display:flex;align-items:center;gap:5px}
+  .clabel{font-size:9px;font-weight:bold;color:var(--ink-soft);flex:0 0 auto}
+  .cslots{flex:1}
+  .cslot{background:linear-gradient(180deg,#f3ead9,#e7d9c0);border-color:#d8c3ac}
+  .cslot.ready{cursor:grab;background:radial-gradient(circle at 50% 35%,#fff,#ffe9c9);border-color:var(--yellow-d);box-shadow:0 0 8px rgba(242,169,0,.4),inset 0 1px 0 #fff}
+  .cslot.ready .em{animation:rdy 1s infinite}
+
+  /* ===================== AMBIANCE « VRAI RESTO » ===================== */
+  /* hotte de cuisine au-dessus de la ligne */
+  #kitchen{padding-top:6px;background:
+    linear-gradient(180deg,rgba(20,12,6,.30),transparent 56px),
+    repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 40px, rgba(120,70,20,.06) 40px 42px),
+    repeating-linear-gradient(0deg, rgba(90,55,15,0) 0 6px, rgba(90,55,15,.045) 6px 7px),
+    linear-gradient(168deg,#e6b15a,#d79a44 55%,#c2862f)}
+  .hood{position:relative;height:18px;margin:0 -3px 8px;border-radius:8px 8px 5px 5px;display:flex;align-items:center;justify-content:center;z-index:1;
+    background:repeating-linear-gradient(95deg,rgba(255,255,255,0) 0 5px,rgba(120,140,155,.07) 5px 6px),linear-gradient(180deg,#f4f7f9,#c5d0d7 60%,#aab6be);
+    border:1px solid #9faab2;box-shadow:0 5px 12px rgba(0,0,0,.28),inset 0 1px 0 #fff,inset 0 -3px 5px rgba(0,0,0,.12)}
+  .hood b{font-size:9px;letter-spacing:3px;color:#6f7c85;font-weight:bold}
+  .hood .hoodlight{position:absolute;top:100%;left:6%;right:6%;height:90px;pointer-events:none;z-index:0;
+    background:radial-gradient(75% 100% at 50% 0%,rgba(255,236,190,.40),rgba(255,236,190,.10) 45%,transparent 72%)}
+  /* la plaque de grill : fonte nervurée + braises */
+  #grillSlots{border-radius:11px;padding:8px 6px;border:3px solid #1c1712;position:relative;overflow:hidden;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 15px, rgba(0,0,0,.45) 15px 20px, rgba(150,120,90,.55) 20px 21px, rgba(0,0,0,.45) 21px 22px),
+      radial-gradient(120% 85% at 50% 128%, rgba(255,95,20,.55), transparent 60%),
+      radial-gradient(16px 11px at 18% 95%, rgba(255,160,50,.95), transparent 70%),
+      radial-gradient(18px 12px at 44% 100%, rgba(255,120,30,.95), transparent 70%),
+      radial-gradient(15px 10px at 68% 95%, rgba(255,160,50,.95), transparent 70%),
+      radial-gradient(17px 11px at 88% 100%, rgba(255,100,20,.9), transparent 70%),
+      linear-gradient(180deg,#2a1206,#1a0d05 50%,#3a1a08);
+    box-shadow:inset 0 4px 12px rgba(0,0,0,.8), 0 4px 0 #8a4a26, 0 8px 16px rgba(0,0,0,.4)}
+  /* vraies flammes qui lèchent à travers les barreaux — hautes, elles remplissent la plaque */
+  #grillSlots::before{content:"";position:absolute;left:0;right:0;bottom:0;height:96%;z-index:1;pointer-events:none;
+    transform-origin:bottom;mix-blend-mode:screen;filter:blur(2px);
+    background:
+      radial-gradient(17px 56px at 11% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
+      radial-gradient(20px 74px at 27% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%),
+      radial-gradient(16px 50px at 42% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
+      radial-gradient(21px 80px at 57% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%),
+      radial-gradient(16px 54px at 72% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
+      radial-gradient(20px 72px at 88% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%);
+    animation:grillflames 1.05s ease-in-out infinite}
+  @keyframes grillflames{0%,100%{transform:scaleY(1) scaleX(1);opacity:.82}50%{transform:scaleY(1.2) scaleX(.94) translateY(-3px);opacity:1}}
+  /* braises pulsantes (chaleur) par-dessus */
+  #grillSlots::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:radial-gradient(75% 60% at 50% 122%,rgba(255,130,30,.5),transparent 70%);mix-blend-mode:screen;animation:embers 2.4s ease-in-out infinite}
+  @keyframes embers{0%,100%{opacity:.5}50%{opacity:.95}}
+  #grillSlots .slot{background:transparent!important;border:none;box-shadow:none;z-index:2}
+  #grillSlots .slot .plus{color:rgba(255,235,200,.32);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  #grillSlots .slot .em{position:relative;z-index:2;filter:drop-shadow(0 3px 5px rgba(0,0,0,.7))}
+  #grillSlots .slot.ready{box-shadow:0 0 14px rgba(120,255,160,.7)}
+  #grillSlots .slot.warn{box-shadow:0 0 14px rgba(255,190,60,.85)}
+  #grillSlots .slot.burnt{box-shadow:none}
+  /* friteuse : bain d'huile (bouillonne quand allumée) */
+  .fbaskets{border-radius:9px;padding:4px;border:2px solid #9a7330;position:relative;overflow:hidden;
+    background:radial-gradient(70% 60% at 50% 65%,rgba(255,205,95,.55),transparent 75%),linear-gradient(180deg,#e3b063,#c5893a);
+    box-shadow:inset 0 3px 7px rgba(120,70,20,.55)}
+  .fryst.fryon .fbaskets::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(3px 3px at 28% 72%,rgba(255,255,255,.8),transparent 60%),radial-gradient(2px 2px at 52% 55%,rgba(255,255,255,.7),transparent 60%),radial-gradient(2.5px 2.5px at 74% 78%,rgba(255,255,255,.7),transparent 60%),radial-gradient(2px 2px at 40% 60%,rgba(255,255,255,.6),transparent 60%);
+    animation:fryboil 1.1s linear infinite}
+  @keyframes fryboil{0%{transform:translateY(5px);opacity:0}30%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
+  .fbasket{background:rgba(255,255,255,.10)!important;border:2px solid rgba(80,55,20,.55);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
+  .fbasket .em{position:relative;z-index:1}
+  .fbasket.ready{background:radial-gradient(circle at 50% 35%,#fff6dc,#ffd98c)!important;border-color:var(--yellow-d);box-shadow:0 0 11px rgba(242,169,0,.55)}
+  /* bacs façon gastro inox */
+  .rawbin,.cupSrc,.lidSrc{border-radius:7px 7px 11px 11px;background:linear-gradient(180deg,#fbfdfe,#d3dde4 70%,#c2ccd3);border:2px solid #aab6be;
+    box-shadow:inset 0 2px 3px #fff,inset 0 -4px 7px rgba(0,0,0,.14),0 3px 0 #97a3ab}
+  .rawbin:active,.cupSrc:active,.lidSrc:active{box-shadow:inset 0 2px 3px #fff,0 1px 0 #97a3ab}
+  /* bouton on/off du grill + invite à retourner */
+  .grillst .power{margin-left:4px}
+  #grillSlots .slot .flip{position:absolute;z-index:2;font-size:20px;font-weight:bold;color:#fff;
+    text-shadow:0 1px 3px rgba(0,0,0,.7);animation:flippulse .7s infinite}
+  @keyframes flippulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  .grillst:not(.gril-on) #grillSlots::after{opacity:.12!important;animation:none}
+  .grillst:not(.gril-on) #grillSlots::before{opacity:.08!important;animation:none}
+  /* ligne de bacs d'ingrédients devant le joueur */
+  #ingRail{display:flex;gap:9px;margin-top:9px;padding:11px 10px 7px;border-radius:14px;justify-content:flex-start;flex-wrap:wrap;
+    background:linear-gradient(180deg, rgba(80,48,12,.22), rgba(80,48,12,.05));
+    box-shadow:inset 0 3px 7px rgba(60,35,5,.22)}
+  /* bac gastro inox, rempli de son ingrédient */
+  .bin{position:relative;min-width:78px;height:82px;flex:0 0 auto;border-radius:7px 7px 12px 12px;cursor:grab;touch-action:none;overflow:hidden;
+    display:flex;align-items:flex-end;justify-content:center;
+    background:linear-gradient(180deg,#fbfdff,#dfe7ec 42%,#b3c0c9);border:1px solid #8e9ca6;
+    box-shadow:inset 0 2px 0 #fff,inset 0 -9px 15px rgba(0,0,0,.2),0 5px 0 #8794a0,0 8px 14px rgba(0,0,0,.28)}
+  .bin::before{content:"";position:absolute;top:0;left:0;right:0;height:11px;border-radius:7px 7px 0 0;z-index:2;
+    background:linear-gradient(180deg,#fff,#cdd8e0);box-shadow:inset 0 -2px 3px rgba(0,0,0,.12)}
+  .bin:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 2px 0 #8794a0}
+  .bin .heap{position:absolute;inset:13px 4px 15px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;font-size:27px;pointer-events:none}
+  .bin .heap svg{margin:-5px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+  .bin .bn{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:9px;font-weight:bold;color:#56636d;text-shadow:0 1px 0 #fff;z-index:3}
+  .bin .bs{position:absolute;top:-6px;right:-4px;z-index:4;font-size:10px;font-weight:bold;color:#fff;background:var(--red);
+    border-radius:999px;padding:0 5px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+  #montageRow .plate.ready{border-color:var(--green);box-shadow:0 0 0 2px rgba(70,192,107,.35),0 4px 10px rgba(0,0,0,.14)}
+
+  /* ---- fontaine (gobelet / parfum / chapeau) ---- */
+  #fountain{flex:1;display:flex;flex-direction:column;gap:6px}
+  .fountTop{display:flex;gap:6px;align-items:stretch}
+  .srcs{flex:0 0 auto;display:flex;flex-direction:column;gap:5px}
+  .cupSrc,.lidSrc{width:48px;flex:1;border-radius:11px;background:linear-gradient(180deg,#fff,#e9eef2);border:2px solid #cdd8df;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:grab;touch-action:none;padding:3px 2px;
+    box-shadow:0 3px 0 #c4cfd6,inset 0 1px 0 #fff;font-size:20px}
+  .cupSrc:active,.lidSrc:active{transform:translateY(2px);box-shadow:0 1px 0 #c4cfd6}
+  .cupSrc span,.lidSrc span{font-size:8px;font-weight:bold;color:var(--ink-soft);margin-top:1px}
+  .spouts{flex:1;display:flex;flex-direction:column;gap:4px;justify-content:center}
+  .spout{border:none;border-radius:9px;padding:7px 6px;font-size:12px;font-weight:bold;color:#fff;cursor:pointer;
+    background:var(--fc,#6b4636);box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+  .spout:active{transform:translateY(2px);box-shadow:none}
+  .holder{flex:1;min-height:96px;border-radius:12px;border:2px dashed #b9c6cf;background:linear-gradient(180deg,#eef3f6,#dde6ec);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:5px;text-align:center;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.14)}
+  .holder.full{border-style:solid;background:#fff}
+  .holder.ready{border-color:var(--yellow-d);box-shadow:0 0 12px rgba(242,169,0,.35),inset 0 1px 0 #fff}
+  .holder.capped{border-color:var(--green);cursor:grab;box-shadow:0 0 0 2px rgba(70,192,107,.3),0 0 12px rgba(70,192,107,.45)}
+  .holder.capped .cupwrap{animation:rdy 1s infinite}
+  .holder.dragging{opacity:.4}
+  .holder .hint{color:#9fb0bb;font-size:11px;font-weight:bold;line-height:1.2;text-shadow:0 1px 0 #fff}
+  .holder .cupwrap{font-size:42px;line-height:1;position:relative;z-index:1}
+  .holder .ftag{font-size:9px;font-weight:bold;color:var(--ink-soft);margin-top:2px}
+  /* jet de liquide qui coule pendant le remplissage */
+  .holder .pour{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:6px;height:46px;border-radius:0 0 3px 3px;z-index:2;
+    background:var(--liq);box-shadow:0 0 7px rgba(120,200,255,.45);overflow:hidden;animation:pourwob .4s ease-in-out infinite}
+  .holder .pour::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,rgba(255,255,255,.55) 45%,transparent 70%);
+    background-size:100% 60%;animation:pourflow .4s linear infinite}
+  @keyframes pourflow{from{background-position:0 -16px}to{background-position:0 30px}}
+  @keyframes pourwob{0%,100%{transform:translateX(-50%) scaleX(1)}50%{transform:translateX(-50%) scaleX(.7)}}
+  .holder .fbar{width:80%;height:6px;border-radius:4px;background:rgba(0,0,0,.18);overflow:hidden;margin-top:4px;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+  .holder .fbar i{display:block;height:100%;background:linear-gradient(90deg,#8fd0ff,#4a9fe0);border-radius:4px}
+
+  /* ---- argent à ramasser ---- */
+  .coin{position:absolute;z-index:25;cursor:pointer;font-size:24px;line-height:1;animation:coinPop .3s cubic-bezier(.2,1.5,.5,1),coinBob 1.4s .3s infinite;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+  .coin .amt{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-size:11px;font-weight:bold;color:var(--green-d);
+    background:#fff;border-radius:999px;padding:1px 6px;white-space:nowrap;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+  .coin .amt i{font-style:normal}
+  @keyframes coinPop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes coinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+  /* ============================================================
+     MODE CUISINE IMMERSIVE — la cuisine domine, le comptoir reste pour servir
+     ============================================================ */
+  /* proportions : comptoir clients compact en haut, cuisine en grand */
+  #counterArea{flex:0 0 30%;min-height:116px}
+  #kitchen{flex:1 1 auto;min-height:0;gap:8px;padding-bottom:9px}
+  #kitchen .krow{flex:1;min-height:0;align-items:stretch}
+  #kitchen .station{min-height:0;padding:9px 11px}
+  /* le grill devient la pièce maîtresse */
+  #grillStation{flex:1.7!important}
+  #grillSlots{flex:1;align-items:stretch}
+  #grillSlots .slot{max-width:none;flex:1;font-size:48px}
+  /* montage plus grand */
+  #montageRow{flex:1;align-items:stretch}
+  #montageRow .plate{min-height:0;padding:8px 6px}
+  .stack span{font-size:30px;margin-top:-10px}
+  /* fontaine plus grande */
+  #fountain{flex:1}
+  #fountain .holder{flex:1;min-height:0}
+  .holder .cupwrap{font-size:54px}
+  /* friteuse plus grande */
+  .fryrow{flex:1;align-items:stretch}
+  .fryst .fbaskets{min-height:0}
+  .fbasket{font-size:42px}
+  .cwrap .cslot{font-size:34px}
+  /* bacs gastro plus gros et bien remplis */
+  #ingRail{padding:13px 12px 9px;gap:12px}
+  .bin{min-width:98px;height:108px}
+  .bin .heap{inset:15px 5px 17px;font-size:34px}
+  .bin .heap svg{margin:-6px}
+  .bin .bn{font-size:10px}
+
+  /* ============================================================
+     CUISINE RÉALISTE — fini le "look menu"
+     ============================================================ */
+  /* bois plus profond + lumière chaude pour faire ressortir les objets */
+  #kitchen{background:
+    radial-gradient(85% 65% at 50% 4%, rgba(255,226,176,.30), transparent 55%),
+    linear-gradient(180deg, rgba(18,10,4,.34), transparent 74px),
+    repeating-linear-gradient(91deg, rgba(110,62,16,0) 0 48px, rgba(110,62,16,.08) 48px 50px),
+    repeating-linear-gradient(0deg, rgba(80,48,12,0) 0 7px, rgba(80,48,12,.05) 7px 8px),
+    linear-gradient(168deg,#d6a049,#c68b34 55%,#b1772a)}
+  /* plus aucun panneau : les stations deviennent transparentes */
+  #kitchen .station{background:none!important;border:none!important;box-shadow:none!important;padding:6px 6px 0;overflow:visible}
+  /* on masque les en-têtes texte (Grill / Montage / Fontaine…) -> ne garder que les boutons */
+  .shead{font-size:0!important;gap:4px;min-height:0;position:absolute;top:0;right:8px;z-index:6;width:auto}
+  .shead .cap{display:none!important}
+  .shead .power{font-size:11px!important}
+  .shead .stk{font-size:10px!important;position:relative;top:auto;left:auto}
+  .hood b{font-size:0}
+  /* === LE GRILL : objet encadré inox/cuivre posé sur le bois === */
+  .grillst{position:relative}
+  #grillSlots{border:none;
+    box-shadow:0 0 0 5px #7a4421, 0 0 0 8px #4f2c14, inset 0 5px 18px rgba(0,0,0,.85), 0 16px 26px rgba(30,12,2,.55)}
+  .grillst .power{position:relative;z-index:7}
+  /* === MONTAGE : vraies assiettes bombées posées sur le bois === */
+  #montageRow{gap:14px}
+  #montageRow .plate{border:none;border-radius:16px;
+    background:radial-gradient(120% 95% at 50% 28%, #ffffff, #e7edf1 62%, #c3ccd2);
+    box-shadow:0 14px 22px rgba(35,18,4,.42), inset 0 -7px 14px rgba(0,0,0,.13), inset 0 4px 7px rgba(255,255,255,.95)}
+  #montageRow .plate.has{background:radial-gradient(120% 95% at 50% 28%, #ffffff, #eef3f6 62%, #ccd5db)}
+  .plate .ph{font-size:0}                 /* on retire le texte "glisse un pain ici" */
+  .plate .ph::after{content:"🍽";font-size:24px;opacity:.28}
+  /* === LES BACS : posés directement sur le bois (plus de rail-boîte) === */
+  #ingRail{background:none!important;box-shadow:none!important;padding:8px 8px 6px;gap:15px}
+  .bin .bn{display:none}                   /* plus d'étiquettes texte */
+  .bin{box-shadow:inset 0 2px 0 #fff,inset 0 -9px 15px rgba(0,0,0,.2),0 5px 0 #8794a0,0 14px 22px rgba(30,14,2,.5)}
+  /* fontaine + friteuse : on retire les mini-étiquettes texte, on garde les objets */
+  .holder .hint,.cupSrc span,.lidSrc span,.rawbin span,.clabel{font-size:0!important}
+  .holder{border-style:solid;border-color:rgba(255,255,255,.65);
+    background:radial-gradient(120% 95% at 50% 30%, #fff, #e7edf1 64%, #c8d2d9);
+    box-shadow:0 13px 20px rgba(35,18,4,.4), inset 0 4px 7px rgba(255,255,255,.95)}
+  .holder .hint::after{content:"🥤";font-size:30px;opacity:.3}
+  /* petit liseré d'assiette */
+  #montageRow .plate::after{content:"";position:absolute;inset:9px;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.045);pointer-events:none;z-index:0}
+  /* poste boisson : socle de machine inox derrière les becs */
+  .spouts{background:linear-gradient(180deg,#eef3f6,#cdd8df);border-radius:11px;padding:5px;gap:5px;
+    box-shadow:inset 0 2px 4px rgba(255,255,255,.8),0 8px 14px rgba(30,14,2,.35),0 0 0 2px #aab6be}
+  .srcs .cupSrc,.srcs .lidSrc{box-shadow:0 6px 12px rgba(30,14,2,.35),inset 0 2px 3px #fff,inset 0 -4px 7px rgba(0,0,0,.14)}
+
+  /* ============================================================
+     OBJETS RÉELS — chaque slot devient un vrai ustensile
+     ============================================================ */
+  /* --- LE GRILL : des POÊLES rondes posées sur la plancha --- */
+  #grillSlots{justify-content:center;align-items:center;gap:20px;padding:10px 14px}
+  #grillSlots .slot{flex:0 0 auto!important;width:min(19vw,118px);height:min(19vw,118px);max-width:none!important;
+    border-radius:50%!important;overflow:visible!important;position:relative;
+    display:flex;align-items:center;justify-content:center;z-index:2;
+    background:radial-gradient(circle at 42% 36%, #54585e, #2c2f34 60%, #161719)!important;
+    border:none!important;
+    box-shadow:0 0 0 3px #71767d, 0 0 0 6px #3a3d42, inset 0 5px 11px rgba(255,255,255,.13), inset 0 -9px 16px rgba(0,0,0,.65), 0 9px 16px rgba(0,0,0,.5)!important}
+  /* manche de la poêle (vers la droite, non rogné) */
+  #grillSlots .slot::before{content:"";position:absolute;right:-34%;top:50%;transform:translateY(-50%) rotate(8deg);
+    width:42%;height:14px;border-radius:8px;z-index:-1;
+    background:linear-gradient(180deg,#3c2c1e,#20150d);box-shadow:0 3px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+  #grillSlots .slot .em{font-size:44px!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.7));z-index:2}
+  #grillSlots .slot .plus{font-size:0}                 /* poêle vide = juste la poêle */
+  #grillSlots .slot .bar{left:18%;right:18%;bottom:14%}
+  #grillSlots .slot.ready{box-shadow:0 0 0 3px #71767d, 0 0 0 6px #3a3d42, 0 0 16px rgba(120,255,160,.75), inset 0 -9px 16px rgba(0,0,0,.6)!important}
+  #grillSlots .slot.warn{box-shadow:0 0 0 3px #71767d, 0 0 0 6px #3a3d42, 0 0 16px rgba(255,190,60,.9), inset 0 -9px 16px rgba(0,0,0,.6)!important}
+  #grillSlots .slot.burnt::after{bottom:auto;top:auto}
+
+  /* --- LE MONTAGE : des ASSIETTES rondes blanches --- */
+  #montageRow{justify-content:center;align-items:center;gap:20px}
+  #montageRow .plate{flex:0 0 auto!important;width:min(21vw,128px);height:min(21vw,128px);min-height:0!important;
+    border-radius:50%!important;padding:0!important;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 42% 34%, #ffffff, #eef2f5 58%, #ccd5db)!important;
+    border:none!important;
+    box-shadow:0 13px 22px rgba(35,18,4,.42), inset 0 -8px 15px rgba(0,0,0,.12), inset 0 5px 9px rgba(255,255,255,.95)!important}
+  #montageRow .plate::after{content:"";position:absolute;inset:15%;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.06);pointer-events:none;z-index:0}
+  #montageRow .plate .stack{justify-content:center;align-items:center;z-index:1}
+  #montageRow .plate.has{background:radial-gradient(circle at 42% 34%, #ffffff, #f1f5f8 58%, #d2dbe1)!important}
+  #montageRow .plate .ph{font-size:0}
+  #montageRow .plate .ph::after{content:"";}
+
+  /* --- LA FRITEUSE : paniers grillagés dans la cuve --- */
+  .fbasket{border-radius:9px!important;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, transparent 2px 6px), rgba(40,28,10,.28)!important;
+    border:2px solid rgba(255,255,255,.45)!important;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.18), inset 0 2px 5px rgba(0,0,0,.3)!important}
+  .fbasket.ready{background:radial-gradient(circle at 50% 35%,#fff6dc,#ffd98c)!important;border-color:var(--yellow-d)!important;box-shadow:0 0 12px rgba(242,169,0,.6)!important}
+
+  /* ============================================================
+     ERGONOMIE — bacs d'ingrédients au CENTRE
+     ============================================================ */
+  #ingRail{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:11px;
+    align-content:stretch;margin:0!important;padding:7px 4px!important;background:none!important;box-shadow:none!important;min-height:0;
+    align-self:stretch}
+  #ingRail .bin{width:100%!important;min-width:0!important;height:100%!important;max-height:132px;align-self:center;
+    border-radius:9px 9px 14px 14px}
+  #ingRail .bin .heap{inset:14px 6px 9px;font-size:42px}
+  #ingRail .bin .heap svg{margin:-7px}
+  /* un petit liseré "étiquette de bac" en haut pour bien lire le contenu au survol */
+  #ingRail .bin .bs{top:-7px;right:-5px;font-size:11px}
+  /* éléments un peu plus grands partout */
+  #grillSlots .slot{width:min(20vw,126px)!important;height:min(20vw,126px)!important}
+  #grillSlots .slot .em{font-size:48px!important}
+  #montageRow .plate{width:min(22vw,134px)!important;height:min(22vw,134px)!important}
+  /* FRITEUSE : empilée verticalement -> cuve LARGE avec 2 paniers haut/bas */
+  .fryst{gap:7px}
+  .fryrow{flex-direction:column!important;gap:7px;flex:1;min-height:0}
+  .fryst .rawbin{flex:0 0 40px!important;width:100%;flex-direction:row;justify-content:center;align-items:center;gap:6px;font-size:26px}
+  .fryst .fbaskets{flex:1;flex-direction:column!important;gap:8px;min-height:0}
+  .fryst .fbasket{aspect-ratio:auto!important;flex:1 1 0!important;min-height:0!important;width:100%}
+  .fryst .fbasket .em{font-size:40px!important}
+  .cwrap{flex:0 0 auto}
+  .cwrap .cslots{display:flex;gap:6px}
+  .cwrap .cslot{font-size:32px}
+  /* poste boisson : on évite le holder trop étiré */
+  #fountain .holder{max-height:150px;align-self:stretch}
+
+  /* FRITEUSE : 2 GROS slots de frites bien visibles */
+  .fryst .fbasket .em{font-size:58px!important}
