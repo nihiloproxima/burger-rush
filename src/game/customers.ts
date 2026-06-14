@@ -73,8 +73,11 @@ export function spawnCustomer(){
   if(order.fries) tickets+=`<div class="tkt" data-k="fries">${ICONS.fries}</div>`;
   if(order.soda)  tickets+=`<div class="tkt" data-k="soda">${drinkSvg(order.soda)}</div>`;
   const badge = type!=='normal'?`<div class="badge">${TYPE_BADGE[type]}</div>`:'';
+  // friendly cartoon avatar: head (skin + hair + face), shoulders/torso, patience bar.
+  // NOTE: keep classes .bubble .tkt .body .head .patience .badge — other code relies on them.
+  const hairHue=(c.id*47)%360;
   el.innerHTML=`<div class="bubble">${tickets}</div>
-    <div class="body" style="--bc:${c.col[0]};--bc2:${c.col[1]}">${badge}<div class="head">${c.face}</div><div class="patience"></div></div>`;
+    <div class="body" style="--bc:${c.col[0]};--bc2:${c.col[1]};--hair:hsl(${hairHue} 38% 32%)">${badge}<div class="collar"></div><div class="head"><div class="hair"></div><div class="face">${c.face}</div></div><div class="patience"></div></div>`;
   $('#clients').appendChild(el);
 }
 export function deliverBurger(c,comp,consume){
