@@ -4,8 +4,10 @@ import { TOPPINGS, FLAVORS } from "../config/data";
 import { sfx } from "../audio/audio";
 import { ICONS, compMarks } from "../assets/icons";
 
-const unlockedToppings=()=>TOPPINGS.filter(t=>G.level>=t.at);
-const unlockedFlavors=()=>['cola'].concat(G.up.icetea?['icetea']:[], G.up.fanta?['fanta']:[]);
+export const unlockedToppings=()=>TOPPINGS.filter(t=>G.level>=t.at);
+export const unlockedFlavors=()=>['cola'].concat(G.up.icetea?['icetea']:[], G.up.fanta?['fanta']:[]);
+export const compEq=(a,b)=>TOPPINGS.every(t=>!!a[t.k]===!!b[t.k]);
+export const compOf=m=>({cheese:!!m.cheese,salad:!!m.salad,tomato:!!m.tomato,onion:!!m.onion});
 
 // ---- objectifs du service ----
 export function makeGoals(){

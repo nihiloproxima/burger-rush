@@ -1,5 +1,6 @@
 import { G, resetGameState } from "./state";
 import { SAVE_KEY, DEFAULT_UP, DEFAULT_STAFF, DEFAULT_STOCK } from "../config/defaults";
+import { clamp } from "./util";
 
 export function saveGame(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify(
   {money:G.money,level:G.level,xp:G.xp,prestige:G.prestige,totalServed:G.totalServed,music:G.music,up:G.up,staff:G.staff,stock:G.stock})); }catch(e){} }
@@ -12,3 +13,5 @@ export function renovate(){ G.prestige++; G.level=1; G.money=0; G.up={...DEFAULT
 export const repNeed=(L: number)=>Math.round(60*Math.pow(1.4,L-1));
 export function repInfo(){ let lvl=1, rem=G.xp, need=repNeed(1);
   while(rem>=need){ rem-=need; lvl++; need=repNeed(lvl); } return {level:lvl,cur:rem,need}; }
+export const repLevel=()=>repInfo().level;
+export const stars=()=>clamp(1+Math.floor((repLevel()-1)/2),1,5);

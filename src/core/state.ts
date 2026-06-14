@@ -1,4 +1,4 @@
-import { DEFAULT_UP, DEFAULT_STAFF, DEFAULT_STOCK, SERVICE_TIME } from "../config/defaults";
+import { DEFAULT_UP, DEFAULT_STAFF, DEFAULT_STOCK, SERVICE_TIME, BASE_COOK, POUR_RATE_BASE } from "../config/defaults";
 
 export const G: any = {
   money: 0, level: 1, xp: 0, prestige: 0, totalServed: 0, music: false,
@@ -12,8 +12,13 @@ export function resetGameState() {
   });
 }
 
+export const cookT=k=>BASE_COOK[k]/(1+0.16*G.up.speed);
+export const grillSide=()=>cookT('steak');              // cuisson d'une face (5s de base)
+export const grillChar=()=>grillSide()*1.4;             // marge avant que la face crame
 export const burnLimit=()=>4.8+G.up.chef*1.1;
+export const pourRate=()=>POUR_RATE_BASE*(1+0.22*G.up.fountain);
 export const maxQueue=()=>3+G.up.queue;
+export const patienceMax=()=>40+G.up.patience*6;   // 40s de patience de base par client
 export const staffCookInterval=()=>Math.max(3.2,7.5-G.staff.cook*0.9);
 export const staffServerInterval=()=>Math.max(2.6,6.5-G.staff.server*0.8);
 export const priceMult=()=>(1+G.up.price*0.2)*(1+G.prestige*0.25);
