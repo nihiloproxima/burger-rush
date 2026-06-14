@@ -4,7 +4,7 @@ import { TOPPINGS } from "../config/data";
 import { ICONS, compMarks, drinkSvg, cupSvg, lidSvg, OUT } from "../assets/icons";
 import { sfx } from "../audio/audio";
 import { stockHas, useStock, flashStock } from "../game/stock";
-import { updateGrillSlot } from "../stations/grill";
+import { updateGrillSlot, updateSteakCounterSlot } from "../stations/grill";
 import { updateMontagePlate } from "../stations/montage";
 import { updateFountain } from "../stations/fountain";
 import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
@@ -71,12 +71,13 @@ export function hoverHi(x,y){
   let valid=false;
   if(t){
     const K=drag.dragKind;
-    if(K==='steak'||K==='bun'||K==='cheese'||K==='salad'||K==='tomato'||K==='onion') valid = t.kind==='montage';
+    if(K==='steak') valid = (t.kind==='montage'||t.kind==='trash'||t.kind==='steakcounter');
+    else if(K==='bun'||K==='cheese'||K==='salad'||K==='tomato'||K==='onion') valid = t.kind==='montage';
     else if(K==='rawsteak') valid = t.kind==='grillplate';
-    else if(K==='burger') valid = (t.kind==='cust'||t.kind==='pass');
+    else if(K==='burger') valid = (t.kind==='cust'||t.kind==='pass'||t.kind==='trash');
     else if(K==='rawfries') valid = t.kind==='fryer';
-    else if(K==='cookedfries') valid = t.kind==='frycounter';
-    else if(K==='drink'||K==='fries') valid = (t.kind==='cust'||t.kind==='pass');  // servir OU stocker au passe
+    else if(K==='cookedfries') valid = (t.kind==='frycounter'||t.kind==='trash');
+    else if(K==='drink'||K==='fries') valid = (t.kind==='cust'||t.kind==='pass'||t.kind==='trash');  // servir, stocker au passe, ou jeter
     else valid = t.kind==='cust';
   }
   if(hoverEl&&hoverEl!==el)hoverEl.classList.remove('hover');
@@ -87,11 +88,25 @@ export function clearHover(){ if(hoverEl)hoverEl.classList.remove('hover'); hove
 export function handleDrop(d,target){
   const S=getS();
   if(!S||!S.running)return;
-  if(d.dragKind==='steak'){              // steak cuit (grill) → assiette qui a déjà un pain
+  if(target&&target.kind==='trash'){     // 🗑️ jeter une commande ratée / un steak cramé
+    if(d.dragKind==='burger') consumeBurger(d.source);
+    else if(d.dragKind==='steak'){ if(d.source.type==='grill'){ S.grill[d.source.i]=null; updateGrillSlot(d.source.i); } else if(d.source.type==='scount'){ S.steakCounter[d.source.i]=null; updateSteakCounterSlot(d.source.i); } }
+    else if(d.dragKind==='cookedfries'&&d.source.type==='basket'){ S.fryer[d.source.i]=null; updateFryerSlot(d.source.i); }
+    else if(d.dragKind==='fries'||d.dragKind==='drink') consumeSide(d.source);
+    sfx.err(); return;
+  }
+  if(d.dragKind==='steak'){              // steak cuit -> assiette (avec pain) OU comptoir à steaks
     if(target&&target.kind==='montage'){
-      const p=target.idx, s=S.grill[d.source.i], m=S.montage[p];
-      if(s&&s.phase==='ready'&&m&&m.bun&&!m.steak){
-        m.steak=true; S.grill[d.source.i]=null; updateGrillSlot(d.source.i); updateMontagePlate(p); sfx.pop(); }
+      const p=target.idx, m=S.montage[p];
+      if(m&&m.bun&&!m.steak){
+        if(d.source.type==='grill'){ const s=S.grill[d.source.i];
+          if(s&&s.phase==='ready'){ m.steak=true; S.grill[d.source.i]=null; updateGrillSlot(d.source.i); updateMontagePlate(p); sfx.pop(); } }
+        else if(d.source.type==='scount'){ if(S.steakCounter[d.source.i]){ m.steak=true; S.steakCounter[d.source.i]=null; updateSteakCounterSlot(d.source.i); updateMontagePlate(p); sfx.pop(); } }
+      }
+    } else if(target&&target.kind==='steakcounter'){
+      if(d.source.type==='grill'){ const s=S.grill[d.source.i];
+        if(s&&s.phase==='ready'){ let slot=S.steakCounter[target.idx]==null?target.idx:S.steakCounter.findIndex(x=>x==null);
+          if(slot>=0){ S.steakCounter[slot]=true; S.grill[d.source.i]=null; updateGrillSlot(d.source.i); updateSteakCounterSlot(slot); sfx.pop(); } } }
     }
   } else if(d.dragKind==='rawsteak'){    // bac steaks → grill
     if(target&&target.kind==='grillplate'){

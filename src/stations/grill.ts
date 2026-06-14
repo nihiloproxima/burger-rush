@@ -13,7 +13,8 @@ export function buildGrill(){
       `<span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span>`+
       `<span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>`+
     `</div>`+
-    `<div class="knobs" aria-hidden="true"><span class="knob"></span><span class="knob"></span><span class="knob"></span><span class="knob power"></span></div>`;
+    `<div class="knobs" aria-hidden="true"><span class="knob"></span><span class="knob"></span><span class="knob"></span><span class="knob power"></span></div>`+
+    (G.up.steakCounter>0 ? `<div class="cwrap scwrap"><span class="clabel">🥩 prêts</span><div class="slots cslots" id="steakCounter"></div></div>` : '');
   $('#cap-grill').textContent='x'+G.up.grill;
   $('#grillPower').addEventListener('click',()=>{ S.grillOn=!S.grillOn; if(S.grillOn)sfx.cook(); updateGrillPower(); });
   const fs=$('#grillSlots');
@@ -25,6 +26,13 @@ export function buildGrill(){
     fs.appendChild(el); }
   updateGrillPower();
   for(let i=0;i<S.grill.length;i++) updateGrillSlot(i);
+  const sc=$('#steakCounter');
+  if(sc){ for(let i=0;i<S.steakCounter.length;i++){ const el=document.createElement('div'); el.className='slot cslot scslot'; el.id='scount-'+i;
+      el.dataset.drop='steakcounter'; el.dataset.idx=String(i); el.innerHTML='<span class="plus"></span>';
+      el.addEventListener('pointerdown',e=>{ if(S.steakCounter[i]){ e.preventDefault(); beginInteraction(e,{dragKind:'steak',source:{type:'scount',i},el}); } });
+      sc.appendChild(el); }
+    for(let i=0;i<S.steakCounter.length;i++) updateSteakCounterSlot(i);
+  }
 }
 export function updateGrillPower(){ const S=getS(); const pw=$('#grillPower'),st=$('#grillStation'); if(!pw)return;
   pw.textContent=S.grillOn?'allumé':'éteint'; pw.classList.toggle('on',S.grillOn);

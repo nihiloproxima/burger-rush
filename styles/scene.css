@@ -147,9 +147,15 @@
     border-top:3px solid #e8c080;box-shadow:0 -3px 8px rgba(0,0,0,.16) inset,0 6px 14px rgba(0,0,0,.32)}
 
   /* LE PASSE : étagère inox "prêt-à-servir" — pose burgers/frites/boissons ici */
-  #pass{min-height:88px!important;gap:13px;padding:11px 18px;align-items:center;justify-content:flex-start}
+  #pass{min-height:88px!important;gap:13px;padding:11px 18px;align-items:center;justify-content:flex-start;position:relative;padding-right:82px!important}
   #pass::before{content:"";position:absolute;left:14px;right:14px;top:9px;bottom:9px;border-radius:12px;pointer-events:none;
     border:2px dashed rgba(120,140,155,.35)}
+  #trashBin{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:6;
+    width:56px;height:56px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;
+    background:linear-gradient(180deg,#9aa6b0,#6e7a84);border:2px solid #51606a;color:#fff;
+    box-shadow:0 4px 0 #4a5862,inset 0 1px 0 rgba(255,255,255,.35)}
+  #trashBin.hover{background:linear-gradient(180deg,#ef7a6f,#c5342c);border-color:#9e2820;
+    box-shadow:0 0 0 3px #fff,0 0 16px rgba(232,69,60,.85)}
   #passHint{position:relative;z-index:1}
   #passHint::after{content:"🍔 🍟 🥤  pose les commandes prêtes ici — elles attendent le client";font-size:12px}
   .chip{width:62px!important;height:62px!important;border-radius:16px;font-size:34px;z-index:1}

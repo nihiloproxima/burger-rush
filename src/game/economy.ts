@@ -80,6 +80,7 @@ export function dropCoin(anchor,total,tip){
   coin.style.top=clamp(r.top-car.top+r.height-18,2,car.height-30)+'px';
   coin.addEventListener('pointerdown',e=>{ e.stopPropagation(); e.preventDefault(); collectCoin(coin); });
   ca.appendChild(coin); S.coins.push(coin);
+  setTimeout(()=>{ if(coin.parentNode) collectCoin(coin); }, 450);   // récolte auto (plus besoin de cliquer)
 }
 export function collectCoin(coin){
   const S=getS();
