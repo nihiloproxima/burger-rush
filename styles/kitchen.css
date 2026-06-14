@@ -449,19 +449,11 @@
   #grillSlots .screw-bl{bottom:8px;left:8px}
   #grillSlots .screw-br{bottom:8px;right:8px}
 
-  /* molettes de contrôle sous la grille (insérées via ::after de .grillst) */
-  /* on ne peut pas injecter du HTML via CSS, donc on décore le bas du cadre */
+  /* molettes de contrôle : désormais une vraie rangée DOM .knobs (voir plus bas) */
   .grillst .shead{
     position:relative !important;top:auto !important;right:auto !important;
     display:flex !important;flex-direction:row !important;align-items:center !important;
     gap:8px;padding:2px 4px;z-index:6;
-  }
-  /* knob décoratif — simulé via les boutons existants .power */
-  .grillst .shead .power{
-    width:28px !important;height:28px !important;border-radius:50% !important;padding:0 !important;
-    font-size:14px !important;
-    background:radial-gradient(circle at 38% 32%, #ffe7c2, #e8453c 70%, #b3322a) !important;
-    box-shadow:0 3px 5px rgba(0,0,0,.4), 0 0 12px rgba(232,69,60,.6), inset 0 1px 0 rgba(255,255,255,.5) !important;
   }
 
   /* quand le grill est éteint, atténuer les flammes */
@@ -564,3 +556,72 @@
       repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 40px, rgba(120,70,20,.06) 40px 42px),
       linear-gradient(180deg, rgba(95,58,18,.30), rgba(70,42,12,.12)) !important;
     box-shadow:inset 0 3px 7px rgba(40,22,5,.30), 0 12px 20px rgba(0,0,0,.30) !important}
+
+  /* ============================================================
+     LAYER 4 — DÉCO DOM : molettes du grill, bouteilles de sauce,
+     cartons de frites brandés, finition assiettes (maquette-A)
+     Tout est purement décoratif (pointer-events:none, aria-hidden).
+     ============================================================ */
+
+  /* ---- molettes (.knobs / .knob) sous le cooktop du grill ---- */
+  .grillst .knobs{
+    flex:0 0 auto;height:34px;display:flex;align-items:center;justify-content:flex-end;
+    gap:10px;padding:0 6px;pointer-events:none;z-index:6;
+  }
+  .grillst .knob{
+    width:26px;height:26px;border-radius:50%;position:relative;flex:0 0 auto;pointer-events:none;
+    background:radial-gradient(circle at 38% 32%, #f2f2f0, #9aa0a3 70%, #6f7679);
+    box-shadow:0 3px 5px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .grillst .knob::after{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);
+    width:3px;height:8px;border-radius:2px;background:#52585b}
+  .grillst .knob.power{
+    background:radial-gradient(circle at 38% 32%, #ffe7c2, #e8453c 70%, #b3322a);
+    box-shadow:0 3px 5px rgba(0,0,0,.4), 0 0 12px rgba(232,69,60,.6), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .grillst .knob.power::after{content:"⏻";top:0;width:auto;height:auto;font-size:13px;color:#fff;
+    left:50%;transform:translateX(-50%);background:none}
+  /* lueur rouge de la molette power seulement quand le grill est allumé */
+  .grillst:not(.gril-on) .knob.power{box-shadow:0 3px 5px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
+    filter:saturate(.5) brightness(.92)}
+
+  /* ---- bouteilles de sauce déco (.sauces / .bottle) sur la fontaine ---- */
+  #fountain{position:relative}
+  #fountain .sauces{position:absolute;right:6px;bottom:6px;z-index:5;display:flex;gap:8px;
+    pointer-events:none;transform:scale(.62);transform-origin:bottom right}
+  .bottle{width:42px;height:108px;border-radius:13px 13px 9px 9px;position:relative;flex:0 0 auto;pointer-events:none;
+    background:linear-gradient(100deg, var(--bd), var(--bl) 45%, var(--bd));
+    box-shadow:0 10px 18px rgba(40,15,5,.4), inset 2px 0 4px rgba(255,255,255,.45), inset -3px 0 6px rgba(0,0,0,.25)}
+  .bottle::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    width:15px;height:15px;border-radius:5px 5px 3px 3px;
+    background:linear-gradient(180deg, #cfe8ef, #9cc3cf);box-shadow:inset 0 1px 0 #fff}
+  .bottle::after{content:"";position:absolute;top:16px;left:7px;width:8px;height:58px;border-radius:6px;
+    background:rgba(255,255,255,.4)}
+  .bottle.kup{--bd:#c5342c;--bl:#f2675e}
+  .bottle.must{--bd:#d99a16;--bl:#ffce5a}
+  .bottle.mayo{--bd:#cdbfa0;--bl:#fbf3df}
+
+  /* ---- cartons de frites brandés (.cslot du comptoir friteuse) ---- */
+  /* on transforme les emplacements prêts en gobelets carton rouge/blanc */
+  .cwrap .cslot{position:relative;overflow:visible}
+  .cwrap .cslot.full.ready{
+    border:none !important;border-radius:3px 3px 7px 7px !important;
+    background:linear-gradient(100deg, #d23b30, #f15a4c 48%, #d23b30) !important;
+    box-shadow:0 8px 14px rgba(40,15,5,.4), inset -3px 0 5px rgba(120,20,10,.4),
+      inset 3px 0 5px rgba(255,255,255,.35) !important;
+    cursor:grab}
+  /* bande blanche du carton */
+  .cwrap .cslot.full.ready::before{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;
+    background:linear-gradient(180deg, #fff, #f1e4cf);border-radius:0 0 5px 5px;z-index:0;pointer-events:none}
+  /* les frites dépassent au-dessus du carton */
+  .cwrap .cslot.full.ready .em{position:relative;z-index:1;transform:translateY(-12%)}
+
+  /* ---- finition assiettes & nourriture (glossy) ---- */
+  /* léger reflet brillant sur l'assiette de montage prête (céramique) */
+  #montageRow .plate.ready::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:0;
+    pointer-events:none;
+    background:radial-gradient(60% 40% at 32% 18%, rgba(255,255,255,.55), transparent 60%)}
+  #montageRow .plate .stack{position:relative;z-index:1}
+  /* finition appétissante : les emoji/SVG de nourriture cuite gagnent un léger glacis */
+  #grillSlots .slot.ready .em, .fbasket.ready .em, #montageRow .plate.ready .stack{
+    filter:drop-shadow(0 2px 3px rgba(60,30,5,.35)) saturate(1.06)}

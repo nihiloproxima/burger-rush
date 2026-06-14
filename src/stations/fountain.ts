@@ -19,7 +19,8 @@ export function buildFountain(){
       </div>
       <div class="spouts">${spouts}</div>
     </div>
-    <div class="holder" id="cupHolder" data-drop="cupholder"></div>`;
+    <div class="holder" id="cupHolder" data-drop="cupholder"></div>
+    <div class="sauces" aria-hidden="true"><span class="bottle kup"></span><span class="bottle must"></span><span class="bottle mayo"></span></div>`;
   $('#cupSrc').addEventListener('pointerdown',e=>{ e.preventDefault(); beginInteraction(e,{dragKind:'cup',source:{type:'cupsrc'},el:$('#cupSrc')}); });
   $('#lidSrc').addEventListener('pointerdown',e=>{ e.preventDefault(); beginInteraction(e,{dragKind:'lid',source:{type:'lidsrc'},el:$('#lidSrc')}); });
   $('#fountain').querySelectorAll('.spout').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); spoutTap(b.dataset.f); }));

@@ -9,7 +9,11 @@ export function buildGrill(){
   const S=getS();
   const st=$('#grillStation');
   st.innerHTML=`<div class="shead">🔥 Grill <span class="cap" id="cap-grill"></span><button class="power" id="grillPower">éteint</button></div>
-    <div class="slots grillplate" id="grillSlots" data-drop="grillplate"></div>`;
+    <div class="slots grillplate" id="grillSlots" data-drop="grillplate">`+
+      `<span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span>`+
+      `<span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>`+
+    `</div>`+
+    `<div class="knobs" aria-hidden="true"><span class="knob"></span><span class="knob"></span><span class="knob"></span><span class="knob power"></span></div>`;
   $('#cap-grill').textContent='x'+G.up.grill;
   $('#grillPower').addEventListener('click',()=>{ S.grillOn=!S.grillOn; if(S.grillOn)sfx.cook(); updateGrillPower(); });
   const fs=$('#grillSlots');
