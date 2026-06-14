@@ -1,0 +1,76 @@
+import { getS, G, staffCookInterval, staffServerInterval, grillSide, grillChar, burnLimit, maxQueue, pourRate } from "../core/state";
+import { $, clamp } from "../core/util";
+import { SERVICE_TIME, COMBO_WINDOW } from "../config/defaults";
+import { sfx } from "../audio/audio";
+import { updateGrillSlot, grillTap } from "../stations/grill";
+import { updateFryerSlot } from "../stations/fryer";
+import { updateFountain } from "../stations/fountain";
+import { spawnCustomer, autoServe } from "../game/customers";
+import { updateCombo, floatText } from "../game/economy";
+import { endService } from "../ui/screens";
+
+// ===================================================================
+//  LOOP
+// ===================================================================
+let last=0,raf: number|null=null;
+export function tick(dt){
+  const S=getS();
+  // grill : 2 faces (à retourner), ne cuit que si allumé, peut brûler
+  for(let i=0;i<S.grill.length;i++){ const s=S.grill[i]; if(!s)continue;
+    const SI=grillSide();
+    if(s.phase==='A'){ if(S.grillOn) s.t+=dt; if(s.t>=SI+grillChar()){ s.phase='burnt'; sfx.burn(); } updateGrillSlot(i); }
+    else if(s.phase==='B'){ if(S.grillOn) s.t+=dt; if(s.t>=SI){ s.phase='ready'; s.readyT=0; } updateGrillSlot(i); }
+    else if(s.phase==='ready'){ s.readyT+=dt; if(s.readyT>=burnLimit()){ s.phase='burnt'; sfx.burn(); } updateGrillSlot(i); }
+  }
+  // friteuse : ne cuit que si elle est allumée
+  for(let i=0;i<S.fryer.length;i++){ const b=S.fryer[i]; if(!b||b.state!=='cooking')continue;
+    if(S.fryerOn){ b.t+=dt; if(b.t>=b.dur){ b.state='cooked'; sfx.pop(); } }
+    updateFryerSlot(i);
+  }
+  // fountain : remplissage auto jusqu'à plein
+  if(S.fount.cup && S.fount.cup.state==='filling'){
+    S.fount.cup.fill+=dt*pourRate();
+    if(S.fount.cup.fill>=1){ S.fount.cup.fill=1; S.fount.cup.state='filled'; sfx.pop(); }
+    updateFountain();
+  }
+  // combo timer
+  if(S.combo>0){ S.comboT+=dt; if(S.comboT>COMBO_WINDOW){ S.combo=0; updateCombo(); } }
+  // --- staff (assiste le joueur, ne le remplace pas) ---
+  if(G.staff.cook>0){ S.cookT-=dt; if(S.cookT<=0){ S.cookT=staffCookInterval();
+    const free=S.grill.findIndex(x=>!x);
+    const need=S.customers.some(c=>!c.filledB.every(Boolean));
+    if(free>=0 && need) grillTap(free); } }
+  if(G.staff.server>0){ S.serverT-=dt; if(S.serverT<=0){ S.serverT=staffServerInterval(); autoServe(); } }
+  // spawn
+  S.spawnT-=dt;
+  if(S.spawnT<=0 && S.customers.length<maxQueue() && S.time>10){   // plus de nouveaux clients à 10s de la fin
+    spawnCustomer();
+    const base=Math.max(2.2,5.0-G.level*0.18);
+    S.spawnT=base*(0.8+Math.random()*0.6);
+  }
+  // patience
+  for(let i=S.customers.length-1;i>=0;i--){ const c=S.customers[i]; c.patience-=dt;
+    const el=$('#cust-'+c.id);
+    if(el){ const p=clamp(c.patience/c.maxP,0,1), bar=el.querySelector('.patience');
+      bar.style.transform='scaleX('+p+')';
+      bar.style.background=p>.5?'var(--green)':p>.25?'var(--yellow)':'var(--red)'; }
+    if(c.patience<=0){ S.lost++;
+      if(el){ el.classList.add('leaving'); floatText(el,'😡','var(--red)'); setTimeout(()=>el.remove(),400); }
+      S.customers.splice(i,1);
+    }
+  }
+}
+export function loop(ts){
+  const S=getS();
+  if(!S||!S.running){ raf=null; return; }
+  if(!last)last=ts;
+  let dt=(ts-last)/1000; last=ts; if(dt>0.1)dt=0.1;
+  S.time-=dt;
+  if(S.time<=0){ S.time=0; endService(); return; }
+  $('#timerVal').textContent=Math.ceil(S.time);
+  $('#timerBar').style.transform='scaleX('+(S.time/SERVICE_TIME)+')';
+  tick(dt);
+  raf=requestAnimationFrame(loop);
+}
+export function startLoop(){ last=0; raf=requestAnimationFrame(loop); }
+export function stopLoop(){ if(raf)cancelAnimationFrame(raf); raf=null; }
