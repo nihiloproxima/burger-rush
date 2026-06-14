@@ -154,3 +154,94 @@
   #passHint::after{content:"🍔 🍟 🥤  pose les commandes prêtes ici — elles attendent le client";font-size:12px}
   .chip{width:62px!important;height:62px!important;border-radius:16px;font-size:34px;z-index:1}
   .chip .marks{top:-9px;font-size:14px}
+
+  /* ============================================================
+     PROFONDEUR DE SCÈNE — salle (fond) → comptoir (milieu) → cuisine (devant)
+     Bloc final : prime sur les règles précédentes.
+     ============================================================ */
+
+  /* --- LAYER 1 : la salle à manger derrière les clients --- */
+  /* On repeint le fond de #counterArea en « mur chaud + sol » pour suggérer une salle */
+  #counterArea{
+    overflow:hidden;
+    background:
+      /* lumière douce du plafond */
+      radial-gradient(120% 70% at 50% -8%, rgba(255,238,205,.40), transparent 58%),
+      /* plinthe / transition mur → comptoir, en bas */
+      linear-gradient(0deg, rgba(60,38,18,.30) 0 6%, transparent 14%),
+      /* mur chaud du fond */
+      linear-gradient(180deg, #7a5436 0%, #8a6242 26%, #9a6f49 52%, #8a6242 78%, #6e4a30 100%) !important;
+  }
+  /* léger flou de profondeur sur le mur (grain bois discret), garde le reflet chaud */
+  #counterArea::before{z-index:0;background:
+    repeating-linear-gradient(90deg, rgba(0,0,0,.04) 0 1px, transparent 1px 64px),
+    radial-gradient(120% 70% at 50% -10%, rgba(255,255,255,.16), transparent 55%) !important}
+
+  /* L'élément décoratif injecté par buildDecor() : la salle proprement dite */
+  .diningRoom{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    filter:blur(.4px);opacity:.92}
+  /* la fenêtre lumineuse du fond */
+  .dr-window{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:38%;height:52%;
+    border-radius:10px 10px 4px 4px;
+    background:linear-gradient(180deg,#fff6df 0%,#ffe9bd 45%,#f4cf96 100%);
+    box-shadow:0 0 38px 12px rgba(255,235,190,.55),
+      inset 0 0 0 5px #6e4a30, inset 0 0 0 8px rgba(255,255,255,.18),
+      0 10px 22px rgba(40,22,8,.35)}
+  /* croisillon de fenêtre */
+  .dr-mullion{position:absolute;inset:8px;
+    background:
+      linear-gradient(90deg, transparent calc(50% - 2px), rgba(110,74,48,.85) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px)),
+      linear-gradient(180deg, transparent calc(50% - 2px), rgba(110,74,48,.85) calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2px))}
+  /* rebord de fenêtre */
+  .dr-sill{position:absolute;left:-6%;right:-6%;bottom:-9px;height:11px;border-radius:4px;
+    background:linear-gradient(180deg,#caa06a,#8a5e34);box-shadow:0 5px 9px rgba(40,22,8,.4)}
+  /* lampes suspendues chaudes */
+  .dr-lamp{position:absolute;top:0;width:26px;height:34px;border-radius:0 0 50% 50%;
+    background:radial-gradient(circle at 50% 25%,#fff1c8,#e2a23f 70%,#b97c2a);
+    box-shadow:0 8px 26px 6px rgba(255,205,120,.50),inset 0 -3px 5px rgba(120,70,20,.4)}
+  .dr-lamp::before{content:"";position:absolute;top:-44px;left:50%;transform:translateX(-50%);
+    width:2px;height:46px;background:rgba(40,24,10,.55)}
+  .dr-lamp1{left:14%}
+  .dr-lamp2{left:50%;transform:translateX(-50%);top:-4px}
+  .dr-lamp3{right:14%}
+  /* banquettes / silhouettes de tables en bas, sous la fenêtre */
+  .dr-booth{position:absolute;bottom:6%;height:26%;border-radius:14px 14px 4px 4px;
+    background:linear-gradient(180deg,#6f4a2c,#4f3320);box-shadow:0 8px 16px rgba(30,16,6,.4),inset 0 3px 0 rgba(255,200,140,.2)}
+  .dr-booth1{left:3%;width:22%}
+  .dr-booth2{right:3%;width:22%}
+  /* tableaux au mur */
+  .dr-frame{position:absolute;top:16%;width:42px;height:54px;border-radius:3px;
+    background:linear-gradient(160deg,#f3dcae,#d6ae72);
+    box-shadow:0 4px 9px rgba(30,16,6,.4),inset 0 0 0 4px #6e4a30,inset 0 0 0 6px rgba(255,255,255,.25)}
+  .dr-frame1{left:7%;transform:rotate(-3deg)}
+  .dr-frame2{right:7%;transform:rotate(3deg)}
+
+  /* clients toujours au-dessus de la salle + scrim de lisibilité derrière les bulles */
+  #clients{position:relative;z-index:2}
+  /* scrim doux derrière la zone des clients pour que les bulles « COMMANDE » restent lisibles */
+  #clients::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;z-index:-1;pointer-events:none;
+    background:radial-gradient(120% 100% at 50% 0%, rgba(35,20,8,.34), transparent 72%)}
+  .cust .bubble{backdrop-filter:saturate(1.05)}
+
+  /* vignette chaude + lumière zénithale par-dessus toute la zone salle */
+  #counterArea::after{z-index:4 !important;
+    background:radial-gradient(120% 80% at 50% -6%, rgba(255,244,215,.22), transparent 50%) !important;
+    box-shadow:inset 0 0 150px rgba(45,26,8,.42), inset 0 -10px 30px rgba(45,26,8,.30) !important}
+
+  /* --- LAYER 2 : LE COMPTOIR (rebord bois surélevé, séparateur 3D) --- */
+  .counterLedge{height:34px !important;z-index:5 !important;position:relative;
+    background:
+      /* reflet du dessus arrondi */
+      linear-gradient(180deg, #f0cf97 0 4px, transparent 4px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,.07) 0 9px, rgba(255,255,255,.07) 9px 13px),
+      linear-gradient(180deg, var(--wood1) 0%, #b07e44 38%, var(--wood-edge) 72%, #5e3410 100%) !important;
+    border-top:3px solid #f3d49d !important;
+    border-radius:0 0 4px 4px;
+    box-shadow:
+      inset 0 2px 0 rgba(255,236,200,.7),
+      inset 0 -4px 8px rgba(0,0,0,.30),
+      0 8px 18px rgba(0,0,0,.42),        /* ombre portée du comptoir sur la cuisine */
+      0 2px 4px rgba(0,0,0,.30) !important}
+
+  /* --- LAYER 3 : PLAN DE TRAVAIL INOX (la cuisine repose sur l'inox brossé) --- */
+  /* (cf. kitchen.css pour le worktop ; ici on assure la bonne séparation visuelle) */

@@ -530,3 +530,37 @@
     box-shadow:inset 0 3px 7px rgba(60,35,5,.20) !important;
     border-radius:14px !important;
   }
+
+  /* ============================================================
+     LAYER 3 — PLAN DE TRAVAIL INOX (la cuisine repose sur l'acier brossé)
+     Bloc final : la ligne de stations se pose sur un worktop inox sombre,
+     contraste pro-cuisine sous le bois chaud du comptoir.
+     ============================================================ */
+  #kitchen{position:relative;padding-top:9px;
+    /* lumière chaude zénithale + acier inoxydable brossé sombre */
+    background:
+      radial-gradient(90% 60% at 50% 2%, rgba(255,226,176,.26), transparent 58%),  /* halo chaud */
+      linear-gradient(180deg, rgba(0,0,0,.34), transparent 60px),                   /* ombre du comptoir */
+      repeating-linear-gradient(93deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.05) 2px 5px), /* brossage inox */
+      linear-gradient(180deg, #8b97a0 0%, #6f7c86 30%, #59656e 64%, #46515a 100%) !important; /* inox sombre */
+  }
+  /* arête avant brillante du plan de travail (chant inox sous le comptoir) */
+  #kitchen::before{content:"";position:absolute;top:0;left:0;right:0;height:7px;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.05) 55%, rgba(0,0,0,.18));
+    box-shadow:0 2px 5px rgba(0,0,0,.25)}
+  /* reflet doux qui balaie le worktop inox */
+  #kitchen::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(60% 120% at 22% 0%, rgba(255,255,255,.10), transparent 50%),
+      radial-gradient(60% 120% at 80% 0%, rgba(255,255,255,.07), transparent 52%)}
+  #kitchen .krow{position:relative;z-index:1}
+  /* la hotte garde sa place au-dessus du worktop */
+  #kitchen .hood{z-index:3}
+
+  /* Les stations conservent leurs ombres riches ; le worktop sombre renforce
+     déjà le contraste « posé sur l'inox ». On ne reécrase pas leurs box-shadow. */
+  #kitchen .station{position:relative;z-index:1}
+  /* le bois chaud du rail d'ingrédients tranche sur l'inox sombre du plan */
+  #ingRail{background:
+      repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 40px, rgba(120,70,20,.06) 40px 42px),
+      linear-gradient(180deg, rgba(95,58,18,.30), rgba(70,42,12,.12)) !important;
+    box-shadow:inset 0 3px 7px rgba(40,22,5,.30), 0 12px 20px rgba(0,0,0,.30) !important}
