@@ -54,11 +54,11 @@
   /* micro-expression pop: quick scale bounce when the mood changes */
   .body .head .face.pop{animation:facePop .32s cubic-bezier(.3,1.6,.5,1)}
   @keyframes facePop{0%{transform:scale(.8)}55%{transform:scale(1.14)}100%{transform:scale(1)}}
-  /* patience gauge: track behind + coloured fill (.patience) the loop scaleX's */
-  .ptrack{position:absolute;bottom:-9px;left:6px;right:6px;height:7px;border-radius:5px;z-index:0;
-    background:rgba(40,24,10,.34);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
-  .patience{position:absolute;bottom:-9px;left:6px;right:6px;height:7px;border-radius:5px;background:var(--green);transform-origin:left;z-index:1;
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 1px 2px rgba(0,0,0,.2)}
+  /* patience gauge: depleting bar on the order card (.patience = coloured fill the loop scaleX's, .ptrack = track behind) */
+  .bubble .ptrack{position:absolute;bottom:-11px;left:4px;right:4px;height:9px;border-radius:6px;z-index:4;
+    background:rgba(40,24,10,.38);box-shadow:inset 0 1px 2px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.5)}
+  .bubble .patience{position:absolute;bottom:-11px;left:4px;right:4px;height:9px;border-radius:6px;background:var(--green);transform-origin:left;z-index:5;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 1px 2px rgba(0,0,0,.25)}
 
   #pass{flex:0 0 auto;min-height:62px;display:flex;align-items:center;gap:9px;padding:8px 12px;overflow-x:auto;touch-action:pan-x;z-index:3;
     background:var(--brushed),linear-gradient(180deg,#eef3f6,#d2dce3);border-top:2px solid #b9c6cf;

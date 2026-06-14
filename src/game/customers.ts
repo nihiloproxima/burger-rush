@@ -157,8 +157,8 @@ export function spawnCustomer(){
   // friendly cartoon avatar: head (skin + hair + face), shoulders/torso, patience bar.
   // NOTE: keep classes .bubble .tkt .body .head .patience .badge — other code relies on them.
   const hairHue=c.look.hairHue;
-  el.innerHTML=`<div class="bubble">${tickets}</div>
-    <div class="body" style="--bc:${c.col[0]};--bc2:${c.col[1]};--hair:hsl(${hairHue} 38% 32%);--skin:${c.look.skin}">${badge}<div class="collar"></div><div class="head"><div class="hair"></div><div class="face">${customerFaceSvg(c,0)}</div></div><i class="ptrack"></i><div class="patience"></div></div>`;
+  el.innerHTML=`<div class="bubble">${tickets}<i class="ptrack"></i><div class="patience"></div></div>
+    <div class="body" style="--bc:${c.col[0]};--bc2:${c.col[1]};--hair:hsl(${hairHue} 38% 32%);--skin:${c.look.skin}">${badge}<div class="collar"></div><div class="head"><div class="hair"></div><div class="face">${customerFaceSvg(c,0)}</div></div></div>`;
   $('#clients').appendChild(el);
 }
 export function deliverBurger(c,comp,consume){
