@@ -380,3 +380,153 @@
 
   /* FRITEUSE : 2 GROS slots de frites bien visibles */
   .fryst .fbasket .em{font-size:58px!important}
+
+  /* ============================================================
+     WARM-WOOD DINER VISUAL OVERHAUL — maquette-A fidelity
+     ============================================================ */
+
+  /* ---- GRILL STATION : flaming plancha encadrée ---- */
+  /* Le cadre du grill : gradient brun-rouge chaud (grill-frame) */
+  .grillst{
+    background:linear-gradient(180deg, var(--grill-frame), var(--grill-frame-d)) !important;
+    border:2px solid #6e2d15 !important;
+    border-radius:18px !important;
+    box-shadow:0 20px 38px rgba(40,15,5,.5), inset 0 3px 0 rgba(255,200,150,.4), inset 0 -8px 14px rgba(0,0,0,.35) !important;
+    padding:14px !important;
+    display:flex;flex-direction:column;gap:10px;
+    overflow:visible !important;
+  }
+  /* Lueur de braises sous le grill — déborde en bas */
+  .grillst::before{content:"";position:absolute;left:-20px;right:-20px;bottom:-22px;top:42%;border-radius:40px;z-index:-1;
+    background:radial-gradient(70% 100% at 50% 100%, rgba(255,140,30,.85), rgba(255,70,20,.35) 45%, transparent 72%);
+    filter:blur(6px);animation:grillEmbers 2.6s ease-in-out infinite;pointer-events:none}
+  @keyframes grillEmbers{0%,100%{opacity:.55;transform:scaleY(.96)}50%{opacity:1;transform:scaleY(1.05)}}
+
+  /* Surface de cuisson (cooktop) : dessus de la plancha beige/crème */
+  #grillSlots{
+    flex:1;position:relative;border-radius:14px !important;
+    background:
+      radial-gradient(120% 90% at 50% 120%, rgba(255,150,40,.28), transparent 58%),
+      repeating-linear-gradient(180deg, transparent 0 15px, rgba(0,0,0,.40) 15px 20px, rgba(150,120,90,.50) 20px 21px, rgba(0,0,0,.40) 21px 22px),
+      radial-gradient(120% 85% at 50% 128%, rgba(255,95,20,.50), transparent 60%),
+      linear-gradient(180deg, var(--grill-surf), var(--grill-surf-d)) !important;
+    border:1px solid #b9a373 !important;
+    box-shadow:inset 0 4px 12px rgba(90,60,20,.35), inset 0 -2px 0 rgba(255,255,255,.5),
+      0 0 0 5px #7a4421, 0 0 0 8px #4f2c14, 0 16px 26px rgba(30,12,2,.55) !important;
+  }
+  /* vis d'angle façon plancha (pure CSS, 4 coins) */
+  #grillSlots::before{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:96%;z-index:1;pointer-events:none;
+    transform-origin:bottom;mix-blend-mode:screen;filter:blur(2px);
+    background:
+      radial-gradient(17px 56px at 11% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
+      radial-gradient(20px 74px at 27% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%),
+      radial-gradient(16px 50px at 42% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
+      radial-gradient(21px 80px at 57% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%),
+      radial-gradient(16px 54px at 72% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
+      radial-gradient(20px 72px at 88% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%);
+    animation:grillflames 1.05s ease-in-out infinite;
+  }
+  /* chaleur qui monte par-dessus la plancha */
+  #grillSlots::after{content:"";position:absolute;top:-12px;left:5%;right:5%;height:42px;pointer-events:none;z-index:4;
+    background:
+      radial-gradient(8px 18px at 30% 100%, rgba(255,255,255,.32), transparent 70%),
+      radial-gradient(8px 16px at 55% 100%, rgba(255,255,255,.28), transparent 70%),
+      radial-gradient(7px 14px at 78% 100%, rgba(255,255,255,.26), transparent 70%);
+    filter:blur(2px);animation:grillHeat 2.2s linear infinite;opacity:.75}
+  @keyframes grillHeat{0%{transform:translateY(6px);opacity:0}25%{opacity:.75}100%{transform:translateY(-18px);opacity:0}}
+
+  /* vis décoratives aux 4 coins du cooktop */
+  #grillSlots .screw-tl,
+  #grillSlots .screw-tr,
+  #grillSlots .screw-bl,
+  #grillSlots .screw-br{
+    position:absolute;width:9px;height:9px;border-radius:50%;z-index:5;pointer-events:none;
+    background:radial-gradient(circle at 35% 30%, #ffd98c, #c9952f);
+    box-shadow:0 1px 2px rgba(0,0,0,.4)}
+  #grillSlots .screw-tl{top:8px;left:8px}
+  #grillSlots .screw-tr{top:8px;right:8px}
+  #grillSlots .screw-bl{bottom:8px;left:8px}
+  #grillSlots .screw-br{bottom:8px;right:8px}
+
+  /* molettes de contrôle sous la grille (insérées via ::after de .grillst) */
+  /* on ne peut pas injecter du HTML via CSS, donc on décore le bas du cadre */
+  .grillst .shead{
+    position:relative !important;top:auto !important;right:auto !important;
+    display:flex !important;flex-direction:row !important;align-items:center !important;
+    gap:8px;padding:2px 4px;z-index:6;
+  }
+  /* knob décoratif — simulé via les boutons existants .power */
+  .grillst .shead .power{
+    width:28px !important;height:28px !important;border-radius:50% !important;padding:0 !important;
+    font-size:14px !important;
+    background:radial-gradient(circle at 38% 32%, #ffe7c2, #e8453c 70%, #b3322a) !important;
+    box-shadow:0 3px 5px rgba(0,0,0,.4), 0 0 12px rgba(232,69,60,.6), inset 0 1px 0 rgba(255,255,255,.5) !important;
+  }
+
+  /* quand le grill est éteint, atténuer les flammes */
+  .grillst:not(.gril-on) #grillSlots::before{opacity:.08 !important;animation:none}
+  .grillst:not(.gril-on) #grillSlots::after{opacity:.12 !important;animation:none}
+  .grillst:not(.gril-on) .grillst::before{opacity:.2 !important;animation:none}
+
+  /* ---- BACS D'INGRÉDIENTS : cageots en bois ---- */
+  /* Remplacer le look inox par des cageots à planches (maquette .crate) */
+  #ingRail .bin{
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 13px, rgba(90,55,20,.10) 13px 14px),
+      linear-gradient(180deg, #d9b87e, var(--crate) 60%, var(--crate-d)) !important;
+    border:2px solid #9c7440 !important;
+    border-radius:10px 10px 12px 12px !important;
+    box-shadow:0 12px 20px rgba(40,15,5,.45), inset 0 2px 0 rgba(255,255,255,.5), inset 0 -6px 10px rgba(80,45,10,.3) !important;
+  }
+  /* bande de fond du cageot */
+  #ingRail .bin::before{
+    content:"" !important;
+    position:absolute;left:0;right:0;bottom:0;height:18px;
+    background:linear-gradient(180deg, transparent, var(--crate-band)) !important;
+    z-index:2;border-radius:0 0 10px 10px;
+  }
+  /* étiquette de nom repositionnée */
+  #ingRail .bin .bn{
+    display:block !important;
+    position:absolute;bottom:4px;left:0;right:0;text-align:center;
+    font-size:9px;font-weight:bold;color:#5a3a16;
+    text-shadow:0 1px 0 rgba(255,255,255,.4);z-index:3;
+  }
+  /* pile d'ingrédients dans le cageot */
+  #ingRail .bin .heap{
+    inset:13px 5px 20px !important;
+    align-content:flex-end !important;
+  }
+  /* soulever au clic */
+  #ingRail .bin:active{transform:translateY(3px);box-shadow:0 6px 12px rgba(40,15,5,.4), inset 0 2px 0 rgba(255,255,255,.5) !important}
+  .bin.lift{box-shadow:0 18px 26px rgba(40,15,5,.5), inset 0 2px 0 rgba(255,255,255,.5) !important;transform:translateY(-4px)}
+
+  /* ---- FRITEUSE : boîtes de frites brandées ---- */
+  /* on dore la friteuse avec un fond huile chaude plus riche */
+  .fbaskets{
+    background:
+      radial-gradient(70% 60% at 50% 65%, rgba(255,205,95,.60), transparent 75%),
+      linear-gradient(180deg, #e8c55a, #c5893a) !important;
+  }
+  /* paniers dans l'huile (grille métallique) */
+  .fbasket{
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, transparent 2px 6px),
+      rgba(40,28,10,.28) !important;
+    border:2px solid rgba(255,200,100,.5) !important;
+  }
+  .fbasket.ready{
+    background:radial-gradient(circle at 50% 35%, #fff6dc, #ffd98c) !important;
+    border-color:var(--yellow-d) !important;
+  }
+
+  /* ---- BOUTEILLES DE SAUCE décoratives (optionnel via CSS :root backdrop) ---- */
+  /* Pas de DOM sauce-bottles dans le jeu; on enrichit visuellement le rail */
+  /* Le fond du ingRail garde un aspect "comptoir bois" léger */
+  #ingRail{
+    background:
+      repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 40px, rgba(120,70,20,.06) 40px 42px),
+      linear-gradient(180deg, rgba(80,48,12,.18), rgba(80,48,12,.04)) !important;
+    box-shadow:inset 0 3px 7px rgba(60,35,5,.20) !important;
+    border-radius:14px !important;
+  }

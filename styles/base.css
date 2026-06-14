@@ -6,6 +6,10 @@
     --brushed:repeating-linear-gradient(95deg,rgba(255,255,255,0) 0 4px,rgba(120,140,155,.06) 4px 5px);
     --soft:0 6px 16px rgba(35,45,55,.20),0 2px 4px rgba(0,0,0,.10);
     --inset-hi:inset 0 1px 0 rgba(255,255,255,.85);
+    /* warm-wood diner palette (maquette-A) */
+    --wood1:#e6b15a;--wood2:#d79a44;--wood3:#c2862f;--wood-edge:#9c6420;
+    --crate:#caa46a;--crate-d:#a9824a;--crate-band:#8a6638;
+    --grill-frame:#b5532e;--grill-frame-d:#8c3c1f;--grill-surf:#e9dcc0;--grill-surf-d:#cdbb95;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
   html,body{height:100%}
