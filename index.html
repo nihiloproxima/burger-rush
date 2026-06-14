@@ -1,8 +1,106 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8" /><title>Burger Rush</title></head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Burger Rush</title>
+  <link rel="stylesheet" href="/styles/base.css" />
+  <link rel="stylesheet" href="/styles/hud.css" />
+  <link rel="stylesheet" href="/styles/scene.css" />
+  <link rel="stylesheet" href="/styles/kitchen.css" />
+  <link rel="stylesheet" href="/styles/shop.css" />
+  <link rel="stylesheet" href="/styles/stock.css" />
+</head>
 <body>
-  <div id="boot">scaffold ok</div>
+<div id="game">
+  <div id="hud">
+    <div id="money" class="pill">💰 <span id="moneyVal">0</span></div>
+    <div id="combo" class="pill">🔥 x<span id="comboVal">1</span></div>
+    <div id="starsPill" class="pill" title="Réputation">🌟 <span id="starsVal">Niv 1</span></div>
+    <div id="prestigePill" class="pill" style="display:none">✨<span id="prestigeVal">0</span></div>
+    <div class="grow"></div>
+    <div id="serviceLabel" class="pill">Service 1</div>
+    <div id="timerPill" class="pill">⏱ <span id="timerVal">75</span></div>
+    <button id="musicBtn" title="Musique">🎵</button>
+    <button id="muteBtn" title="Sons">🔊</button>
+    <div id="timerBar"></div>
+  </div>
+  <section id="startScreen" class="screen active">
+    <div class="center">
+      <div class="logo">🍔</div>
+      <h1>BURGER RUSH</h1>
+      <div class="steps">
+        <b>1.</b> <b>Allume</b> le grill 🔥, glisse un <b>steak</b> du bac dessus, <b>retourne-le</b> quand une face est cuite, puis sors-le avant qu'il crame.<br>
+        <b>2.</b> Pose un <b>pain</b> sur l'assiette, glisse le steak dedans, ajoute les <b>garnitures</b> depuis les bacs, puis glisse le burger au client.<br>
+        <b>3.</b> <b>Maintiens</b> la <b>fontaine</b> 🥤 pour remplir un gobelet — vise la zone verte, ne déborde pas !<br>
+        <b>4.</b> <b>Allume</b> la <b>friteuse</b> 🍟, glisse des frites crues dans le panier, puis pose la portion cuite au comptoir avant de servir.<br>
+        <b>5.</b> <b>Glisse</b> chaque plat sur le bon <b>client</b>. Servir vite = <b>pourboires</b> et <b>combos</b> !
+      </div>
+      <div id="saveInfo" style="display:none;color:#8a6f5c;font-size:13px;font-weight:bold"></div>
+      <button class="bigbtn" id="startBtn">Ouvrir le resto</button>
+      <button id="resetBtn" style="display:none;border:none;background:none;color:#b07c49;font-size:12px;font-weight:bold;text-decoration:underline;cursor:pointer;padding:4px">Recommencer à zéro</button>
+    </div>
+  </section>
+  <section id="serviceScreen" class="screen">
+    <div id="banner"></div>
+    <div id="goals"></div>
+    <div id="counterArea">
+      <div id="decor"></div>
+      <div id="clients"><div id="emptyHint">Les clients arrivent…</div></div>
+      <div class="counterLedge"></div>
+    </div>
+    <div id="pass" data-drop="pass"><div id="passHint">⬆ Le passe : glisse les plats prêts sur les clients</div></div>
+    <div id="kitchen">
+      <div class="hood"><span class="hoodlight"></span><b>CUISINE</b></div>
+      <div class="krow">
+        <div class="station grillst" id="grillStation" style="flex:1.5"></div>
+        <div id="ingRail" style="flex:1.15"></div>
+        <div class="station" id="montageStation" style="flex:1.4">
+          <div class="shead">🍔 Montage <span class="cap" id="cap-montage"></span></div>
+          <div class="slots" id="montageRow"></div>
+        </div>
+        <div class="station fryst" id="fryStation" style="flex:1.45"></div>
+        <div class="station" style="flex:1.1">
+          <div class="shead">🥤 Fontaine <span class="stk" id="stk-soda" style="display:none"></span></div>
+          <div id="fountain"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="shopScreen" class="screen">
+    <div id="shop">
+      <div class="resultcard">
+        <div>Service terminé !</div>
+        <div class="big" id="earned">+0 💰</div>
+        <div class="stats">
+          <span>😋 <span id="rServed">0</span> servis</span>
+          <span>💸 <span id="rTips">0</span> pourboires</span>
+          <span>🎯 <span id="rGoals">0/0</span> objectifs</span>
+          <span>😡 <span id="rLost">0</span> partis</span>
+        </div>
+        <div id="shopRep" style="margin-top:8px;font-size:13px;font-weight:bold;color:var(--ink-soft)"></div>
+      </div>
+      <div class="shophead"><h2>🛠 Améliorations</h2><button id="buyModeBtn">Achat : x1</button></div>
+      <div id="upgradeList"></div>
+      <div id="prestigeBox" style="display:none"><button class="bigbtn" id="renoBtn" style="background:linear-gradient(180deg,#c79bff,#8a5cd0);box-shadow:0 5px 0 #6a3fb0,inset 0 1px 0 rgba(255,255,255,.5)">✨ Rénover</button></div>
+      <div class="shopfoot"><button class="bigbtn" id="nextBtn">Service suivant ▶</button></div>
+    </div>
+  </section>
+
+  <section id="stockScreen" class="screen">
+    <div id="stockWrap">
+      <div class="shophead2">
+        <h2>📦 Approvisionnement</h2>
+        <div id="stockMoneyPill" class="pill">💰 <span id="stockMoney">0</span></div>
+      </div>
+      <div id="stockForecast" class="forecast"></div>
+      <div id="stockList"></div>
+      <button id="buyReco" class="recoBtn">Acheter le conseillé</button>
+      <p class="stocknote">L'invendu est conservé pour les prochains services. Si tu manques d'un ingrédient, la machine correspondante ne pourra plus produire.</p>
+      <div class="shopfoot"><button class="bigbtn" id="stockStart">Commencer le service ▶</button></div>
+    </div>
+  </section>
+</div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
