@@ -29,7 +29,7 @@ export function newService(){ setS(createService()); getS().goals = makeGoals();
 export function startService(){
   newService(); buildStations();
   $('#clients').innerHTML='<div id="emptyHint">Les clients arrivent…</div>';
-  $('#pass').innerHTML='<div id="passHint">⬆ Le passe : glisse les plats prêts sur les clients</div>';
+  $('#pass').innerHTML='<div id="passHint">⬆ Le passe : glisse les plats prêts sur les clients</div><div id="trashBin" data-drop="trash" title="jeter une commande ratée">🗑️</div>';
   $('#serviceLabel').textContent='Service '+G.level;
   $('#timerVal').textContent=SERVICE_TIME; $('#timerBar').style.transform='scaleX(1)'; $('#timerPill').style.display='';
   updateMoney(); updateCombo(); updateStars(); renderGoals(); buildDecor(); updateStockHUD();
