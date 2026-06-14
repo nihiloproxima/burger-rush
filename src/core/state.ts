@@ -16,6 +16,7 @@ export const burnLimit=()=>4.8+G.up.chef*1.1;
 export const maxQueue=()=>3+G.up.queue;
 export const staffCookInterval=()=>Math.max(3.2,7.5-G.staff.cook*0.9);
 export const staffServerInterval=()=>Math.max(2.6,6.5-G.staff.server*0.8);
+export const priceMult=()=>(1+G.up.price*0.2)*(1+G.prestige*0.25);
 
 export function createService(): any {
   return {
