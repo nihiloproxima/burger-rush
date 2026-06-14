@@ -1,0 +1,159 @@
+import { getS, cookT } from "../core/state";
+import { DRAG_THRESH } from "../config/defaults";
+import { TOPPINGS } from "../config/data";
+import { ICONS, compMarks, drinkSvg, cupSvg, lidSvg, OUT } from "../assets/icons";
+import { sfx } from "../audio/audio";
+import { stockHas, useStock, flashStock } from "../game/stock";
+import { updateGrillSlot } from "../stations/grill";
+import { updateMontagePlate } from "../stations/montage";
+import { updateFountain, placeCup, capCup } from "../stations/fountain";
+import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
+import { deliverBurger, deliverSide, deliverDrink, addChip, removeChip } from "../game/customers";
+
+// ===================================================================
+//  DRAG & DROP (pointer events)
+// ===================================================================
+let drag: any=null, hoverEl: any=null;
+export function beginInteraction(e,opts){
+  if(drag) return;
+  drag={dragKind:opts.dragKind||null,source:opts.source||null,comp:opts.comp||null,flavor:opts.flavor||null,tap:opts.tap||null,
+        el:opts.el||null,startX:e.clientX,startY:e.clientY,active:false,ghost:null};
+  window.addEventListener('pointermove',onMove);
+  window.addEventListener('pointerup',onUp);
+  window.addEventListener('pointercancel',onUp);
+}
+export function onMove(e){
+  if(!drag)return;
+  if(!drag.active){
+    if(!drag.dragKind)return;
+    if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)<DRAG_THRESH)return;
+    drag.active=true; makeGhost(); if(drag.el)drag.el.classList.add('dragging');
+  }
+  e.preventDefault();
+  drag.ghost.style.left=e.clientX+'px'; drag.ghost.style.top=e.clientY+'px';
+  hoverHi(e.clientX,e.clientY);
+}
+export function onUp(e){
+  window.removeEventListener('pointermove',onMove);
+  window.removeEventListener('pointerup',onUp);
+  window.removeEventListener('pointercancel',onUp);
+  clearHover();
+  const d=drag; drag=null;
+  if(!d)return;
+  if(d.el)d.el.classList.remove('dragging');
+  if(d.ghost)d.ghost.remove();
+  if(d.active) handleDrop(d,dropAt(e.clientX,e.clientY));
+  else if(d.tap) d.tap();
+}
+export function makeGhost(){
+  const g=document.createElement('div'); g.className='ghost';
+  const K=drag.dragKind, topI=k=>{const t=TOPPINGS.find(x=>x.k===k);return t?t.ico:'';};
+  g.innerHTML = K==='steak' ? ICONS.pattyCooked
+    : K==='rawsteak' ? ICONS.pattyRaw
+    : K==='bun' ? ICONS.bunBot
+    : (K==='cheese'||K==='salad'||K==='tomato'||K==='onion') ? topI(K)
+    : K==='cup' ? cupSvg()
+    : K==='lid' ? lidSvg()
+    : K==='drink' ? drinkSvg(drag.flavor)
+    : K==='rawfries' ? ICONS.friesRaw
+    : K==='cookedfries' ? ICONS.friesCooked
+    : OUT[K]+(K==='burger'?compMarks(drag.comp):'');
+  g.style.left=drag.startX+'px'; g.style.top=drag.startY+'px';
+  document.body.appendChild(g); drag.ghost=g;
+}
+export function dropAt(x,y){
+  const el=document.elementFromPoint(x,y); if(!el)return null;
+  const t=el.closest('[data-drop]'); if(!t)return null;
+  return {kind:(t as any).dataset.drop,cid:(t as any).dataset.cid?+(t as any).dataset.cid:null,idx:(t as any).dataset.idx?+(t as any).dataset.idx:null,el:t};
+}
+export function hoverHi(x,y){
+  const t=dropAt(x,y), el=t?t.el:null;
+  let valid=false;
+  if(t){
+    const K=drag.dragKind;
+    if(K==='steak'||K==='bun'||K==='cheese'||K==='salad'||K==='tomato'||K==='onion') valid = t.kind==='montage';
+    else if(K==='rawsteak') valid = t.kind==='grillplate';
+    else if(K==='burger') valid = (t.kind==='cust'||t.kind==='pass');
+    else if(K==='cup'||K==='lid') valid = t.kind==='cupholder';
+    else if(K==='rawfries') valid = t.kind==='fryer';
+    else if(K==='cookedfries') valid = t.kind==='frycounter';
+    else if(K==='drink'||K==='fries') valid = (t.kind==='cust'||t.kind==='pass');  // servir OU stocker au passe
+    else valid = t.kind==='cust';
+  }
+  if(hoverEl&&hoverEl!==el)hoverEl.classList.remove('hover');
+  if(valid){ el.classList.add('hover'); hoverEl=el; } else hoverEl=null;
+}
+export function clearHover(){ if(hoverEl)hoverEl.classList.remove('hover'); hoverEl=null; }
+
+export function handleDrop(d,target){
+  const S=getS();
+  if(!S||!S.running)return;
+  if(d.dragKind==='steak'){              // steak cuit (grill) → assiette qui a déjà un pain
+    if(target&&target.kind==='montage'){
+      const p=target.idx, s=S.grill[d.source.i], m=S.montage[p];
+      if(s&&s.phase==='ready'&&m&&m.bun&&!m.steak){
+        m.steak=true; S.grill[d.source.i]=null; updateGrillSlot(d.source.i); updateMontagePlate(p); sfx.pop(); }
+    }
+  } else if(d.dragKind==='rawsteak'){    // bac steaks → grill
+    if(target&&target.kind==='grillplate'){
+      const idx=S.grill.findIndex(x=>!x);
+      if(idx>=0){ if(!stockHas('steak')){ flashStock('steak'); return; } useStock('steak');
+        S.grill[idx]={phase:'A',t:0,readyT:0}; sfx.cook(); updateGrillSlot(idx); } }
+  } else if(d.dragKind==='bun'){         // bac pains → assiette (base du burger)
+    if(target&&target.kind==='montage'){
+      const p=target.idx;
+      if(!S.montage[p]){ if(!stockHas('bun')){ flashStock('bun'); return; } useStock('bun');
+        S.montage[p]={bun:true,steak:false,cheese:false,salad:false,tomato:false,onion:false}; updateMontagePlate(p); sfx.pop(); } }
+  } else if(d.dragKind==='cheese'||d.dragKind==='salad'||d.dragKind==='tomato'||d.dragKind==='onion'){
+    if(target&&target.kind==='montage'){ const m=S.montage[target.idx];
+      if(m&&m.bun){ m[d.dragKind]=true; sfx.pop(); updateMontagePlate(target.idx); } }
+  } else if(d.dragKind==='burger'){
+    if(target&&target.kind==='cust'){
+      const c=S.customers.find(x=>x.id===target.cid);
+      if(c) deliverBurger(c,d.comp,()=>consumeBurger(d.source));
+    } else if(target&&target.kind==='pass'){
+      if(d.source.type==='montage'){ addChip('burger',S.montage[d.source.i]); S.montage[d.source.i]=null; updateMontagePlate(d.source.i); }
+    }
+  } else if(d.dragKind==='cup'){
+    if(target&&target.kind==='cupholder') placeCup();
+  } else if(d.dragKind==='lid'){
+    if(target&&target.kind==='cupholder'){ const cup=S.fount.cup; if(cup&&cup.state==='filled') capCup(); }
+  } else if(d.dragKind==='drink'){
+    if(target&&target.kind==='cust'){
+      const c=S.customers.find(x=>x.id===target.cid);
+      if(c) deliverDrink(c,d.flavor,()=>consumeSide(d.source));
+    } else if(target&&target.kind==='pass'&&d.source.type!=='pass'){
+      addChip('drink',d.flavor); consumeSide(d.source);
+    }
+  } else if(d.dragKind==='rawfries'){            // bac → panier de friteuse
+    if(target&&target.kind==='fryer'){
+      const idx=S.fryer.findIndex(x=>!x);
+      if(idx>=0){ if(!stockHas('fries')){ flashStock('fries'); return; } useStock('fries');
+        S.fryer[idx]={state:'cooking',t:0,dur:cookT('fries')}; sfx.cook(); updateFryerSlot(idx); } }
+  } else if(d.dragKind==='cookedfries'){         // panier cuit → récipient (comptoir)
+    if(target&&target.kind==='frycounter'){
+      const b=S.fryer[d.source.i]; if(!b||b.state!=='cooked')return;
+      let slot = S.fryCounter[target.idx]==null? target.idx : S.fryCounter.findIndex(x=>x==null);
+      if(slot>=0){ S.fryCounter[slot]=true; S.fryer[d.source.i]=null; sfx.pop(); updateFryerSlot(d.source.i); updateCounterSlot(slot); } }
+  } else if(d.dragKind==='fries'){               // portion prête → client OU passe (stockage)
+    if(target&&target.kind==='cust'){
+      const c=S.customers.find(x=>x.id===target.cid);
+      if(c) deliverSide(c,'fries',()=>consumeSide(d.source));
+    } else if(target&&target.kind==='pass'&&d.source.type!=='pass'){
+      addChip('fries'); consumeSide(d.source);
+    }
+  }
+}
+export function consumeBurger(src){
+  const S=getS();
+  if(src.type==='montage'){ S.montage[src.i]=null; updateMontagePlate(src.i); }
+  else if(src.type==='pass'){ removeChip(src.id); }
+}
+// frites/boissons : d'où vient l'item qu'on vient de poser/servir
+export function consumeSide(src){
+  const S=getS();
+  if(!src) return;
+  if(src.type==='pass') removeChip(src.id);
+  else if(src.type==='fcount'){ S.fryCounter[src.i]=null; updateCounterSlot(src.i); }
+  else if(src.type==='holder'){ S.fount.cup=null; updateFountain(); }
+}
