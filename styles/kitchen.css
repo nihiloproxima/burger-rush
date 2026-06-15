@@ -948,8 +948,11 @@
   /* on neutralise toute lueur de braises débordante de l'ancien thème */
   .grillst::before{display:none !important}
 
+  /* asset PAYSAGE : remplit TOUTE la largeur de la colonne (comme le montage en
+     dessous). Le SVG (460x230, ~2:1) prend toute la largeur ; on borne la hauteur
+     pour rester dans la moitié haute de la .stackcol sans déborder. */
   .grillst .grillAsset{position:relative;flex:1;min-height:0;width:100%;
-    aspect-ratio:340/300;max-height:100%;margin:0 auto;align-self:center}
+    aspect-ratio:460/230;max-height:100%;margin:0 auto;align-self:center}
   .grillst .grillAsset .grillArt{position:absolute;inset:0;width:100%;height:100%;
     filter:drop-shadow(0 10px 18px rgba(30,14,2,.42))}
   /* voile de chaleur chaud sur la surface : visible seulement grill allumé */
@@ -958,11 +961,11 @@
     animation:r66GrillGlow 2.6s ease-in-out infinite}
   @keyframes r66GrillGlow{0%,100%{opacity:.55}50%{opacity:1}}
 
-  /* 1) FOYERS DE CUISSON : rangée de steaks posés À MÊME la surface flat-top.
-     Le rectangle correspond à la surface du SVG (x58..282 / y112..176 sur
-     340x300) -> left 17% / width 66% / top 37.3% / height 21.3%. */
+  /* 1) FOYERS DE CUISSON : rangée de steaks posés À MÊME la surface flat-top LARGE.
+     Le rectangle correspond à la surface du SVG (x40..420 / y78..164 sur
+     460x230) -> left 8.7% / width 82.6% / top 33.9% / height 37.4%. */
   .grillst .grillAsset #grillSlots{position:absolute;z-index:2;
-    left:17%;width:66%;top:37.3%;height:21.3%;
+    left:8.7%;width:82.6%;top:33.9%;height:37.4%;
     background:none !important;border:none !important;box-shadow:none !important;
     display:flex;flex-direction:row;gap:0;align-items:center;justify-content:center}
   .grillst .grillAsset #grillSlots .slot{flex:1 1 0;min-width:0;max-width:none;aspect-ratio:auto;
@@ -974,16 +977,19 @@
     text-shadow:0 1px 0 rgba(255,255,255,.4)}
   /* le patty repose DIRECTEMENT sur la plancha (ombre de contact, aucune poêle) */
   /* BIG steaks searing on the flat-top — large, easy-to-grab patties */
-  .grillst .grillAsset #grillSlots .slot .em{position:relative;z-index:2;font-size:74px;line-height:1;
-    filter:drop-shadow(0 4px 5px rgba(20,12,4,.55))}
+  .grillst .grillAsset #grillSlots .slot .em{position:relative;z-index:2;font-size:78px;line-height:1;
+    margin-bottom:6%;filter:drop-shadow(0 4px 5px rgba(20,12,4,.55))}
   .grillst .grillAsset #grillSlots .slot .em svg{width:1em;height:1em;display:block}
-  /* barre de cuisson, posée sous le steak */
-  .grillst .grillAsset #grillSlots .slot .bar{position:absolute;left:32%;right:32%;bottom:2%;height:5px;z-index:7;
-    border-radius:4px;background:rgba(20,12,4,.5);overflow:hidden;display:none;
-    box-shadow:inset 0 1px 2px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.25)}
+  /* JAUGE DE CUISSON : gauge arrondie centrée sous chaque steak, bien
+     dimensionnée (track sombre + remplissage vert -> jaune en .warn). */
+  .grillst .grillAsset #grillSlots .slot .bar{position:absolute;left:18%;right:18%;bottom:4%;height:10px;z-index:7;
+    border-radius:6px;background:linear-gradient(180deg,rgba(8,5,2,.7),rgba(30,20,10,.55));overflow:hidden;display:none;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.65),0 0 0 1.5px rgba(255,255,255,.3),0 1px 2px rgba(0,0,0,.4)}
   .grillst .grillAsset #grillSlots .slot .bar.on{display:block}
-  .grillst .grillAsset #grillSlots .slot .bar i{display:block;height:100%;width:0;border-radius:4px;
-    background:linear-gradient(90deg,#62d487,#39a85c)}
+  .grillst .grillAsset #grillSlots .slot .bar i{display:block;height:100%;width:0;border-radius:6px;
+    transition:width .12s linear;
+    background:linear-gradient(90deg,#62d487,#39a85c);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 6px rgba(80,210,130,.55)}
   /* indicateur RETOURNER (↻) au-dessus du steak */
   .grillst .grillAsset #grillSlots .slot .flip{position:absolute;left:50%;top:-34%;z-index:5;
     transform:translateX(-50%);font-size:20px;font-weight:bold;color:#fff;
@@ -996,7 +1002,7 @@
   /* 2) INTERRUPTEUR INTÉGRÉ : bascule moulée sur la carrosserie, témoin lumineux.
      Posé sur le capot chrome, sous la surface, à droite des molettes. */
   .grillst .grillAsset #grillPower{position:absolute;z-index:3;
-    left:50%;transform:translateX(-50%);top:62%;width:23%;height:7%;padding:0;cursor:pointer;border:none;
+    left:62%;transform:translateX(-50%);top:79%;width:20%;height:9%;padding:0;cursor:pointer;border:none;
     border-radius:7px;
     background:linear-gradient(180deg,#3a4047,#23282d);
     box-shadow:0 2px 4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18),
