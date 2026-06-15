@@ -223,15 +223,18 @@
      inside .cust's reserved 280px footprint). Margin separates it from the body.
      The loop's el.querySelector('.patience') still finds the gauge inside. */
   /* DOUBLED order card + tickets so the requested items read clearly from afar */
+  /* tickets en GRILLE 2 colonnes : carte compacte, jamais trop haute (tout visible) */
   .cust .bubble{position:relative;margin:0 0 18px 22px;
-    padding:24px 22px 24px 48px;border-radius:30px;min-width:184px;max-width:286px;gap:12px;z-index:9;align-self:flex-end}
-  .cust.cardleft .bubble{margin:0 22px 18px 0;padding:24px 48px 24px 22px}
+    padding:22px 20px 20px 44px;border-radius:28px;min-width:0;max-width:300px;
+    display:grid;grid-template-columns:repeat(2,auto);justify-content:center;justify-items:center;align-content:end;gap:10px;
+    z-index:9;align-self:flex-end}
+  .cust.cardleft .bubble{margin:0 22px 18px 0;padding:22px 44px 20px 20px}
   /* the little down-pointing tail isn't right for a side card → hide it */
   .cust .bubble::after{display:none}
   /* "COMMANDE" tab back at the top of the side card, scaled up to match */
   .cust .bubble::before{top:-15px;left:50%;font-size:13px;padding:4px 14px;letter-spacing:1px}
-  .cust .tkt{width:116px;height:116px;border-radius:28px;font-size:66px}
-  .cust .tkt.hasTops{height:auto;min-height:116px;padding:9px 11px 11px;gap:6px}
+  .cust .tkt{width:98px;height:98px;border-radius:24px;font-size:56px}
+  .cust .tkt.hasTops{height:auto;min-height:98px;padding:6px 7px 7px;gap:3px}
   .cust .tkt.ok::after{width:38px;height:38px;font-size:24px;right:-9px;top:-10px}
   /* vertical gauge on the OUTER edge of the side card, full card height.
      Default card is to the right of the figure → gauge on the card's left edge
