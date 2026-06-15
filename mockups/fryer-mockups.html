@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fryer — Route 66 options</title>
+<style>
+  :root {
+    --bg: #1b2128;
+    --ink: #e9eef3;
+    --muted: #9fb0bf;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #2c3a47 0%, #1b2128 55%, #12161b 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 36px 24px 64px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin: 4px 0 6px;
+  }
+  .sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 34px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 26px;
+    justify-content: center;
+    align-items: stretch;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .card {
+    width: 340px;
+    background: linear-gradient(180deg, #2a333d 0%, #20272f 100%);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 10px;
+  }
+  .badge {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 15px;
+    color: #11151a;
+    background: linear-gradient(180deg, #ffe08a, #f4b942);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .card-title { font-size: 16px; font-weight: 700; }
+  .card-cap { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .stage {
+    /* in-game neutral kitchen backdrop */
+    margin: 4px 12px 14px;
+    border-radius: 14px;
+    padding: 14px 10px 8px;
+    background:
+      linear-gradient(180deg, #3a4654 0%, #2b343f 46%, #222932 47%, #1c2229 100%);
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.45), inset 0 -1px 0 rgba(255,255,255,0.04);
+    position: relative;
+  }
+  .stage::after {
+    content: "";
+    position: absolute; left: 10px; right: 10px;
+    bottom: 30px; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
+  }
+  .stage svg { display: block; width: 100%; height: auto; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 36px;
+  }
+</style>
+</head>
+<body>
+  <h1>Fryer — Route 66 options</h1>
+  <p class="sub">Deep fryer station · 2 retro chrome-diner directions for review · raw-fries bowl on top → hot-oil vat with baskets → warming bin of cartons below</p>
+
+  <div class="row">
+
+    <!-- ============================================================= -->
+    <!-- FRYER A — Single wide vat, two baskets side by side,           -->
+    <!--           raw-fries bowl on a chrome arm                       -->
+    <!-- ============================================================= -->
+    <div class="card">
+      <div class="card-head">
+        <div class="badge">A</div>
+        <div>
+          <div class="card-title">Wide Vat</div>
+          <div class="card-cap">Single wide vat, two baskets side-by-side, bowl on a chrome swing arm.</div>
+        </div>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 300 420" role="img" aria-label="Route 66 wide single-vat deep fryer with two baskets, raw-fries bowl on a chrome arm, and warming bin of cartons below">
+          <defs>
+            <linearGradient id="fa-chrome" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8d959c"/>
+              <stop offset="0.16" stop-color="#f4f7f9"/>
+              <stop offset="0.38" stop-color="#aeb7be"/>
+              <stop offset="0.54" stop-color="#e9eef1"/>
+              <stop offset="0.74" stop-color="#7f888f"/>
+              <stop offset="0.88" stop-color="#d3dade"/>
+              <stop offset="1" stop-color="#6a727a"/>
+            </linearGradient>
+            <linearGradient id="fa-chrome-v" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9eef1"/>
+              <stop offset="0.5" stop-color="#aeb7be"/>
+              <stop offset="1" stop-color="#6a727a"/>
+            </linearGradient>
+            <linearGradient id="fa-red" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e0444a"/>
+              <stop offset="1" stop-color="#a91d28"/>
+            </linearGradient>
+            <linearGradient id="fa-cream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fdf3df"/>
+              <stop offset="1" stop-color="#f0dcb0"/>
+            </linearGradient>
+            <linearGradient id="fa-tray" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b9c0c6"/>
+              <stop offset="0.5" stop-color="#e9eef1"/>
+              <stop offset="1" stop-color="#7f888f"/>
+            </linearGradient>
+            <linearGradient id="fa-oil" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffcf5e"/>
+              <stop offset="0.45" stop-color="#f0a420"/>
+              <stop offset="1" stop-color="#b96d09"/>
+            </linearGradient>
+            <radialGradient id="fa-oil-glow" cx="0.5" cy="0.25" r="0.8">
+              <stop offset="0" stop-color="rgba(255,240,190,0.85)"/>
+              <stop offset="1" stop-color="rgba(255,240,190,0)"/>
+            </radialGradient>
+            <linearGradient id="fa-fry" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd86b"/>
+              <stop offset="1" stop-color="#e09a1f"/>
+            </linearGradient>
+            <linearGradient id="fa-bowl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#eef2f5"/>
+              <stop offset="0.5" stop-color="#bcc6cd"/>
+              <stop offset="1" stop-color="#8a939a"/>
+            </linearGradient>
+            <linearGradient id="fa-carton" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f24b4f"/>
+              <stop offset="1" stop-color="#c22a30"/>
+            </linearGradient>
+            <radialGradient id="fa-shadow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="rgba(0,0,0,0.42)"/>
+              <stop offset="1" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="150" cy="404" rx="124" ry="14" fill="url(#fa-shadow)"/>
+
+          <!-- ===== RAW-FRIES BOWL on a chrome swing arm (top, the source) ===== -->
+          <!-- chrome arm rising from the body shoulder up to the bowl -->
+          <path d="M58 116 Q44 96 44 70 L44 56" fill="none" stroke="url(#fa-chrome)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M58 116 Q44 96 44 70 L44 56" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
+          <!-- inox bowl of RAW fries -->
+          <g>
+            <path d="M44 44 L142 44 L131 80 Q88 92 55 80 Z" fill="url(#fa-bowl)" stroke="#6a727a" stroke-width="1.5"/>
+            <ellipse cx="93" cy="44" rx="49" ry="9" fill="#dfe6eb" stroke="#9aa3aa" stroke-width="1.5"/>
+            <ellipse cx="93" cy="44" rx="41" ry="6" fill="#aab3ba"/>
+            <!-- raw, pale fries heaped in the bowl -->
+            <g stroke="#e8d9a8" stroke-width="4" stroke-linecap="round">
+              <line x1="74" y1="46" x2="70" y2="32"/>
+              <line x1="84" y1="46" x2="88" y2="30"/>
+              <line x1="95" y1="47" x2="93" y2="29"/>
+              <line x1="106" y1="46" x2="111" y2="33"/>
+              <line x1="116" y1="45" x2="120" y2="34"/>
+              <line x1="80" y1="47" x2="78" y2="36"/>
+              <line x1="101" y1="47" x2="104" y2="34"/>
+            </g>
+            <ellipse cx="78" cy="50" rx="10" ry="2.4" fill="rgba(255,255,255,0.5)"/>
+            <text x="93" y="74" text-anchor="middle" font-size="8" font-weight="700" fill="#41474d" letter-spacing="0.5">RAW</text>
+          </g>
+
+          <!-- ===== CHROME VAT HOUSING (one wide vat) ===== -->
+          <rect x="44" y="112" width="212" height="150" rx="16" fill="url(#fa-chrome)" stroke="#5e666d" stroke-width="2"/>
+          <rect x="62" y="126" width="6" height="124" rx="3" fill="rgba(255,255,255,0.65)"/>
+          <rect x="232" y="126" width="4" height="124" rx="2" fill="rgba(0,0,0,0.16)"/>
+
+          <!-- red enamel nameplate band with cream "Fryer" sign -->
+          <rect x="44" y="112" width="212" height="34" rx="14" fill="url(#fa-red)" stroke="#7e1620" stroke-width="2"/>
+          <rect x="44" y="138" width="212" height="8" fill="url(#fa-chrome)" opacity="0.001"/>
+          <ellipse cx="120" cy="122" rx="58" ry="5" fill="rgba(255,255,255,0.30)"/>
+          <rect x="100" y="116" width="100" height="26" rx="6" fill="url(#fa-cream)" stroke="#c9a85c" stroke-width="1.5"/>
+          <text x="150" y="134" text-anchor="middle" font-size="16" font-weight="800" fill="#b3242c"
+                font-family="Georgia, 'Times New Roman', serif" letter-spacing="1" font-style="italic">Fryer</text>
+
+          <!-- vat opening / hot oil basin -->
+          <rect x="60" y="156" width="180" height="86" rx="9" fill="#2a2017" stroke="#5e666d" stroke-width="1.5"/>
+          <rect x="66" y="162" width="168" height="72" rx="6" fill="url(#fa-oil)"/>
+          <ellipse cx="150" cy="170" rx="80" ry="9" fill="url(#fa-oil-glow)"/>
+          <!-- oil surface specular streaks -->
+          <ellipse cx="120" cy="168" rx="34" ry="3.4" fill="rgba(255,255,255,0.55)"/>
+          <ellipse cx="196" cy="174" rx="18" ry="2.4" fill="rgba(255,255,255,0.4)"/>
+
+          <!-- ===== TWO WIRE BASKETS side by side ===== -->
+          <!-- basket 1: cooked (golden fries) -->
+          <g>
+            <!-- chrome handle -->
+            <rect x="98" y="138" width="6" height="26" rx="3" fill="url(#fa-chrome-v)" stroke="#5e666d"/>
+            <rect x="86" y="135" width="30" height="7" rx="3.5" fill="url(#fa-chrome)" stroke="#5e666d"/>
+            <!-- basket body (wire mesh) -->
+            <path d="M82 168 L120 168 L116 214 L86 214 Z" fill="rgba(150,160,168,0.30)" stroke="#cdd5db" stroke-width="1.5"/>
+            <g stroke="#cdd5db" stroke-width="1" opacity="0.8">
+              <line x1="90" y1="168" x2="92" y2="214"/>
+              <line x1="100" y1="168" x2="101" y2="214"/>
+              <line x1="110" y1="168" x2="109" y2="214"/>
+              <line x1="83" y1="180" x2="119" y2="180"/>
+              <line x1="84" y1="196" x2="118" y2="196"/>
+            </g>
+            <!-- golden cooked fries heaped above the wire -->
+            <g stroke="url(#fa-fry)" stroke-width="4.4" stroke-linecap="round">
+              <line x1="90" y1="166" x2="87" y2="150"/>
+              <line x1="98" y1="166" x2="100" y2="148"/>
+              <line x1="106" y1="166" x2="110" y2="151"/>
+              <line x1="112" y1="167" x2="114" y2="155"/>
+              <line x1="94" y1="166" x2="93" y2="153"/>
+            </g>
+          </g>
+
+          <!-- basket 2: cooking (raw + lots of bubbles) -->
+          <g>
+            <rect x="196" y="138" width="6" height="26" rx="3" fill="url(#fa-chrome-v)" stroke="#5e666d"/>
+            <rect x="184" y="135" width="30" height="7" rx="3.5" fill="url(#fa-chrome)" stroke="#5e666d"/>
+            <path d="M180 168 L218 168 L214 222 L184 222 Z" fill="rgba(150,160,168,0.30)" stroke="#cdd5db" stroke-width="1.5"/>
+            <g stroke="#cdd5db" stroke-width="1" opacity="0.8">
+              <line x1="188" y1="168" x2="190" y2="222"/>
+              <line x1="198" y1="168" x2="199" y2="222"/>
+              <line x1="208" y1="168" x2="207" y2="222"/>
+              <line x1="181" y1="182" x2="217" y2="182"/>
+              <line x1="182" y1="200" x2="216" y2="200"/>
+            </g>
+            <!-- paler fries still cooking -->
+            <g stroke="#f3c969" stroke-width="4.2" stroke-linecap="round" opacity="0.95">
+              <line x1="190" y1="174" x2="188" y2="162"/>
+              <line x1="198" y1="174" x2="200" y2="160"/>
+              <line x1="206" y1="175" x2="209" y2="163"/>
+              <line x1="194" y1="175" x2="194" y2="164"/>
+            </g>
+          </g>
+
+          <!-- rising oil bubbles around the cooking basket -->
+          <g fill="rgba(255,255,255,0.55)">
+            <circle cx="186" cy="184" r="2.6"/>
+            <circle cx="210" cy="190" r="2"/>
+            <circle cx="198" cy="178" r="1.6"/>
+            <circle cx="216" cy="200" r="2.2"/>
+            <circle cx="180" cy="198" r="1.8"/>
+            <circle cx="204" cy="206" r="1.4"/>
+          </g>
+          <g fill="rgba(255,255,255,0.35)">
+            <circle cx="100" cy="190" r="1.8"/>
+            <circle cx="116" cy="200" r="1.4"/>
+          </g>
+
+          <!-- ===== CHROME ON/OFF TOGGLE (green = on) ===== -->
+          <g>
+            <rect x="214" y="248" width="40" height="20" rx="10" fill="url(#fa-chrome)" stroke="#5e666d" stroke-width="1.5"/>
+            <circle cx="244" cy="258" r="7.5" fill="#3fd06a" stroke="#1f7e43" stroke-width="1.5"/>
+            <ellipse cx="241" cy="255" rx="2.6" ry="1.5" fill="rgba(255,255,255,0.7)"/>
+            <text x="222" y="262" font-size="7" font-weight="800" fill="#2c8a4a">ON</text>
+          </g>
+
+          <!-- ===== CHROME WARMING BIN below with red/white cartons ===== -->
+          <rect x="52" y="282" width="196" height="74" rx="12" fill="url(#fa-chrome)" stroke="#5e666d" stroke-width="2"/>
+          <rect x="60" y="290" width="180" height="18" rx="5" fill="url(#fa-red)" stroke="#7e1620"/>
+          <text x="150" y="303" text-anchor="middle" font-size="9" font-weight="800" fill="#fdf3df" letter-spacing="1.5"
+                font-family="Georgia, serif" font-style="italic">WARMING BIN</text>
+          <!-- warming-bin recess -->
+          <rect x="62" y="314" width="176" height="36" rx="6" fill="url(#fa-tray)" stroke="#5e666d"/>
+          <g stroke="#9aa3aa" stroke-width="1">
+            <line x1="74" y1="346" x2="226" y2="346"/>
+          </g>
+
+          <!-- cooked-fry CARTON 1 (red/white) -->
+          <g transform="translate(86,302)">
+            <path d="M0 12 L40 12 L35 50 L5 50 Z" fill="url(#fa-carton)" stroke="#8e1e22" stroke-width="1.5"/>
+            <path d="M0 12 L40 12 L37 24 L3 24 Z" fill="#ffffff" opacity="0.92"/>
+            <rect x="4" y="14" width="2.6" height="34" fill="rgba(255,255,255,0.35)"/>
+            <!-- golden fries poking out -->
+            <g stroke="url(#fa-fry)" stroke-width="4" stroke-linecap="round">
+              <line x1="11" y1="12" x2="8" y2="-4"/>
+              <line x1="19" y1="12" x2="20" y2="-7"/>
+              <line x1="27" y1="12" x2="30" y2="-3"/>
+              <line x1="15" y1="12" x2="14" y2="-2"/>
+              <line x1="23" y1="12" x2="25" y2="-5"/>
+            </g>
+          </g>
+          <!-- cooked-fry CARTON 2 -->
+          <g transform="translate(168,304)">
+            <path d="M0 12 L40 12 L35 48 L5 48 Z" fill="url(#fa-carton)" stroke="#8e1e22" stroke-width="1.5"/>
+            <path d="M0 12 L40 12 L37 24 L3 24 Z" fill="#ffffff" opacity="0.92"/>
+            <rect x="4" y="14" width="2.6" height="32" fill="rgba(255,255,255,0.35)"/>
+            <g stroke="url(#fa-fry)" stroke-width="4" stroke-linecap="round">
+              <line x1="11" y1="12" x2="9" y2="-2"/>
+              <line x1="19" y1="12" x2="20" y2="-6"/>
+              <line x1="27" y1="12" x2="29" y2="-1"/>
+              <line x1="15" y1="12" x2="14" y2="0"/>
+            </g>
+          </g>
+
+          <!-- chrome feet -->
+          <rect x="66" y="354" width="14" height="14" rx="3" fill="url(#fa-chrome-v)" stroke="#5e666d"/>
+          <rect x="220" y="354" width="14" height="14" rx="3" fill="url(#fa-chrome-v)" stroke="#5e666d"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============================================================= -->
+    <!-- FRYER B — Twin separate stacked chrome vats, overhead rail     -->
+    <!--           holds the raw-fries bowl                             -->
+    <!-- ============================================================= -->
+    <div class="card">
+      <div class="card-head">
+        <div class="badge">B</div>
+        <div>
+          <div class="card-title">Twin Vats</div>
+          <div class="card-cap">Two separate compact chrome vats with an overhead rail carrying the bowl.</div>
+        </div>
+      </div>
+      <div class="stage">
+        <svg viewBox="0 0 300 420" role="img" aria-label="Route 66 twin separate chrome deep fryers with an overhead chrome rail holding the raw-fries bowl, and a warming bin of cartons below">
+          <defs>
+            <linearGradient id="fb-chrome" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#8d959c"/>
+              <stop offset="0.16" stop-color="#f4f7f9"/>
+              <stop offset="0.38" stop-color="#aeb7be"/>
+              <stop offset="0.54" stop-color="#e9eef1"/>
+              <stop offset="0.74" stop-color="#7f888f"/>
+              <stop offset="0.88" stop-color="#d3dade"/>
+              <stop offset="1" stop-color="#6a727a"/>
+            </linearGradient>
+            <linearGradient id="fb-chrome-v" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e9eef1"/>
+              <stop offset="0.5" stop-color="#aeb7be"/>
+              <stop offset="1" stop-color="#6a727a"/>
+            </linearGradient>
+            <linearGradient id="fb-red" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e0444a"/>
+              <stop offset="1" stop-color="#a91d28"/>
+            </linearGradient>
+            <linearGradient id="fb-cream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fdf3df"/>
+              <stop offset="1" stop-color="#f0dcb0"/>
+            </linearGradient>
+            <linearGradient id="fb-tray" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b9c0c6"/>
+              <stop offset="0.5" stop-color="#e9eef1"/>
+              <stop offset="1" stop-color="#7f888f"/>
+            </linearGradient>
+            <linearGradient id="fb-oil" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffcf5e"/>
+              <stop offset="0.45" stop-color="#f0a420"/>
+              <stop offset="1" stop-color="#b96d09"/>
+            </linearGradient>
+            <radialGradient id="fb-oil-glow" cx="0.5" cy="0.25" r="0.8">
+              <stop offset="0" stop-color="rgba(255,240,190,0.85)"/>
+              <stop offset="1" stop-color="rgba(255,240,190,0)"/>
+            </radialGradient>
+            <linearGradient id="fb-fry" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd86b"/>
+              <stop offset="1" stop-color="#e09a1f"/>
+            </linearGradient>
+            <linearGradient id="fb-bowl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#eef2f5"/>
+              <stop offset="0.5" stop-color="#bcc6cd"/>
+              <stop offset="1" stop-color="#8a939a"/>
+            </linearGradient>
+            <linearGradient id="fb-carton" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f24b4f"/>
+              <stop offset="1" stop-color="#c22a30"/>
+            </linearGradient>
+            <radialGradient id="fb-shadow" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="rgba(0,0,0,0.42)"/>
+              <stop offset="1" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="150" cy="404" rx="124" ry="14" fill="url(#fb-shadow)"/>
+
+          <!-- ===== OVERHEAD CHROME RAIL carrying the raw-fries bowl ===== -->
+          <!-- two chrome posts -->
+          <rect x="52" y="60" width="9" height="80" rx="4" fill="url(#fb-chrome)" stroke="#5e666d"/>
+          <rect x="239" y="60" width="9" height="80" rx="4" fill="url(#fb-chrome)" stroke="#5e666d"/>
+          <!-- horizontal rail -->
+          <rect x="48" y="54" width="204" height="12" rx="6" fill="url(#fb-chrome)" stroke="#5e666d" stroke-width="1.5"/>
+          <rect x="56" y="57" width="188" height="3" rx="1.5" fill="rgba(255,255,255,0.7)"/>
+          <!-- hanger bracket from rail down to bowl -->
+          <rect x="146" y="60" width="8" height="14" rx="3" fill="url(#fb-chrome-v)" stroke="#5e666d"/>
+
+          <!-- inox bowl of RAW fries hung centered on the rail -->
+          <g>
+            <path d="M104 72 L196 72 L186 106 Q150 118 114 106 Z" fill="url(#fb-bowl)" stroke="#6a727a" stroke-width="1.5"/>
+            <ellipse cx="150" cy="72" rx="46" ry="8.5" fill="#dfe6eb" stroke="#9aa3aa" stroke-width="1.5"/>
+            <ellipse cx="150" cy="72" rx="38" ry="5.5" fill="#aab3ba"/>
+            <g stroke="#e8d9a8" stroke-width="4" stroke-linecap="round">
+              <line x1="132" y1="73" x2="128" y2="60"/>
+              <line x1="142" y1="73" x2="146" y2="58"/>
+              <line x1="152" y1="74" x2="150" y2="57"/>
+              <line x1="162" y1="73" x2="167" y2="60"/>
+              <line x1="172" y1="72" x2="176" y2="61"/>
+              <line x1="138" y1="74" x2="136" y2="63"/>
+            </g>
+            <ellipse cx="135" cy="77" rx="9" ry="2.2" fill="rgba(255,255,255,0.5)"/>
+            <text x="150" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#41474d" letter-spacing="0.5">RAW</text>
+          </g>
+
+          <!-- ===== shared chrome cabinet behind the two vats ===== -->
+          <rect x="48" y="138" width="204" height="128" rx="14" fill="url(#fb-chrome)" stroke="#5e666d" stroke-width="2"/>
+          <rect x="66" y="150" width="5" height="104" rx="2.5" fill="rgba(255,255,255,0.6)"/>
+          <rect x="230" y="150" width="4" height="104" rx="2" fill="rgba(0,0,0,0.16)"/>
+
+          <!-- red enamel nameplate band with cream "Fryer" sign -->
+          <rect x="48" y="138" width="204" height="32" rx="13" fill="url(#fb-red)" stroke="#7e1620" stroke-width="2"/>
+          <ellipse cx="120" cy="148" rx="54" ry="4.5" fill="rgba(255,255,255,0.30)"/>
+          <rect x="104" y="142" width="92" height="24" rx="6" fill="url(#fb-cream)" stroke="#c9a85c" stroke-width="1.5"/>
+          <text x="150" y="159" text-anchor="middle" font-size="15" font-weight="800" fill="#b3242c"
+                font-family="Georgia, 'Times New Roman', serif" letter-spacing="1" font-style="italic">Fryer</text>
+
+          <!-- ===== TWIN SEPARATE CHROME VATS, side by side compact ===== -->
+          <!-- LEFT vat: cooking (raw + bubbles) -->
+          <g>
+            <rect x="62" y="178" width="78" height="82" rx="10" fill="url(#fb-chrome-v)" stroke="#5e666d" stroke-width="1.5"/>
+            <rect x="70" y="190" width="62" height="62" rx="6" fill="#2a2017" stroke="#4a4036"/>
+            <rect x="74" y="194" width="54" height="54" rx="4" fill="url(#fb-oil)"/>
+            <ellipse cx="101" cy="200" rx="26" ry="5" fill="url(#fb-oil-glow)"/>
+            <ellipse cx="92" cy="199" rx="14" ry="2.2" fill="rgba(255,255,255,0.5)"/>
+            <!-- basket -->
+            <rect x="98" y="176" width="6" height="22" rx="3" fill="url(#fb-chrome)" stroke="#5e666d"/>
+            <rect x="86" y="172" width="30" height="7" rx="3.5" fill="url(#fb-chrome)" stroke="#5e666d"/>
+            <path d="M82 198 L120 198 L116 240 L86 240 Z" fill="rgba(150,160,168,0.30)" stroke="#cdd5db" stroke-width="1.5"/>
+            <g stroke="#cdd5db" stroke-width="1" opacity="0.8">
+              <line x1="92" y1="198" x2="93" y2="240"/>
+              <line x1="102" y1="198" x2="102" y2="240"/>
+              <line x1="111" y1="198" x2="110" y2="240"/>
+              <line x1="83" y1="214" x2="119" y2="214"/>
+            </g>
+            <!-- paler cooking fries -->
+            <g stroke="#f3c969" stroke-width="4.2" stroke-linecap="round" opacity="0.95">
+              <line x1="92" y1="200" x2="90" y2="188"/>
+              <line x1="100" y1="200" x2="102" y2="186"/>
+              <line x1="108" y1="201" x2="111" y2="189"/>
+              <line x1="96" y1="200" x2="96" y2="190"/>
+            </g>
+            <!-- bubbles -->
+            <g fill="rgba(255,255,255,0.55)">
+              <circle cx="84" cy="216" r="2.4"/>
+              <circle cx="116" cy="222" r="2"/>
+              <circle cx="100" cy="230" r="1.6"/>
+              <circle cx="90" cy="234" r="1.4"/>
+            </g>
+          </g>
+
+          <!-- RIGHT vat: cooked (golden fries) -->
+          <g>
+            <rect x="160" y="178" width="78" height="82" rx="10" fill="url(#fb-chrome-v)" stroke="#5e666d" stroke-width="1.5"/>
+            <rect x="168" y="190" width="62" height="62" rx="6" fill="#2a2017" stroke="#4a4036"/>
+            <rect x="172" y="194" width="54" height="54" rx="4" fill="url(#fb-oil)"/>
+            <ellipse cx="199" cy="200" rx="26" ry="5" fill="url(#fb-oil-glow)"/>
+            <ellipse cx="190" cy="199" rx="14" ry="2.2" fill="rgba(255,255,255,0.5)"/>
+            <!-- basket -->
+            <rect x="196" y="176" width="6" height="22" rx="3" fill="url(#fb-chrome)" stroke="#5e666d"/>
+            <rect x="184" y="172" width="30" height="7" rx="3.5" fill="url(#fb-chrome)" stroke="#5e666d"/>
+            <path d="M180 198 L218 198 L214 236 L184 236 Z" fill="rgba(150,160,168,0.30)" stroke="#cdd5db" stroke-width="1.5"/>
+            <g stroke="#cdd5db" stroke-width="1" opacity="0.8">
+              <line x1="190" y1="198" x2="191" y2="236"/>
+              <line x1="200" y1="198" x2="200" y2="236"/>
+              <line x1="209" y1="198" x2="208" y2="236"/>
+              <line x1="181" y1="214" x2="217" y2="214"/>
+            </g>
+            <!-- golden cooked fries -->
+            <g stroke="url(#fb-fry)" stroke-width="4.4" stroke-linecap="round">
+              <line x1="190" y1="196" x2="187" y2="180"/>
+              <line x1="198" y1="196" x2="200" y2="178"/>
+              <line x1="206" y1="196" x2="210" y2="181"/>
+              <line x1="194" y1="196" x2="193" y2="183"/>
+              <line x1="202" y1="197" x2="204" y2="184"/>
+            </g>
+            <!-- a few light bubbles -->
+            <g fill="rgba(255,255,255,0.35)">
+              <circle cx="184" cy="218" r="1.6"/>
+              <circle cx="214" cy="224" r="1.4"/>
+            </g>
+          </g>
+
+          <!-- ===== CHROME ON/OFF TOGGLE between/below vats (green = on) ===== -->
+          <g>
+            <rect x="130" y="244" width="40" height="18" rx="9" fill="url(#fb-chrome)" stroke="#5e666d" stroke-width="1.5"/>
+            <circle cx="159" cy="253" r="6.5" fill="#3fd06a" stroke="#1f7e43" stroke-width="1.5"/>
+            <ellipse cx="156" cy="250" rx="2.2" ry="1.3" fill="rgba(255,255,255,0.7)"/>
+            <text x="138" y="257" font-size="6.5" font-weight="800" fill="#2c8a4a">ON</text>
+          </g>
+
+          <!-- ===== CHROME WARMING BIN below with red/white cartons ===== -->
+          <rect x="52" y="278" width="196" height="78" rx="12" fill="url(#fb-chrome)" stroke="#5e666d" stroke-width="2"/>
+          <rect x="60" y="286" width="180" height="18" rx="5" fill="url(#fb-red)" stroke="#7e1620"/>
+          <text x="150" y="299" text-anchor="middle" font-size="9" font-weight="800" fill="#fdf3df" letter-spacing="1.5"
+                font-family="Georgia, serif" font-style="italic">WARMING BIN</text>
+          <rect x="62" y="310" width="176" height="40" rx="6" fill="url(#fb-tray)" stroke="#5e666d"/>
+          <g stroke="#9aa3aa" stroke-width="1">
+            <line x1="74" y1="344" x2="226" y2="344"/>
+          </g>
+
+          <!-- cooked-fry CARTON (single, centered, taller heap) -->
+          <g transform="translate(126,296)">
+            <path d="M0 12 L48 12 L42 54 L6 54 Z" fill="url(#fb-carton)" stroke="#8e1e22" stroke-width="1.5"/>
+            <path d="M0 12 L48 12 L44 26 L4 26 Z" fill="#ffffff" opacity="0.92"/>
+            <rect x="5" y="14" width="2.8" height="38" fill="rgba(255,255,255,0.35)"/>
+            <g stroke="url(#fb-fry)" stroke-width="4.2" stroke-linecap="round">
+              <line x1="13" y1="12" x2="10" y2="-6"/>
+              <line x1="22" y1="12" x2="23" y2="-9"/>
+              <line x1="31" y1="12" x2="34" y2="-5"/>
+              <line x1="17" y1="12" x2="16" y2="-3"/>
+              <line x1="27" y1="12" x2="29" y2="-7"/>
+              <line x1="37" y1="12" x2="40" y2="-2"/>
+            </g>
+          </g>
+
+          <!-- chrome feet -->
+          <rect x="66" y="354" width="14" height="14" rx="3" fill="url(#fb-chrome-v)" stroke="#5e666d"/>
+          <rect x="220" y="354" width="14" height="14" rx="3" fill="url(#fb-chrome-v)" stroke="#5e666d"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Static design review mockup · self-contained · no game logic · Route 66 chrome-diner language</footer>
+</body>
+</html>

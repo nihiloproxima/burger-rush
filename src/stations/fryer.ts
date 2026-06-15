@@ -8,11 +8,26 @@ import { beginInteraction } from "../input/dnd";
 export function buildFryer(){
   const S=getS();
   const st=$('#fryStation');
+  // Route 66 retro-diner chrome dressing ("Fryer B — Twin Vats") : tout le décor
+  // est purement décoratif (aria-hidden, jamais de handler) et entoure le markup
+  // fonctionnel inchangé (.shead/#fryPower, #rawFriesBin, #fryerSlots/.fbasket,
+  // #friesCounter/.cslot). Le bol de frites crues est suspendu à un rail chromé,
+  // les paniers deviennent des cuves chromées jumelles, et le comptoir un bac de
+  // maintien au chaud chromé.
   st.innerHTML=`<div class="shead">🍟 Friteuse <span class="stk" id="stk-fries" style="display:none"></span>
       <span class="cap" id="cap-fryer"></span><button class="power" id="fryPower">éteinte</button></div>
-    <div class="fryrow">
-      <div class="rawbin" id="rawFriesBin" title="glisse des frites crues dans le panier"><span class="binShine" aria-hidden="true"></span><span class="rawHeap">${ICONS.friesRaw}${ICONS.friesRaw}${ICONS.friesRaw}</span><span>crues</span></div>
-      <div class="vat" aria-hidden="false"><span class="oilSurface" aria-hidden="true"></span><div class="slots fbaskets" id="fryerSlots" data-drop="fryer"></div></div>
+    <div class="machineBody fryerBody">
+      <div class="sign" aria-hidden="true"><span class="signPlate">Fryer</span></div>
+      <div class="fryRail" aria-hidden="true">
+        <span class="railBar" aria-hidden="true"></span>
+        <span class="railPost railPost-l" aria-hidden="true"></span>
+        <span class="railPost railPost-r" aria-hidden="true"></span>
+        <span class="railHanger" aria-hidden="true"></span>
+      </div>
+      <div class="fryrow">
+        <div class="rawbin" id="rawFriesBin" title="glisse des frites crues dans le panier"><span class="binShine" aria-hidden="true"></span><span class="rawHeap">${ICONS.friesRaw}${ICONS.friesRaw}${ICONS.friesRaw}</span><span>crues</span></div>
+        <div class="vat" aria-hidden="false"><span class="oilSurface" aria-hidden="true"></span><div class="slots fbaskets" id="fryerSlots" data-drop="fryer"></div></div>
+      </div>
     </div>
     <div class="cwrap"><span class="clabel">comptoir</span><div class="slots cslots" id="friesCounter"></div></div>`;
   $('#cap-fryer').textContent='x'+G.up.fryer;
