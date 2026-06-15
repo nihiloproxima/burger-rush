@@ -4,24 +4,124 @@ import { ICONS } from "../assets/icons";
 import { sfx } from "../audio/audio";
 import { beginInteraction } from "../input/dnd";
 
+const VB_W = 340, VB_H = 300; // viewBox de l'asset SVG (maquette « Grill A »)
+
+// Construit l'illustration SVG du corps de la plancha pour N foyers (1..4).
+// « Grill A — Flat-Top Diner Griddle » : capot chrome, dosseret émaillé rouge +
+// plaque crème « Grill », surface flat-top inox/chrome BROSSÉE (pas de poêle),
+// liseré chrome, molettes diner et un INTERRUPTEUR À BASCULE moulé dans la
+// carrosserie (témoin lumineux). Purement décoratif (aria-hidden, jamais de
+// handler) ; les éléments de jeu sont posés EN OVERLAY par-dessus.
+function grillSvg(n:number):string{
+  // griddle grain lines (horizontales) sur la surface utile
+  const surfX=58, surfY=112, surfW=224, surfH=64;
+  let lines='';
+  for(let y=surfY+12; y<surfY+surfH-4; y+=16){
+    lines+=`<line x1="${surfX+6}" y1="${y}" x2="${surfX+surfW-6}" y2="${y}"/>`;
+  }
+  // molettes de contrôle : N + 1 (au moins 3) réparties sous la surface
+  const knobN=Math.max(3,n);
+  let knobs='';
+  const kx0=78, kx1=262;
+  for(let i=0;i<knobN;i++){
+    const cx = knobN===1 ? (kx0+kx1)/2 : kx0 + (kx1-kx0)*i/(knobN-1);
+    knobs+=`<circle cx="${cx.toFixed(1)}" cy="198" r="11" fill="url(#ga-knob)" stroke="#5e666d" stroke-width="1.5"/>`+
+      `<rect x="${(cx-1.5).toFixed(1)}" y="190" width="3" height="9" rx="1.5" fill="#b3242c"/>`;
+  }
+  return `<svg class="grillArt" viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ga-chrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8d959c"/><stop offset="0.16" stop-color="#f4f7f9"/>
+      <stop offset="0.38" stop-color="#aeb7be"/><stop offset="0.54" stop-color="#e9eef1"/>
+      <stop offset="0.74" stop-color="#7f888f"/><stop offset="0.88" stop-color="#d3dade"/>
+      <stop offset="1" stop-color="#6a727a"/>
+    </linearGradient>
+    <linearGradient id="ga-chrome-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef1"/><stop offset="0.5" stop-color="#aeb7be"/><stop offset="1" stop-color="#6a727a"/>
+    </linearGradient>
+    <linearGradient id="ga-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0444a"/><stop offset="1" stop-color="#a91d28"/>
+    </linearGradient>
+    <linearGradient id="ga-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf3df"/><stop offset="1" stop-color="#f0dcb0"/>
+    </linearGradient>
+    <linearGradient id="ga-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef1"/><stop offset="0.5" stop-color="#aeb7be"/><stop offset="1" stop-color="#6a727a"/>
+    </linearGradient>
+    <!-- surface flat-top : inox/chrome BROSSÉ clair (pas de fonte sombre) -->
+    <linearGradient id="ga-surface" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#cdd4da"/><stop offset="0.5" stop-color="#aab2b9"/>
+      <stop offset="1" stop-color="#828a91"/>
+    </linearGradient>
+    <radialGradient id="ga-sheen" cx="0.35" cy="0.25" r="0.7">
+      <stop offset="0" stop-color="rgba(255,255,255,0.55)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+    <radialGradient id="ga-shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="rgba(0,0,0,0.4)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    <linearGradient id="ga-knob" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f4"/><stop offset="1" stop-color="#8d959c"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="170" cy="278" rx="150" ry="16" fill="url(#ga-shadow)"/>
+
+  <!-- ===== DOSSERET ÉMAILLÉ ROUGE + plaque crème « Grill » ===== -->
+  <rect x="36" y="20" width="268" height="74" rx="12" fill="url(#ga-red)" stroke="#7e1620" stroke-width="2"/>
+  <rect x="46" y="28" width="248" height="14" rx="7" fill="rgba(255,255,255,0.28)"/>
+  <rect x="104" y="38" width="132" height="38" rx="8" fill="url(#ga-cream)" stroke="#c9a85c" stroke-width="1.5"/>
+  <text x="170" y="64" text-anchor="middle" font-size="20" font-weight="800" fill="#b3242c"
+        font-family="Georgia,'Times New Roman',serif" font-style="italic" letter-spacing="1">Grill</text>
+
+  <!-- ===== CORPS / CAPOT CHROME ===== -->
+  <rect x="30" y="92" width="280" height="120" rx="14" fill="url(#ga-chrome)" stroke="#5e666d" stroke-width="2"/>
+  <rect x="44" y="100" width="6" height="104" rx="3" fill="rgba(255,255,255,0.7)"/>
+  <rect x="292" y="100" width="4" height="104" rx="2" fill="rgba(0,0,0,0.16)"/>
+
+  <!-- ===== LISERÉ CHROME autour de la surface ===== -->
+  <rect x="48" y="104" width="244" height="80" rx="10" fill="url(#ga-rim)" stroke="#5e666d" stroke-width="1.5"/>
+  <!-- ===== SURFACE FLAT-TOP inox/chrome brossé (PAS de poêle) ===== -->
+  <rect x="${surfX}" y="${surfY}" width="${surfW}" height="${surfH}" rx="7" fill="url(#ga-surface)" stroke="#7f888f" stroke-width="1"/>
+  <!-- joints/grain de plancha (subtils) -->
+  <g stroke="rgba(255,255,255,0.16)" stroke-width="1">${lines}</g>
+  <!-- lustre poli statique -->
+  <ellipse cx="120" cy="130" rx="80" ry="22" fill="url(#ga-sheen)"/>
+  <!-- voile de chaleur chaud (ne s'allume qu'avec .gril-on, via CSS) -->
+  <g class="grillHeatSheen">
+    <rect x="${surfX}" y="${surfY}" width="${surfW}" height="${surfH}" rx="7"
+          fill="rgba(255,150,60,0.16)"/>
+  </g>
+
+  <!-- ===== MOLETTES DE CONTRÔLE ===== -->
+  ${knobs}
+
+  <!-- ===== PIEDS CHROME ===== -->
+  <rect x="56" y="212" width="14" height="48" rx="5" fill="url(#ga-chrome-v)" stroke="#5e666d"/>
+  <rect x="270" y="212" width="14" height="48" rx="5" fill="url(#ga-chrome-v)" stroke="#5e666d"/>
+</svg>`;
+}
+
 // ---- grill : on/off, steak posé depuis le bac, à retourner, 2 faces, peut brûler ----
+//
+// La plancha est rendue comme une VRAIE machine 2D skeuomorphe (« Grill A —
+// Flat-Top Diner Griddle ») : une illustration SVG inline (le corps chrome, le
+// dosseret rouge « Grill », la surface flat-top inox brossée, les molettes) sert
+// d'« asset » visuel décoratif (aria-hidden, jamais de handler). Les éléments de
+// jeu (ids/classes/handlers inchangés) sont posés EN OVERLAY, %-based, par-dessus
+// l'asset : les steaks SÉCHENT DIRECTEMENT sur la surface (pas de poêle, pas de
+// manche, pas d'assiette ronde), et l'ON/OFF est un INTERRUPTEUR moulé.
 export function buildGrill(){
   const S=getS();
   const st=$('#grillStation');
-  // Route 66 retro-diner chrome dressing : tout est purement décoratif (aria-hidden,
-  // jamais de handler) et entoure le markup fonctionnel inchangé
-  // (.shead/#grillPower, #grillSlots/.slot, .knobs, #steakCounter).
-  st.innerHTML=`<div class="shead">🔥 Grill <span class="cap" id="cap-grill"></span><button class="power" id="grillPower">éteint</button></div>
-    <div class="machineBody grillBody">`+
-      `<div class="sign" aria-hidden="true"><span class="signPlate">Grill</span></div>`+
-      `<div class="plateRim">`+
-        `<div class="slots grillplate" id="grillSlots" data-drop="grillplate">`+
-          `<span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span>`+
-          `<span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>`+
-        `</div>`+
-      `</div>`+
-      `<div class="knobs" aria-hidden="true"><span class="knob"></span><span class="knob"></span><span class="knob"></span><span class="knob power"></span></div>`+
-    `</div>`+
+  const n=S.grill.length;
+  st.innerHTML=`<div class="shead">🔥 Grill <span class="cap" id="cap-grill"></span></div>
+    <div class="grillAsset">
+      ${grillSvg(n)}
+      <!-- OVERLAYS fonctionnels posés sur l'asset (ids/classes/handlers inchangés) -->
+      <div class="slots grillplate" id="grillSlots" data-drop="grillplate"></div>
+      <button id="grillPower" aria-label="Allumer/éteindre le grill">
+        <span class="grillSwLabel">éteint</span></button>
+    </div>`+
     (G.up.steakCounter>0 ? `<div class="cwrap scwrap"><span class="clabel">🥩 prêts</span><div class="slots cslots" id="steakCounter"></div></div>` : '');
   $('#cap-grill').textContent='x'+G.up.grill;
   $('#grillPower').addEventListener('click',()=>{ S.grillOn=!S.grillOn; if(S.grillOn)sfx.cook(); updateGrillPower(); });
@@ -43,7 +143,9 @@ export function buildGrill(){
   }
 }
 export function updateGrillPower(){ const S=getS(); const pw=$('#grillPower'),st=$('#grillStation'); if(!pw)return;
-  pw.textContent=S.grillOn?'allumé':'éteint'; pw.classList.toggle('on',S.grillOn);
+  const lbl=pw.querySelector('.grillSwLabel');
+  if(lbl) lbl.textContent=S.grillOn?'allumé':'éteint'; else pw.textContent=S.grillOn?'allumé':'éteint';
+  pw.classList.toggle('on',S.grillOn);
   if(st)st.classList.toggle('gril-on',S.grillOn); }
 export function grillTap(i){
   const S=getS();

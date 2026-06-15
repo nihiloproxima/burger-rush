@@ -104,51 +104,14 @@
   .hood b{font-size:9px;letter-spacing:3px;color:#6f7c85;font-weight:bold}
   .hood .hoodlight{position:absolute;top:100%;left:6%;right:6%;height:90px;pointer-events:none;z-index:0;
     background:radial-gradient(75% 100% at 50% 0%,rgba(255,236,190,.40),rgba(255,236,190,.10) 45%,transparent 72%)}
-  /* la plaque de grill : fonte nervurée + braises */
-  #grillSlots{border-radius:11px;padding:8px 6px;border:3px solid #1c1712;position:relative;overflow:hidden;
-    background:
-      repeating-linear-gradient(180deg, transparent 0 15px, rgba(0,0,0,.45) 15px 20px, rgba(150,120,90,.55) 20px 21px, rgba(0,0,0,.45) 21px 22px),
-      radial-gradient(120% 85% at 50% 128%, rgba(255,95,20,.55), transparent 60%),
-      radial-gradient(16px 11px at 18% 95%, rgba(255,160,50,.95), transparent 70%),
-      radial-gradient(18px 12px at 44% 100%, rgba(255,120,30,.95), transparent 70%),
-      radial-gradient(15px 10px at 68% 95%, rgba(255,160,50,.95), transparent 70%),
-      radial-gradient(17px 11px at 88% 100%, rgba(255,100,20,.9), transparent 70%),
-      linear-gradient(180deg,#2a1206,#1a0d05 50%,#3a1a08);
-    box-shadow:inset 0 4px 12px rgba(0,0,0,.8), 0 4px 0 #8a4a26, 0 8px 16px rgba(0,0,0,.4)}
-  /* vraies flammes qui lèchent à travers les barreaux — hautes, elles remplissent la plaque */
-  #grillSlots::before{content:"";position:absolute;left:0;right:0;bottom:0;height:96%;z-index:1;pointer-events:none;
-    transform-origin:bottom;mix-blend-mode:screen;filter:blur(2px);
-    background:
-      radial-gradient(17px 56px at 11% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
-      radial-gradient(20px 74px at 27% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%),
-      radial-gradient(16px 50px at 42% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
-      radial-gradient(21px 80px at 57% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%),
-      radial-gradient(16px 54px at 72% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
-      radial-gradient(20px 72px at 88% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%);
-    animation:grillflames 1.05s ease-in-out infinite}
-  @keyframes grillflames{0%,100%{transform:scaleY(1) scaleX(1);opacity:.82}50%{transform:scaleY(1.2) scaleX(.94) translateY(-3px);opacity:1}}
-  /* braises pulsantes (chaleur) par-dessus */
-  #grillSlots::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
-    background:radial-gradient(75% 60% at 50% 122%,rgba(255,130,30,.5),transparent 70%);mix-blend-mode:screen;animation:embers 2.4s ease-in-out infinite}
-  @keyframes embers{0%,100%{opacity:.5}50%{opacity:.95}}
-  #grillSlots .slot{background:transparent!important;border:none;box-shadow:none;z-index:2}
-  #grillSlots .slot .plus{color:rgba(255,235,200,.32);text-shadow:0 1px 3px rgba(0,0,0,.6)}
-  #grillSlots .slot .em{position:relative;z-index:2;filter:drop-shadow(0 3px 5px rgba(0,0,0,.7))}
-  #grillSlots .slot.ready{box-shadow:0 0 14px rgba(120,255,160,.7)}
-  #grillSlots .slot.warn{box-shadow:0 0 14px rgba(255,190,60,.85)}
-  #grillSlots .slot.burnt{box-shadow:none}
+  /* (legacy grill "plaque de fonte + flammes" block removed — grill is now .grillAsset) */
   /* (legacy fryer "bain d'huile" block removed — fryer is now .fryAsset) */
   /* bacs façon gastro inox */
   .rawbin{border-radius:7px 7px 11px 11px;background:linear-gradient(180deg,#fbfdfe,#d3dde4 70%,#c2ccd3);border:2px solid #aab6be;
     box-shadow:inset 0 2px 3px #fff,inset 0 -4px 7px rgba(0,0,0,.14),0 3px 0 #97a3ab}
   .rawbin:active{box-shadow:inset 0 2px 3px #fff,0 1px 0 #97a3ab}
-  /* bouton on/off du grill + invite à retourner */
-  .grillst .power{margin-left:4px}
-  #grillSlots .slot .flip{position:absolute;z-index:2;font-size:20px;font-weight:bold;color:#fff;
-    text-shadow:0 1px 3px rgba(0,0,0,.7);animation:flippulse .7s infinite}
-  @keyframes flippulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
-  .grillst:not(.gril-on) #grillSlots::after{opacity:.12!important;animation:none}
-  .grillst:not(.gril-on) #grillSlots::before{opacity:.08!important;animation:none}
+  /* invite à retourner (↻) : style de base, repris/affiné dans le bloc .grillAsset */
+  @keyframes flippulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.25)}}
   /* ligne de bacs d'ingrédients devant le joueur */
   #ingRail{display:flex;gap:9px;margin-top:9px;padding:11px 10px 7px;border-radius:14px;justify-content:flex-start;flex-wrap:wrap;
     background:linear-gradient(180deg, rgba(80,48,12,.22), rgba(80,48,12,.05));
@@ -193,8 +156,7 @@
   #kitchen .station{min-height:0;padding:6px 9px}
   /* le grill devient la pièce maîtresse */
   #grillStation{flex:1.7!important}
-  #grillSlots{flex:1;align-items:stretch}
-  #grillSlots .slot{max-width:none;flex:1;font-size:48px}
+  /* (legacy #grillSlots flex/.slot sizing removed — grill is now .grillAsset) */
   /* montage plus grand */
   #montageRow{flex:1;align-items:stretch}
   #montageRow .plate{min-height:0;padding:8px 6px}
@@ -231,11 +193,8 @@
   .shead .power{font-size:11px!important}
   .shead .stk{font-size:10px!important;position:relative;top:auto;left:auto}
   .hood b{font-size:0}
-  /* === LE GRILL : objet encadré inox/cuivre posé sur le bois === */
+  /* === LE GRILL : géré par le bloc .grillAsset (asset SVG + overlays) === */
   .grillst{position:relative}
-  #grillSlots{border:none;
-    box-shadow:0 0 0 5px #7a4421, 0 0 0 8px #4f2c14, inset 0 5px 18px rgba(0,0,0,.85), 0 16px 26px rgba(30,12,2,.55)}
-  .grillst .power{position:relative;z-index:7}
   /* === MONTAGE : vraies assiettes bombées posées sur le bois === */
   #montageRow{gap:14px}
   #montageRow .plate{border:none;border-radius:16px;
@@ -257,24 +216,8 @@
   /* ============================================================
      OBJETS RÉELS — chaque slot devient un vrai ustensile
      ============================================================ */
-  /* --- LE GRILL : des POÊLES rondes posées sur la plancha --- */
-  #grillSlots{justify-content:center;align-items:center;gap:20px;padding:10px 14px}
-  #grillSlots .slot{flex:0 0 auto!important;width:min(19vw,118px);height:min(19vw,118px);max-width:none!important;
-    border-radius:50%!important;overflow:visible!important;position:relative;
-    display:flex;align-items:center;justify-content:center;z-index:2;
-    background:radial-gradient(circle at 42% 36%, #54585e, #2c2f34 60%, #161719)!important;
-    border:none!important;
-    box-shadow:0 0 0 3px #71767d, 0 0 0 6px #3a3d42, inset 0 5px 11px rgba(255,255,255,.13), inset 0 -9px 16px rgba(0,0,0,.65), 0 9px 16px rgba(0,0,0,.5)!important}
-  /* manche de la poêle (vers la droite, non rogné) */
-  #grillSlots .slot::before{content:"";position:absolute;right:-34%;top:50%;transform:translateY(-50%) rotate(8deg);
-    width:42%;height:14px;border-radius:8px;z-index:-1;
-    background:linear-gradient(180deg,#3c2c1e,#20150d);box-shadow:0 3px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
-  #grillSlots .slot .em{font-size:44px!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.7));z-index:2}
-  #grillSlots .slot .plus{font-size:0}                 /* poêle vide = juste la poêle */
-  #grillSlots .slot .bar{left:18%;right:18%;bottom:14%}
-  #grillSlots .slot.ready{box-shadow:0 0 0 3px #71767d, 0 0 0 6px #3a3d42, 0 0 16px rgba(120,255,160,.75), inset 0 -9px 16px rgba(0,0,0,.6)!important}
-  #grillSlots .slot.warn{box-shadow:0 0 0 3px #71767d, 0 0 0 6px #3a3d42, 0 0 16px rgba(255,190,60,.9), inset 0 -9px 16px rgba(0,0,0,.6)!important}
-  #grillSlots .slot.burnt::after{bottom:auto;top:auto}
+  /* (legacy grill "POÊLES rondes + manche" block removed — steaks now sear
+     DIRECTLY on the .grillAsset flat-top, no pan, no handle, no round plate) */
 
   /* --- LE MONTAGE : des ASSIETTES rondes blanches --- */
   #montageRow{justify-content:center;align-items:center;gap:20px}
@@ -305,8 +248,7 @@
   /* un petit liseré "étiquette de bac" en haut pour bien lire le contenu au survol */
   #ingRail .bin .bs{top:-7px;right:-5px;font-size:11px}
   /* éléments un peu plus grands partout */
-  #grillSlots .slot{width:min(20vw,126px)!important;height:min(20vw,126px)!important}
-  #grillSlots .slot .em{font-size:62px!important}
+  /* (legacy #grillSlots .slot round-pan sizing removed — see .grillAsset) */
   #montageRow .plate{width:min(22vw,134px)!important;height:min(22vw,134px)!important}
   /* (legacy fryer "cuve LARGE" + "2 GROS slots" blocks removed — see .fryAsset) */
   /* poste boisson : géré par le bloc .fountAsset (fin de fichier) */
@@ -315,81 +257,9 @@
      WARM-WOOD DINER VISUAL OVERHAUL — maquette-A fidelity
      ============================================================ */
 
-  /* ---- GRILL STATION : flaming plancha encadrée ---- */
-  /* Le cadre du grill : gradient brun-rouge chaud (grill-frame) */
-  .grillst{
-    background:linear-gradient(180deg, var(--grill-frame), var(--grill-frame-d)) !important;
-    border:2px solid #6e2d15 !important;
-    border-radius:18px !important;
-    box-shadow:0 20px 38px rgba(40,15,5,.5), inset 0 3px 0 rgba(255,200,150,.4), inset 0 -8px 14px rgba(0,0,0,.35) !important;
-    padding:9px !important;
-    display:flex;flex-direction:column;gap:7px;
-    overflow:visible !important;
-  }
-  /* Lueur de braises sous le grill — déborde en bas */
-  .grillst::before{content:"";position:absolute;left:-20px;right:-20px;bottom:-22px;top:42%;border-radius:40px;z-index:-1;
-    background:radial-gradient(70% 100% at 50% 100%, rgba(255,140,30,.85), rgba(255,70,20,.35) 45%, transparent 72%);
-    filter:blur(6px);animation:grillEmbers 2.6s ease-in-out infinite;pointer-events:none}
-  @keyframes grillEmbers{0%,100%{opacity:.55;transform:scaleY(.96)}50%{opacity:1;transform:scaleY(1.05)}}
-
-  /* Surface de cuisson (cooktop) : dessus de la plancha beige/crème */
-  #grillSlots{
-    flex:1;position:relative;border-radius:14px !important;
-    background:
-      radial-gradient(120% 90% at 50% 120%, rgba(255,150,40,.28), transparent 58%),
-      repeating-linear-gradient(180deg, transparent 0 15px, rgba(0,0,0,.40) 15px 20px, rgba(150,120,90,.50) 20px 21px, rgba(0,0,0,.40) 21px 22px),
-      radial-gradient(120% 85% at 50% 128%, rgba(255,95,20,.50), transparent 60%),
-      linear-gradient(180deg, var(--grill-surf), var(--grill-surf-d)) !important;
-    border:1px solid #b9a373 !important;
-    box-shadow:inset 0 4px 12px rgba(90,60,20,.35), inset 0 -2px 0 rgba(255,255,255,.5),
-      0 0 0 5px #7a4421, 0 0 0 8px #4f2c14, 0 16px 26px rgba(30,12,2,.55) !important;
-  }
-  /* vis d'angle façon plancha (pure CSS, 4 coins) */
-  #grillSlots::before{
-    content:"";position:absolute;left:0;right:0;bottom:0;height:96%;z-index:1;pointer-events:none;
-    transform-origin:bottom;mix-blend-mode:screen;filter:blur(2px);
-    background:
-      radial-gradient(17px 56px at 11% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
-      radial-gradient(20px 74px at 27% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%),
-      radial-gradient(16px 50px at 42% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
-      radial-gradient(21px 80px at 57% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%),
-      radial-gradient(16px 54px at 72% 100%, #ffe98a, #ff9a23 40%, #ff3d0e 70%, transparent 84%),
-      radial-gradient(20px 72px at 88% 100%, #fff0a6, #ff8a1a 42%, #ff350c 72%, transparent 85%);
-    animation:grillflames 1.05s ease-in-out infinite;
-  }
-  /* chaleur qui monte par-dessus la plancha */
-  #grillSlots::after{content:"";position:absolute;top:-12px;left:5%;right:5%;height:42px;pointer-events:none;z-index:4;
-    background:
-      radial-gradient(8px 18px at 30% 100%, rgba(255,255,255,.32), transparent 70%),
-      radial-gradient(8px 16px at 55% 100%, rgba(255,255,255,.28), transparent 70%),
-      radial-gradient(7px 14px at 78% 100%, rgba(255,255,255,.26), transparent 70%);
-    filter:blur(2px);animation:grillHeat 2.2s linear infinite;opacity:.75}
-  @keyframes grillHeat{0%{transform:translateY(6px);opacity:0}25%{opacity:.75}100%{transform:translateY(-18px);opacity:0}}
-
-  /* vis décoratives aux 4 coins du cooktop */
-  #grillSlots .screw-tl,
-  #grillSlots .screw-tr,
-  #grillSlots .screw-bl,
-  #grillSlots .screw-br{
-    position:absolute;width:9px;height:9px;border-radius:50%;z-index:5;pointer-events:none;
-    background:radial-gradient(circle at 35% 30%, #ffd98c, #c9952f);
-    box-shadow:0 1px 2px rgba(0,0,0,.4)}
-  #grillSlots .screw-tl{top:8px;left:8px}
-  #grillSlots .screw-tr{top:8px;right:8px}
-  #grillSlots .screw-bl{bottom:8px;left:8px}
-  #grillSlots .screw-br{bottom:8px;right:8px}
-
-  /* molettes de contrôle : désormais une vraie rangée DOM .knobs (voir plus bas) */
-  .grillst .shead{
-    position:relative !important;top:auto !important;right:auto !important;
-    display:flex !important;flex-direction:row !important;align-items:center !important;
-    gap:8px;padding:2px 4px;z-index:6;
-  }
-
-  /* quand le grill est éteint, atténuer les flammes */
-  .grillst:not(.gril-on) #grillSlots::before{opacity:.08 !important;animation:none}
-  .grillst:not(.gril-on) #grillSlots::after{opacity:.12 !important;animation:none}
-  .grillst:not(.gril-on) .grillst::before{opacity:.2 !important;animation:none}
+  /* (legacy "flaming plancha encadrée" grill block removed — .grillst frame,
+     embers, flaming #grillSlots cooktop, CSS screws & flame-dim rules — the
+     grill is now the .grillAsset SVG + overlays at the bottom of this file) */
 
   /* ---- BACS D'INGRÉDIENTS : cageots en bois ---- */
   /* Remplacer le look inox par des cageots à planches (maquette .crate) */
@@ -483,27 +353,9 @@
      Tout est purement décoratif (pointer-events:none, aria-hidden).
      ============================================================ */
 
-  /* ---- molettes (.knobs / .knob) sous le cooktop du grill ---- */
-  .grillst .knobs{
-    flex:0 0 auto;height:34px;display:flex;align-items:center;justify-content:flex-end;
-    gap:10px;padding:0 6px;pointer-events:none;z-index:6;
-  }
-  .grillst .knob{
-    width:26px;height:26px;border-radius:50%;position:relative;flex:0 0 auto;pointer-events:none;
-    background:radial-gradient(circle at 38% 32%, #f2f2f0, #9aa0a3 70%, #6f7679);
-    box-shadow:0 3px 5px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.7);
-  }
-  .grillst .knob::after{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);
-    width:3px;height:8px;border-radius:2px;background:#52585b}
-  .grillst .knob.power{
-    background:radial-gradient(circle at 38% 32%, #ffe7c2, #e8453c 70%, #b3322a);
-    box-shadow:0 3px 5px rgba(0,0,0,.4), 0 0 12px rgba(232,69,60,.6), inset 0 1px 0 rgba(255,255,255,.5);
-  }
-  .grillst .knob.power::after{content:"⏻";top:0;width:auto;height:auto;font-size:13px;color:#fff;
-    left:50%;transform:translateX(-50%);background:none}
-  /* lueur rouge de la molette power seulement quand le grill est allumé */
-  .grillst:not(.gril-on) .knob.power{box-shadow:0 3px 5px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.4);
-    filter:saturate(.5) brightness(.92)}
+  /* (legacy grill .knobs/.knob/.knob.power DOM dial row removed — the diner
+     control dials are now drawn inside the .grillAsset SVG, and the old pink
+     center power knob is replaced by the integrated #grillPower switch) */
 
   /* (legacy .sauces/.bottle fountain dressing removed — .fountAsset replaces it) */
 
@@ -671,10 +523,11 @@
   /* .shead de la friteuse : on garde les éléments (stock/cap) mais discrets */
   .fryst>.shead{font-size:10px;color:var(--ink-soft);min-height:14px;flex:0 0 auto}
 
-  /* ---------- INTERRUPTEURS À BASCULE (#fryPower / #grillPower) ---------- */
-  /* On garde le texte 'allumée/éteinte/allumé/éteint' réglé par le JS, à droite du knob. */
-  .shead .power#fryPower, .shead .power#grillPower,
-  #fryPower.power, #grillPower.power{
+  /* ---------- INTERRUPTEUR À BASCULE (#fryPower seulement) ----------
+     #grillPower n'est plus stylé en pilule : c'est désormais l'interrupteur
+     moulé intégré à la carrosserie de la plancha (voir bloc .grillAsset). */
+  .shead .power#fryPower,
+  #fryPower.power{
     position:relative;display:inline-flex !important;align-items:center;gap:6px;
     padding:3px 11px 3px 30px !important;border-radius:999px !important;
     font-size:10px !important;font-weight:bold;letter-spacing:.2px;cursor:pointer;
@@ -684,28 +537,28 @@
     box-shadow:inset 0 2px 4px rgba(0,0,0,.22), inset 0 -1px 0 rgba(255,255,255,.6), 0 2px 3px rgba(0,0,0,.18) !important;
     transition:background .18s, color .18s, box-shadow .18s}
   /* la rainure du rail (piste de la bascule) */
-  #fryPower.power::before, #grillPower.power::before{
+  #fryPower.power::before{
     content:"";position:absolute;left:4px;top:50%;transform:translateY(-50%);
     width:22px;height:13px;border-radius:999px;z-index:0;
     background:linear-gradient(180deg,#9aa6ae,#c2ccd3);
     box-shadow:inset 0 1px 2px rgba(0,0,0,.45)}
   /* le bouton/knob qui glisse */
-  #fryPower.power::after, #grillPower.power::after{
+  #fryPower.power::after{
     content:"";position:absolute;left:5px;top:50%;transform:translateY(-50%);
     width:11px;height:11px;border-radius:50%;z-index:1;
     background:radial-gradient(circle at 38% 32%, #fff, #cfd8de 70%, #9fb0ba);
     box-shadow:0 1px 2px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.8);
     transition:left .18s, background .18s, box-shadow .18s}
   /* état ALLUMÉ : indicateur vert lumineux, knob glissé à droite */
-  #fryPower.power.on, #grillPower.power.on{
+  #fryPower.power.on{
     color:#1c5b2e !important;
     background:linear-gradient(180deg,#bff0cd,#7fd79a) !important;
     border-color:#46a062 !important;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 0 10px rgba(70,192,107,.55), 0 2px 3px rgba(0,0,0,.18) !important}
-  #fryPower.power.on::before, #grillPower.power.on::before{
+  #fryPower.power.on::before{
     background:linear-gradient(180deg,#2f9a52,#1f7a3d);
     box-shadow:inset 0 1px 2px rgba(0,0,0,.35), 0 0 7px rgba(70,220,120,.8)}
-  #fryPower.power.on::after, #grillPower.power.on::after{
+  #fryPower.power.on::after{
     left:16px;background:radial-gradient(circle at 38% 32%, #fff, #d6ffe2 70%, #9be8b6);
     box-shadow:0 1px 2px rgba(0,0,0,.35), 0 0 6px rgba(120,255,160,.9)}
 
@@ -749,8 +602,6 @@
       radial-gradient(9px 16px at 80% 68%, rgba(255,245,225,.38), transparent 70%);
     filter:blur(3px);
     animation:steamRise 3.6s ease-in-out infinite}
-  /* mirage de chaleur (ondulation discrète) sur la surface du grill allumé */
-  .grillst.gril-on #grillSlots::before{will-change:transform,opacity}
 
   /* HOT FOOD : fine volute de vapeur sur les plats cuits/prêts (subtil) */
   #grillSlots .slot.ready,
@@ -946,84 +797,100 @@
     box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.7)}
 
   /* ============================================================
-     ROUTE 66 — GRILL « FLAT-TOP DINER GRIDDLE » (maquette Grill A)
-     Plancha chrome polie : surface inox brossée, lueur de chaleur
-     discrète (plus de grandes flammes), liseré chrome, plaque rouge
-     « Grill » et molettes diner. Tout le décor est wrappers/pseudo
-     (aria-hidden, pointer-events:none), aucune logique touchée. ====== */
-  .grillst{
-    background:none !important;border:none !important;box-shadow:none !important;
+     ROUTE 66 — GRILL « FLAT-TOP DINER GRIDDLE » (maquette Grill A) — .grillAsset
+     Asset 2D skeuomorphe : illustration SVG (.grillArt) du corps chrome, du
+     dosseret rouge « Grill », de la surface FLAT-TOP inox brossée et des
+     molettes diner, en position:absolute;inset:0, purement décorative
+     (aria-hidden). Les éléments fonctionnels (ids/classes/handlers inchangés)
+     sont posés EN OVERLAY (%-based) par-dessus : les steaks (.slot .em) cuisent
+     DIRECTEMENT sur la surface (pas de poêle/manche/assiette), et l'ON/OFF est
+     l'INTERRUPTEUR À BASCULE moulé (#grillPower). Le SVG porte le ratio
+     (340x300), on le centre dans la colonne sans rectangle vide. ============= */
+  .grillst{background:none !important;border:none !important;box-shadow:none !important;
     border-radius:0 !important;padding:6px 6px 0 !important;
-    overflow:visible !important;position:relative}
-  /* on neutralise la lueur de braises débordante de l'ancien thème bois */
+    overflow:visible !important;position:relative;display:flex;flex-direction:column}
+  /* on neutralise toute lueur de braises débordante de l'ancien thème */
   .grillst::before{display:none !important}
 
-  /* CORPS CHROME de la plancha (capot bombé inox) */
-  .grillst .grillBody{position:relative;display:flex;flex-direction:column;gap:5px;
-    border-radius:16px 16px 9px 9px;padding:6px 8px 12px;
-    background:var(--r66-chrome);
-    border:1.5px solid var(--r66-chrome-edge);
-    box-shadow:0 12px 22px rgba(30,14,2,.42),
-      inset 0 2px 0 rgba(255,255,255,.85),
-      inset 0 -3px 8px rgba(0,0,0,.22),
-      inset 6px 0 9px rgba(255,255,255,.35),
-      inset -5px 0 9px rgba(0,0,0,.16)}
+  .grillst .grillAsset{position:relative;flex:1;min-height:0;width:100%;
+    aspect-ratio:340/300;max-height:100%;margin:0 auto;align-self:center}
+  .grillst .grillAsset .grillArt{position:absolute;inset:0;width:100%;height:100%;
+    filter:drop-shadow(0 10px 18px rgba(30,14,2,.42))}
+  /* voile de chaleur chaud sur la surface : visible seulement grill allumé */
+  .grillst .grillAsset .grillArt .grillHeatSheen{transition:opacity .25s;opacity:0}
+  .grillst.gril-on .grillAsset .grillArt .grillHeatSheen{opacity:1;
+    animation:r66GrillGlow 2.6s ease-in-out infinite}
+  @keyframes r66GrillGlow{0%,100%{opacity:.55}50%{opacity:1}}
 
-  /* LISERÉ CHROME autour de la surface de cuisson */
-  .grillst .plateRim{position:relative;flex:1;display:flex;border-radius:11px;
-    padding:5px;background:var(--r66-rim);
-    border:1px solid var(--r66-chrome-edge);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 4px rgba(0,0,0,.25),
-      0 1px 2px rgba(0,0,0,.25)}
+  /* 1) FOYERS DE CUISSON : rangée de steaks posés À MÊME la surface flat-top.
+     Le rectangle correspond à la surface du SVG (x58..282 / y112..176 sur
+     340x300) -> left 17% / width 66% / top 37.3% / height 21.3%. */
+  .grillst .grillAsset #grillSlots{position:absolute;z-index:2;
+    left:17%;width:66%;top:37.3%;height:21.3%;
+    background:none !important;border:none !important;box-shadow:none !important;
+    display:flex;flex-direction:row;gap:0;align-items:center;justify-content:center}
+  .grillst .grillAsset #grillSlots .slot{flex:1 1 0;min-width:0;max-width:none;aspect-ratio:auto;
+    position:relative;overflow:visible;height:100%;margin:0 1%;
+    background:none !important;border:none !important;box-shadow:none !important;
+    display:flex;align-items:center;justify-content:center}
+  /* emplacement vide : marque de cuisson discrète sur l'inox (pas de poêle) */
+  .grillst .grillAsset #grillSlots .slot .plus{color:rgba(60,55,50,.30);font-size:22px;font-weight:bold;
+    text-shadow:0 1px 0 rgba(255,255,255,.4)}
+  /* le patty repose DIRECTEMENT sur la plancha (ombre de contact, aucune poêle) */
+  .grillst .grillAsset #grillSlots .slot .em{position:relative;z-index:2;font-size:40px;line-height:1;
+    filter:drop-shadow(0 4px 4px rgba(20,12,4,.5))}
+  .grillst .grillAsset #grillSlots .slot .em svg{width:1em;height:1em;display:block}
+  /* barre de cuisson, posée sous le steak */
+  .grillst .grillAsset #grillSlots .slot .bar{position:absolute;left:14%;right:14%;bottom:-2%;height:5px;z-index:4;
+    border-radius:4px;background:rgba(20,12,4,.5);overflow:hidden;display:none;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+  .grillst .grillAsset #grillSlots .slot .bar.on{display:block}
+  .grillst .grillAsset #grillSlots .slot .bar i{display:block;height:100%;width:0;border-radius:4px;
+    background:linear-gradient(90deg,#62d487,#39a85c)}
+  /* indicateur RETOURNER (↻) au-dessus du steak */
+  .grillst .grillAsset #grillSlots .slot .flip{position:absolute;left:50%;top:-34%;z-index:5;
+    transform:translateX(-50%);font-size:20px;font-weight:bold;color:#fff;
+    text-shadow:0 1px 3px rgba(0,0,0,.8);animation:flippulse .7s infinite;pointer-events:none}
+  .grillst .grillAsset #grillSlots .slot.ready{cursor:grab}
+  .grillst .grillAsset #grillSlots .slot.ready .em{animation:rdy 1s infinite}
+  .grillst .grillAsset #grillSlots .slot.warn .em{filter:drop-shadow(0 0 7px rgba(255,190,60,.9))}
+  .grillst .grillAsset #grillSlots .slot.burnt .em{filter:drop-shadow(0 3px 4px rgba(20,12,4,.6))}
 
-  /* SURFACE FLAT-TOP : inox brossé sombre, léger lustre (pas de fonte/braises) */
-  .grillst #grillSlots{
-    flex:1;position:relative;border-radius:8px !important;overflow:hidden;
-    background:
-      radial-gradient(120% 70% at 32% 12%, rgba(255,255,255,.10), transparent 55%),
-      repeating-linear-gradient(93deg, rgba(255,255,255,.05) 0 2px, rgba(0,0,0,.10) 2px 5px),
-      linear-gradient(180deg,#4b4f55 0%,#34383d 52%,#1f2226 100%) !important;
-    border:1px solid #15171a !important;
-    box-shadow:inset 0 3px 9px rgba(0,0,0,.6),inset 0 -2px 4px rgba(255,255,255,.06) !important}
-  /* lustre poli statique de la plancha */
-  .grillst #grillSlots::before{
-    content:"";position:absolute;left:6%;right:36%;top:8%;height:30%;z-index:1;
-    border-radius:50%;pointer-events:none;mix-blend-mode:screen;filter:blur(3px);
-    background:linear-gradient(180deg,rgba(255,235,200,.18),transparent);
-    animation:none !important;transform:none !important}
-  /* lueur/haze de chaleur DISCRÈTE — visible seulement grill allumé */
-  .grillst #grillSlots::after{
-    content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-    background:radial-gradient(90% 60% at 50% 108%, rgba(255,150,60,.26), transparent 62%);
-    mix-blend-mode:screen;filter:blur(2px);
-    animation:r66GrillGlow 2.6s ease-in-out infinite;opacity:.9;
-    top:auto !important;left:0 !important;right:0 !important;height:auto !important}
-  @keyframes r66GrillGlow{0%,100%{opacity:.55}50%{opacity:.95}}
-  /* éteint : pratiquement aucune chaleur, surface inox froide */
-  .grillst:not(.gril-on) #grillSlots::after{opacity:0 !important;animation:none}
-  .grillst:not(.gril-on) #grillSlots::before{opacity:.5 !important}
+  /* 2) INTERRUPTEUR INTÉGRÉ : bascule moulée sur la carrosserie, témoin lumineux.
+     Posé sur le capot chrome, sous la surface, à droite des molettes. */
+  .grillst .grillAsset #grillPower{position:absolute;z-index:3;
+    left:50%;transform:translateX(-50%);top:62%;width:23%;height:7%;padding:0;cursor:pointer;border:none;
+    border-radius:7px;
+    background:linear-gradient(180deg,#3a4047,#23282d);
+    box-shadow:0 2px 4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18),
+      inset 0 -2px 4px rgba(0,0,0,.5)}
+  /* le levier basculant (chrome) — position HAUTE = éteint */
+  .grillst .grillAsset #grillPower::before{content:"";position:absolute;left:6%;top:14%;width:34%;height:72%;
+    border-radius:5px;z-index:1;transition:left .16s, background .16s;
+    background:linear-gradient(180deg,#f4f7f9,#aeb7be 55%,#7f888f);
+    box-shadow:0 2px 3px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 3px rgba(0,0,0,.3)}
+  /* témoin lumineux (éteint = sombre) */
+  .grillst .grillAsset #grillPower::after{content:"";position:absolute;right:9%;top:50%;transform:translateY(-50%);
+    width:12%;aspect-ratio:1;border-radius:50%;z-index:1;transition:background .16s, box-shadow .16s;
+    background:radial-gradient(circle at 38% 32%,#7a3034,#3a1416);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+  /* libellé allumé/éteint (réglé par le JS) sous le témoin, discret */
+  .grillst .grillAsset #grillPower .grillSwLabel{position:absolute;left:0;right:0;bottom:-80%;
+    text-align:center;font-size:8px;font-weight:bold;letter-spacing:.3px;
+    color:#6a7a84;text-shadow:0 1px 0 rgba(255,255,255,.6);pointer-events:none}
+  /* état ALLUMÉ : levier basculé, fond rouge, témoin vert lumineux */
+  .grillst .grillAsset #grillPower.on{background:linear-gradient(180deg,#e0444a,#a91d28);
+    box-shadow:0 2px 5px rgba(160,30,40,.5), inset 0 1px 0 rgba(255,255,255,.3),
+      inset 0 -2px 4px rgba(0,0,0,.4), 0 0 9px rgba(232,69,60,.45)}
+  .grillst .grillAsset #grillPower.on::before{left:60%;
+    background:linear-gradient(180deg,#fff,#d6ffe2 55%,#9be8b6)}
+  .grillst .grillAsset #grillPower.on::after{
+    background:radial-gradient(circle at 38% 32%,#d6ffe2,#3fd06a 60%,#1f7e43);
+    box-shadow:0 0 7px rgba(70,220,120,.9), inset 0 1px 0 rgba(255,255,255,.7)}
+  .grillst .grillAsset #grillPower.on .grillSwLabel{color:#1c5b2e;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 
-  /* fine vapeur quand allumé (réutilise steamRise, discret) — on garde l'existant */
-
-  /* vis d'angle façon plancha chromée */
-  .grillst #grillSlots .screw-tl,.grillst #grillSlots .screw-tr,
-  .grillst #grillSlots .screw-bl,.grillst #grillSlots .screw-br{
-    background:radial-gradient(circle at 35% 30%, #f4f7f9, #8d959c 70%, #6a727a);
-    box-shadow:0 1px 2px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7)}
-
-  /* steaks bien visibles sur la plancha sombre */
-  .grillst #grillSlots .slot .em{filter:drop-shadow(0 4px 6px rgba(0,0,0,.75)) !important}
-  .grillst #grillSlots .slot .plus{color:rgba(255,235,200,.30)}
-
-  /* MOLETTES DINER chromées (réutilise .knobs/.knob du DOM) */
-  .grillst .grillBody .knobs{height:30px;padding:2px 4px 0}
-  .grillst .grillBody .knob{
-    background:radial-gradient(circle at 38% 32%, #f4f7f9, #aeb7be 68%, #6a727a) !important;
-    box-shadow:0 3px 5px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.8) !important}
-  .grillst .grillBody .knob::after{background:#52585b}
-  .grillst .grillBody .knob.power{
-    background:radial-gradient(circle at 38% 32%, #fdeede, #e0444a 70%, #a91d28) !important}
-  .grillst:not(.gril-on) .grillBody .knob.power{filter:saturate(.55) brightness(.9)}
+  /* .shead du grill : on garde #cap-grill mais discret (en-tête masquée plus haut) */
+  .grillst>.shead{font-size:10px;color:var(--ink-soft);min-height:14px;flex:0 0 auto}
 
   /* COMPTOIR À STEAKS = petite étagère chauffante chromée */
   .grillst .scwrap .cslots{gap:7px}
