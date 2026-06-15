@@ -6,7 +6,7 @@ import { sfx } from "../audio/audio";
 import { stockHas, useStock, flashStock } from "../game/stock";
 import { updateGrillSlot, updateSteakCounterSlot } from "../stations/grill";
 import { updateMontagePlate } from "../stations/montage";
-import { updateFountain } from "../stations/fountain";
+import { updateFountain, placeCup } from "../stations/fountain";
 import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
 import { deliverBurger, deliverSide, deliverDrink, addChip, removeChip } from "../game/customers";
 
@@ -68,6 +68,7 @@ export function dropKindValid(dragKind,kind){
   if(K==='bun'||K==='cheese'||K==='salad'||K==='tomato'||K==='onion') return kind==='montage';
   if(K==='rawsteak') return kind==='grillplate';
   if(K==='burger') return (kind==='cust'||kind==='pass'||kind==='trash');
+  if(K==='cup') return kind==='cupholder';
   if(K==='rawfries') return kind==='fryer';
   if(K==='cookedfries') return (kind==='frycounter'||kind==='trash');
   if(K==='drink'||K==='fries') return (kind==='cust'||kind==='pass'||kind==='trash'); // servir, stocker, jeter
@@ -161,6 +162,8 @@ export function handleDrop(d,target){
     } else if(target&&target.kind==='pass'&&d.source.type!=='pass'){
       addChip('drink',d.flavor); consumeSide(d.source);
     }
+  } else if(d.dragKind==='cup'){                 // distributeur → emplacement : pose un gobelet vide
+    if(target&&target.kind==='cupholder') placeCup(target.idx); // source infinie : pas de consumeSide
   } else if(d.dragKind==='rawfries'){            // bac → panier de friteuse
     if(target&&target.kind==='fryer'){
       const idx=S.fryer.findIndex(x=>!x);
