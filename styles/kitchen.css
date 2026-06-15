@@ -239,11 +239,12 @@
      ERGONOMIE — bacs d'ingrédients au CENTRE
      ============================================================ */
   #ingRail{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:11px;
-    align-content:stretch;margin:0!important;padding:7px 4px!important;background:none!important;box-shadow:none!important;min-height:0;
+    align-content:stretch;justify-items:center;margin:0!important;padding:7px 4px!important;background:none!important;box-shadow:none!important;min-height:0;
     align-self:stretch}
-  #ingRail .bin{width:100%!important;min-width:0!important;height:100%!important;max-height:132px;align-self:center;
+  /* cageots CARRÉS : largeur pilotée par la grille, hauteur égale via aspect-ratio */
+  #ingRail .bin{width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:1/1;max-width:132px;max-height:none;align-self:center;
     border-radius:9px 9px 14px 14px}
-  #ingRail .bin .heap{inset:14px 6px 9px;font-size:42px}
+  #ingRail .bin .heap{inset:13px 7px 16px;font-size:42px}
   #ingRail .bin .heap svg{margin:-7px}
   /* un petit liseré "étiquette de bac" en haut pour bien lire le contenu au survol */
   #ingRail .bin .bs{top:-7px;right:-5px;font-size:11px}
@@ -285,10 +286,32 @@
     font-size:9px;font-weight:bold;color:#5a3a16;
     text-shadow:0 1px 0 rgba(255,255,255,.4);z-index:3;
   }
-  /* pile d'ingrédients dans le cageot */
+  /* pile d'ingrédients dans le cageot : cageot DÉBORDANT, icônes empilées/chevauchées
+     pour remplir le carré (effet "caisse pleine") plutôt qu'une rangée alignée */
   #ingRail .bin .heap{
-    inset:13px 5px 20px !important;
-    align-content:flex-end !important;
+    inset:7px 4px 14px !important;
+    display:flex !important;flex-wrap:wrap !important;
+    align-content:center !important;align-items:center !important;justify-content:center !important;
+    gap:0 !important;line-height:.62 !important;overflow:hidden;z-index:1;
+  }
+  /* icônes plus grosses qui se chevauchent dans les deux axes -> monticule dense */
+  #ingRail .bin .heap svg{
+    width:1.05em;height:1.05em;
+    margin:-0.30em -0.20em !important;
+    filter:drop-shadow(0 2px 2px rgba(0,0,0,.32)) !important;
+  }
+  /* léger tassement vertical des rangées du tas */
+  #ingRail .bin .heap svg:nth-child(2){margin-top:-0.42em !important;transform:translateX(0.10em)}
+  #ingRail .bin .heap svg:nth-child(3){transform:translateX(-0.12em)}
+  #ingRail .bin .heap svg:nth-child(4){margin-top:-0.46em !important;transform:translateX(0.14em)}
+  #ingRail .bin .heap svg:nth-child(5){margin-top:-0.42em !important;transform:translateX(-0.10em)}
+  /* ombrage interne du cageot pour donner du fond/profondeur sous le tas */
+  #ingRail .bin::after{
+    content:"" !important;position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 50% 118%, rgba(60,35,8,.34), transparent 60%),
+      linear-gradient(180deg, rgba(255,255,255,.10), transparent 30%);
+    border-radius:inherit;
   }
   /* soulever au clic */
   #ingRail .bin:active{transform:translateY(3px);box-shadow:0 6px 12px rgba(40,15,5,.4), inset 0 2px 0 rgba(255,255,255,.5) !important}
@@ -334,18 +357,25 @@
     background-repeat:no-repeat;mix-blend-mode:screen;
     animation:inoxSheen 11s ease-in-out infinite}
   @keyframes inoxSheen{0%{background-position:-140% 0,0 0,0 0}55%,100%{background-position:240% 0,0 0,0 0}}
-  #kitchen .krow{position:relative;z-index:1}
+  /* le worktop inox RESPIRE : on écarte les stations et on borde la ligne pour
+     que l'acier brossé se lise DANS les espaces et tout autour de la rangée */
+  #kitchen{padding-left:13px!important;padding-right:13px!important;padding-bottom:12px!important}
+  #kitchen .krow{position:relative;z-index:1;gap:15px!important;padding:4px 2px 0}
   /* la hotte garde sa place au-dessus du worktop */
   #kitchen .hood{z-index:3}
 
   /* Les stations conservent leurs ombres riches ; le worktop sombre renforce
      déjà le contraste « posé sur l'inox ». On ne reécrase pas leurs box-shadow. */
   #kitchen .station{position:relative;z-index:1}
-  /* le bois chaud du rail d'ingrédients tranche sur l'inox sombre du plan */
-  #ingRail{background:
-      repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 40px, rgba(120,70,20,.06) 40px 42px),
-      linear-gradient(180deg, rgba(95,58,18,.30), rgba(70,42,12,.12)) !important;
-    box-shadow:inset 0 3px 7px rgba(40,22,5,.30), 0 12px 20px rgba(0,0,0,.30) !important}
+  /* le rail d'ingrédients : planche en bois plus DISCRÈTE et encadrée d'inox,
+     pour que le plan de travail acier se lise tout autour et entre les cageots */
+  #ingRail{margin:4px 3px!important;border-radius:12px!important;
+    background:
+      repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 40px, rgba(120,70,20,.05) 40px 42px),
+      linear-gradient(180deg, rgba(95,58,18,.20), rgba(70,42,12,.06)) !important;
+    box-shadow:inset 0 2px 6px rgba(40,22,5,.22),
+      inset 0 0 0 1px rgba(255,255,255,.10),
+      0 10px 18px rgba(0,0,0,.30) !important}
 
   /* ============================================================
      LAYER 4 — DÉCO DOM : molettes du grill, bouteilles de sauce,
