@@ -455,17 +455,19 @@
   /* tous les overlays fonctionnels : posés sur l'asset */
   .fryst .fryAsset .fryOv{position:absolute;z-index:2}
 
-  /* 1) BOL de frites crues, suspendu au rail (drag source) */
-  .fryst .fryAsset #rawFriesBin{left:34.7%;width:30.6%;top:16.5%;height:9.5%;
-    display:flex;align-items:center;justify-content:center;gap:0;
-    background:none !important;border:none !important;box-shadow:none !important;
-    cursor:grab;touch-action:none;padding:0}
+  /* 1) BOL de frites crues, suspendu au rail (drag source) — vrai bol inox visible */
+  .fryst .fryAsset #rawFriesBin{left:18%;width:64%;top:7%;height:auto;z-index:3;
+    display:flex;align-items:flex-end;justify-content:center;gap:0;
+    background:linear-gradient(180deg,#9aa4ac 0%,#69737b 48%,#454e55 100%) !important;
+    border:2px solid #888 !important;border-top-color:#d3dade !important;border-radius:10px 10px 34px 34px !important;
+    box-shadow:inset 0 3px 5px rgba(255,255,255,.5), inset 0 -8px 14px rgba(20,28,34,.6), 0 5px 10px rgba(0,0,0,.4) !important;
+    cursor:grab;touch-action:none;padding:8px 6px 9px;overflow:visible}
   .fryst .fryAsset #rawFriesBin:active{transform:translateY(1px)}
   .fryst .fryAsset #rawFriesBin .rawHeap{display:flex;justify-content:center;align-items:flex-end;line-height:0;pointer-events:none}
-  .fryst .fryAsset #rawFriesBin .rawHeap svg{width:34px;height:34px;margin:0 -10px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(1){transform:translateY(3px) rotate(-12deg)}
-  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(2){transform:translateY(-2px) scale(1.1);z-index:2}
-  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(3){transform:translateY(3px) rotate(12deg)}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg{width:42px !important;height:42px !important;margin:0 -9px !important;filter:drop-shadow(0 3px 3px rgba(0,0,0,.55)) brightness(1.05)}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(1){transform:translateY(4px) rotate(-14deg)}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(2){transform:translateY(-4px) scale(1.18);z-index:2}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(3){transform:translateY(4px) rotate(14deg)}
   .fryst .fryAsset #rawFriesBin span:last-child{font-size:8px;font-weight:bold;color:#41474d;margin-left:4px}
 
   /* 2) RANGÉE DE CUVES : la barre de paniers posée sur les cuves d'huile */
@@ -1019,3 +1021,12 @@
   .montst #montageRow .plate.ready{
     box-shadow:0 0 0 2px rgba(70,192,107,.4),0 8px 16px rgba(30,14,2,.4),
       inset 0 5px 9px rgba(255,255,255,.95) !important}
+
+/* ===== compteur de stock bien visible sur le cageot (override final) ===== */
+#ingRail .bin .bs{
+  position:absolute !important; top:6px !important; right:6px !important; left:auto !important; bottom:auto !important;
+  z-index:6 !important; font-size:21px !important; font-weight:900 !important; line-height:1 !important;
+  color:#fff !important; background:linear-gradient(180deg,#ff6a5a,#d8362b) !important;
+  padding:4px 11px !important; border-radius:999px !important; border:2px solid #fff !important;
+  box-shadow:0 2px 6px rgba(0,0,0,.45) !important; letter-spacing:.4px !important; text-shadow:0 1px 1px rgba(0,0,0,.3) !important;
+}

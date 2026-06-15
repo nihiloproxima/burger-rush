@@ -10,10 +10,22 @@ describe("economy", () => {
     expect(o).toBeTruthy();
     expect(typeof o).toBe("object");
     expect(Array.isArray(o.burgers)).toBe(true);
-    expect(o.burgers.length).toBeGreaterThanOrEqual(1);
+    // orders may have 0 burgers (drink-only / fries-only customers)
+    expect(o.burgers.length).toBeGreaterThanOrEqual(0);
     expect(typeof o.fries).toBe("number");
     // soda is either 0 or a string flavor name
     expect(o.soda === 0 || typeof o.soda === "string").toBe(true);
+    // sodaN = number of drinks (0 when no soda)
+    expect(typeof o.sodaN).toBe("number");
+    expect(o.soda === 0 ? o.sodaN === 0 : o.sodaN >= 1).toBe(true);
+  });
+
+  it("makeOrder always produces at least one item across many samples", () => {
+    for (let i = 0; i < 200; i++) {
+      const o = makeOrder();
+      const items = o.burgers.length + o.fries + (o.sodaN || 0);
+      expect(items).toBeGreaterThanOrEqual(1);
+    }
   });
 
   it("orderValue computes the exact expected value for a minimal order (no toppings, no sides)", () => {

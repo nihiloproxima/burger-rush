@@ -3,7 +3,7 @@ import { $, clamp } from "../core/util";
 import { ICONS, compMarks, drinkSvg, OUT } from "../assets/icons";
 import { TOPPINGS } from "../config/data";
 import { COMBO_WINDOW } from "../config/defaults";
-import { orderValue, makeOrder, updateCombo, dropCoin, floatText, burstParticles, checkGoals, compEq } from "./economy";
+import { orderValue, makeOrder, updateCombo, dropCoin, floatText, burstParticles, checkGoals, compEq, unlockedFlavors } from "./economy";
 import { sfx } from "../audio/audio";
 import { beginInteraction } from "../input/dnd";
 import { repLevel } from "../core/save";
@@ -144,8 +144,9 @@ export function spawnCustomer(){
   const type=pickType();
   let order=makeOrder();
   if(type==='big'){ // grosse commande : 2 burgers + accompagnements
-    order=makeOrder(); if(order.burgers.length<2) order.burgers.push({cheese:Math.random()<.5,salad:Math.random()<.5,tomato:G.level>=4&&Math.random()<.4});
-    order.fries=1; order.soda=1;
+    order=makeOrder(); while(order.burgers.length<2) order.burgers.push({cheese:Math.random()<.5,salad:Math.random()<.5,tomato:G.level>=4&&Math.random()<.4});
+    const fl=unlockedFlavors();
+    order.fries=2; order.soda=fl[Math.floor(Math.random()*fl.length)]; order.sodaN=1;
   }
   let value=orderValue(order), pmul=1;
   if(type==='vip'){ value=Math.round(value*1.9); }
@@ -172,8 +173,9 @@ export function spawnCustomer(){
   if(slot>=N/2) el.classList.add('cardleft');
   let tickets='';
   order.burgers.forEach((b,i)=>{ tickets+=`<div class="tkt${toppingChips(b)?' hasTops':''}" data-b="${i}">${ICONS.burger}${compMarks(b)}${toppingChips(b)}</div>`; });
-  if(order.fries) tickets+=`<div class="tkt" data-k="fries">${ICONS.fries}</div>`;
-  if(order.soda)  tickets+=`<div class="tkt" data-k="soda">${drinkSvg(order.soda)}</div>`;
+  for(let i=0;i<order.fries;i++) tickets+=`<div class="tkt" data-k="fries" data-i="${i}">${ICONS.fries}</div>`;
+  const sodaN=order.sodaN||(order.soda?1:0);
+  for(let i=0;i<sodaN;i++) tickets+=`<div class="tkt" data-k="soda" data-i="${i}">${drinkSvg(order.soda)}</div>`;
   const badge = type!=='normal'?`<div class="badge">${TYPE_BADGE[type]}</div>`:'';
   // friendly cartoon avatar: head (skin + hair + face), shoulders/torso, patience bar.
   // NOTE: keep classes .bubble .tkt .body .head .patience .badge — other code relies on them.
@@ -193,11 +195,13 @@ export function deliverSide(c,kind,consume){
   rejectCust(c);
 }
 export function deliverDrink(c,flavor,consume){
-  if(c.order.soda && c.filledS<1 && c.order.soda===flavor){ c.filledS++; consume(); afterDeliver(c,'🥤'); return; }
+  const sodaN=c.order.sodaN||(c.order.soda?1:0);
+  if(c.order.soda && c.filledS<sodaN && c.order.soda===flavor){ c.filledS++; consume(); afterDeliver(c,'🥤'); return; }
   rejectCust(c);
 }
 export function isComplete(c){
-  return c.filledB.every(Boolean) && c.filledF>=c.order.fries && (c.order.soda?c.filledS>=1:true);
+  const sodaN=c.order.sodaN||(c.order.soda?1:0);
+  return c.filledB.every(Boolean) && c.filledF>=c.order.fries && c.filledS>=sodaN;
 }
 // serveur auto : livre UN plat prêt à un client qui l'attend (assiste, lent)
 export function autoServe(){
@@ -210,7 +214,8 @@ export function autoServe(){
       } else if(chip.kind==='fries'){
         if(c.order.fries&&c.filledF<c.order.fries){ deliverSide(c,'fries',()=>removeChip(chip.id)); return; }
       } else if(chip.kind==='drink'){
-        if(c.order.soda&&c.filledS<1&&c.order.soda===chip.flavor){ deliverDrink(c,chip.flavor,()=>removeChip(chip.id)); return; }
+        const sodaN=c.order.sodaN||(c.order.soda?1:0);
+        if(c.order.soda&&c.filledS<sodaN&&c.order.soda===chip.flavor){ deliverDrink(c,chip.flavor,()=>removeChip(chip.id)); return; }
       }
     }
   }
@@ -234,8 +239,8 @@ export function updateCustomerTickets(c){
   const el=$('#cust-'+c.id); if(!el)return;
   el.querySelectorAll('.tkt').forEach(t=>{
     if(t.dataset.b!==undefined){ if(c.filledB[+t.dataset.b]) t.classList.add('ok'); }
-    else if(t.dataset.k==='fries'){ t.classList.toggle('ok',c.filledF>=c.order.fries); }
-    else if(t.dataset.k==='soda'){ t.classList.toggle('ok',c.filledS>=1); }
+    else if(t.dataset.k==='fries'){ t.classList.toggle('ok',+t.dataset.i<c.filledF); }
+    else if(t.dataset.k==='soda'){ t.classList.toggle('ok',+t.dataset.i<c.filledS); }
   });
 }
 export function rejectCust(c){

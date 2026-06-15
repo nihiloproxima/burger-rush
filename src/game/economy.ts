@@ -41,23 +41,45 @@ export function renderGoals(){
 }
 
 // ---- orders ----
+// Une commande peut contenir : 0..2 burgers · 0..2 frites · 0..2 boissons (même parfum).
+// Certains clients ne prennent PAS de burger (juste une boisson, des frites, etc.) — surtout
+// aux premiers niveaux, ce qui allège la pression. On garantit toujours au moins un article.
 export function makeOrder(){
-  const L=G.level, ut=unlockedToppings();
+  const L=G.level, ut=unlockedToppings(), fl=unlockedFlavors();
+  const pickFlavor=()=>fl[Math.floor(Math.random()*fl.length)];
+  // probabilité que le client saute le burger (commande d'accompagnements seulement) :
+  // élevée au début (≈30%), décroît avec les niveaux (plancher 12%).
+  const sideOnly=Math.random()<clamp(0.30-0.012*L,0.12,0.30);
+
   const burgers=[];
-  let n=1+(Math.random()<clamp(0.06*L,0,0.4)?1:0);
-  for(let i=0;i<n;i++){ const b={cheese:false,salad:false,tomato:false};
-    ut.forEach(t=>{ b[t.k]=Math.random()<clamp(0.12*(L-t.at+1),0.1,0.55); });
-    burgers.push(b); }
-  let soda=0;
-  if(Math.random()<clamp(.2+.07*L,0,.8)){ const fl=unlockedFlavors(); soda=fl[Math.floor(Math.random()*fl.length)]; }
-  const o={ burgers, fries:Math.random()<clamp(.3+.07*L,0,.85)?1:0, soda };  // soda = parfum ('cola'…) ou 0
-  return o;
+  if(!sideOnly){
+    const n=1+(Math.random()<clamp(0.06*L,0,0.4)?1:0);
+    for(let i=0;i<n;i++){ const b={cheese:false,salad:false,tomato:false};
+      ut.forEach(t=>{ b[t.k]=Math.random()<clamp(0.12*(L-t.at+1),0.1,0.55); });
+      burgers.push(b); }
+  }
+
+  let fries=0, soda=0, sodaN=0;
+  if(sideOnly){
+    // motifs sans burger : 1 frite · 1 boisson · 1 frite+1 boisson · 2 frites · 2 boissons
+    const r=Math.random();
+    if(r<.30){ fries=1; }
+    else if(r<.60){ soda=pickFlavor(); sodaN=1; }
+    else if(r<.80){ fries=1; soda=pickFlavor(); sodaN=1; }
+    else if(r<.90){ fries=2; }
+    else { soda=pickFlavor(); sodaN=2; }
+  } else {
+    if(Math.random()<clamp(.3+.07*L,0,.85)) fries=Math.random()<clamp(.08*L,0,.3)?2:1;
+    if(Math.random()<clamp(.2+.07*L,0,.8)){ soda=pickFlavor(); sodaN=Math.random()<clamp(.07*L,0,.3)?2:1; }
+  }
+  return { burgers, fries, soda, sodaN };  // soda = parfum ('cola'…) ou 0 ; sodaN = nb de boissons
 }
 export function orderValue(o){
   let v=0,kinds=0;
   o.burgers.forEach(b=>{ let bv=13; TOPPINGS.forEach(t=>{ if(b[t.k])bv+=t.val; }); v+=bv; }); if(o.burgers.length)kinds++;
-  if(o.fries){ v+=8; kinds++; }
-  if(o.soda){ v+=6; kinds++; }
+  if(o.fries){ v+=8*o.fries; kinds++; }
+  const sodaN=o.sodaN||(o.soda?1:0);
+  if(o.soda){ v+=6*sodaN; kinds++; }
   if(kinds===3) v+=12;
   return Math.round(v*priceMult());
 }

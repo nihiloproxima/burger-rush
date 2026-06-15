@@ -9,9 +9,14 @@ export const stockOn=()=>G.level>=2;
 export function forecast(){
   const L=G.level, base=spawnBase(), avgInt=base*1.1;
   const estClients=clamp(Math.round((SERVICE_TIME-8)/avgInt)+2,4,40);
-  const avgBurg=1+Math.min(.4,.06*L), pF=clamp(.3+.07*L,0,.85), pS=clamp(.2+.07*L,0,.8);
+  // certains clients ne prennent pas de burger (commandes d'accompagnements) ; les frites
+  // et boissons peuvent venir par 2 -> on en tient compte dans la prévision.
+  const pSO=clamp(.30-.012*L,.12,.30), pF=clamp(.3+.07*L,0,.85), pS=clamp(.2+.07*L,0,.8);
+  const avgBurg=(1-pSO)*(1+Math.min(.4,.06*L));
+  const avgFries=(1-pSO)*pF*1.15 + pSO*0.70;
+  const avgSoda =(1-pSO)*pS*1.15 + pSO*0.70;
   const b=Math.ceil(estClients*avgBurg);
-  return { estClients, need:{ steak:b, bun:b, fries:Math.ceil(estClients*pF), soda:Math.ceil(estClients*pS) } };
+  return { estClients, need:{ steak:b, bun:b, fries:Math.ceil(estClients*avgFries), soda:Math.ceil(estClients*avgSoda) } };
 }
 let stockF: any=null;
 export function stockHas(k: string){ return !stockOn() || G.stock[k]>0; }
