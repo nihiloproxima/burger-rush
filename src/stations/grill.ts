@@ -8,12 +8,20 @@ import { beginInteraction } from "../input/dnd";
 export function buildGrill(){
   const S=getS();
   const st=$('#grillStation');
+  // Route 66 retro-diner chrome dressing : tout est purement décoratif (aria-hidden,
+  // jamais de handler) et entoure le markup fonctionnel inchangé
+  // (.shead/#grillPower, #grillSlots/.slot, .knobs, #steakCounter).
   st.innerHTML=`<div class="shead">🔥 Grill <span class="cap" id="cap-grill"></span><button class="power" id="grillPower">éteint</button></div>
-    <div class="slots grillplate" id="grillSlots" data-drop="grillplate">`+
-      `<span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span>`+
-      `<span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>`+
+    <div class="machineBody grillBody">`+
+      `<div class="sign" aria-hidden="true"><span class="signPlate">Grill</span></div>`+
+      `<div class="plateRim">`+
+        `<div class="slots grillplate" id="grillSlots" data-drop="grillplate">`+
+          `<span class="screw screw-tl" aria-hidden="true"></span><span class="screw screw-tr" aria-hidden="true"></span>`+
+          `<span class="screw screw-bl" aria-hidden="true"></span><span class="screw screw-br" aria-hidden="true"></span>`+
+        `</div>`+
+      `</div>`+
+      `<div class="knobs" aria-hidden="true"><span class="knob"></span><span class="knob"></span><span class="knob"></span><span class="knob power"></span></div>`+
     `</div>`+
-    `<div class="knobs" aria-hidden="true"><span class="knob"></span><span class="knob"></span><span class="knob"></span><span class="knob power"></span></div>`+
     (G.up.steakCounter>0 ? `<div class="cwrap scwrap"><span class="clabel">🥩 prêts</span><div class="slots cslots" id="steakCounter"></div></div>` : '');
   $('#cap-grill').textContent='x'+G.up.grill;
   $('#grillPower').addEventListener('click',()=>{ S.grillOn=!S.grillOn; if(S.grillOn)sfx.cook(); updateGrillPower(); });
