@@ -6,6 +6,7 @@ import { updateGrillSlot, grillTap, updateSteakCounterSlot } from "../stations/g
 import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
 import { useStock, stockHas } from "../game/stock";
 import { updateFountain } from "../stations/fountain";
+import { updateMontagePlate } from "../stations/montage";
 import { spawnCustomer, autoServe, customerMood, customerFaceSvg } from "../game/customers";
 import { updateCombo, floatText } from "../game/economy";
 import { endService } from "../ui/screens";
@@ -44,6 +45,15 @@ export function tick(dt){
   if(G.up.autofry && S.fryerOn){
     for(let i=0;i<S.fryer.length;i++){ if(!S.fryer[i] && stockHas('fries')){ useStock('fries'); S.fryer[i]={state:'cooking',t:0,dur:cookT('fries')}; updateFryerSlot(i); } }
   }
+  // 🍞 dressage auto des pains : pose un pain sur une assiette vide tant qu'un burger est attendu
+  // (borné par la demande pour ne pas gâcher de stock ; le steak & garnitures restent à poser).
+  if(G.up.autobun){
+    const need=S.customers.reduce((a,c)=>a+c.filledB.filter(x=>!x).length,0);
+    const inProgress=S.montage.filter(m=>m&&m.bun).length + S.pass.filter(c=>c.kind==='burger').length;
+    const free=S.montage.findIndex(x=>!x);
+    if(need>inProgress && free>=0 && stockHas('bun')){ useStock('bun');
+      S.montage[free]={bun:true,steak:false,cheese:false,salad:false,tomato:false,onion:false}; updateMontagePlate(free); }
+  }
   // fountain : remplissage auto jusqu'à plein
   for(let i=0;i<S.fount.cups.length;i++){ const cup=S.fount.cups[i]; if(!cup||cup.state!=='filling')continue;
     cup.fill+=dt*pourRate();
@@ -53,10 +63,17 @@ export function tick(dt){
   // combo timer
   if(S.combo>0){ S.comboT+=dt; if(S.comboT>COMBO_WINDOW){ S.combo=0; updateCombo(); } }
   // --- staff (assiste le joueur, ne le remplace pas) ---
-  if(G.staff.cook>0){ S.cookT-=dt; if(S.cookT<=0){ S.cookT=staffCookInterval();
-    const free=S.grill.findIndex(x=>!x);
-    const need=S.customers.some(c=>!c.filledB.every(Boolean));
-    if(free>=0 && need) grillTap(free); } }
+  // 🧑‍🍳 commis : comme la friteuse auto, il pose des steaks crus sur les foyers libres
+  // ET les fait cuire (il retourne les faces tout seul) tant que le grill est allumé.
+  if(G.staff.cook>0 && S.grillOn){ S.cookT-=dt; if(S.cookT<=0){ S.cookT=staffCookInterval();
+    // 1) priorité : retourner une face cuite pour ne pas la laisser cramer
+    const flip=S.grill.findIndex(s=>s&&s.phase==='A'&&s.t>=grillSide());
+    if(flip>=0){ grillTap(flip); }
+    else { // 2) sinon : lancer un steak cru sur un foyer libre (consomme le stock)
+      const need=S.customers.some(c=>!c.filledB.every(Boolean));
+      const free=S.grill.findIndex(x=>!x);
+      if(need && free>=0 && stockHas('steak')){ useStock('steak'); S.grill[free]={phase:'A',t:0,readyT:0}; sfx.cook(); updateGrillSlot(free); }
+    } } }
   if(G.staff.server>0){ S.serverT-=dt; if(S.serverT<=0){ S.serverT=staffServerInterval(); autoServe(); } }
   // spawn : on s'arrête une fois la cible de clients atteinte (6, 10, 14, … selon le niveau)
   S.spawnT-=dt;

@@ -38,6 +38,8 @@ export const UPGRADES=[
     cost:()=>340,max:1,lvl:()=>G.up.noburn?'✓':'—',buy:()=>G.up.noburn=1},
   {id:'autofry',ico:'🍟',name:'Friteuse auto',req:4,desc:()=>`Les paniers se relancent tout seuls (consomme du stock)`,
     cost:()=>280,max:1,lvl:()=>G.up.autofry?'✓':'—',buy:()=>G.up.autofry=1},
+  {id:'autobun',ico:'🍞',name:'Dressage auto des pains',req:4,desc:()=>`Les pains se posent tout seuls sur le plan de montage (consomme du stock)`,
+    cost:()=>300,max:1,lvl:()=>G.up.autobun?'✓':'—',buy:()=>G.up.autobun=1},
   {id:'steakcounter',ico:'🥩',name:'Comptoir à steaks',req:2,desc:()=>G.up.steakCounter?`Garder ${G.up.steakCounter+1} steaks cuits prêts`:`Débloque un comptoir à steaks cuits`,
     cost:()=>Math.round(80*Math.pow(1.7,G.up.steakCounter)),max:4,lvl:()=>G.up.steakCounter?'x'+G.up.steakCounter:'—',buy:()=>G.up.steakCounter++},
   {id:'autosteak',ico:'🤖',name:'Tapis à steaks',req:4,desc:()=>`Les steaks cuits filent au comptoir tout seuls`,

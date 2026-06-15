@@ -172,7 +172,7 @@ export function spawnCustomer(){
   // card on the LEFT for right-half slots so it never runs off-screen.
   if(slot>=N/2) el.classList.add('cardleft');
   let tickets='';
-  order.burgers.forEach((b,i)=>{ tickets+=`<div class="tkt${toppingChips(b)?' hasTops':''}" data-b="${i}">${ICONS.burger}${compMarks(b)}${toppingChips(b)}</div>`; });
+  order.burgers.forEach((b,i)=>{ tickets+=`<div class="tkt" data-b="${i}">${ICONS.burger}${compMarks(b)}</div>`; });
   for(let i=0;i<order.fries;i++) tickets+=`<div class="tkt" data-k="fries" data-i="${i}">${ICONS.fries}</div>`;
   const sodaN=order.sodaN||(order.soda?1:0);
   for(let i=0;i<sodaN;i++) tickets+=`<div class="tkt" data-k="soda" data-i="${i}">${drinkSvg(order.soda)}</div>`;

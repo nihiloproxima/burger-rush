@@ -148,4 +148,44 @@ describe("runtime smoke", () => {
     expect(S.served).toBe(servedBefore + 1);
     expect(S.customers.find((x: any) => x.id === cid)).toBeUndefined();
   });
+
+  // helper: spawn a customer whose order is exactly one plain burger
+  function spawnBurgerCustomer() {
+    D.spawnCustomer();
+    const c = D.S.customers[D.S.customers.length - 1];
+    c.order = { burgers: [{ cheese: false, salad: false, tomato: false, onion: false }], fries: 0, soda: 0, sodaN: 0 };
+    c.filledB = [false]; c.filledF = 0; c.filledS = 0;
+    return c;
+  }
+
+  it("commis de cuisine places a raw steak on the grill and cooks it to ready", () => {
+    D.resetSave?.(); D.startService();
+    const S = D.S;
+    D.G.staff.cook = 1;        // hire the commis
+    S.grillOn = true;          // grill powered (like the auto-fryer needs the fryer on)
+    S.cookT = 0;               // commis action due now
+    spawnBurgerCustomer();     // a burger is needed, so the commis has work
+
+    // First commis action should PLACE a raw steak (the bug: it placed nothing).
+    D.tick(0.05);
+    expect(S.grill.some((s: any) => s)).toBe(true);
+
+    // It should then flip + cook the steak all the way to 'ready' on its own.
+    // (a ready steak later burns if nobody collects it — that's normal, so track
+    //  whether it reached 'ready' at any point rather than at the very end.)
+    let everReady = false;
+    for (let i = 0; i < 500; i++) { D.tick(0.05); if (S.grill.some((s: any) => s && s.phase === "ready")) everReady = true; }
+    expect(everReady).toBe(true);
+  });
+
+  it("auto-bun upgrade plates a bun on the montage when a burger is needed", () => {
+    D.resetSave?.(); D.startService();
+    const S = D.S;
+    D.G.up.autobun = 1;
+    spawnBurgerCustomer();
+    expect(S.montage.every((m: any) => !m)).toBe(true);
+
+    D.tick(0.05);
+    expect(S.montage.some((m: any) => m && m.bun)).toBe(true);
+  });
 });
