@@ -491,9 +491,9 @@
   .fryst .fryAsset #fryerSlots .fbasket .em svg{width:1em;height:1em;display:block}
   .fryst .fryAsset #fryerSlots .fbasket .plus{color:rgba(255,255,255,.55);font-size:26px;font-weight:bold;
     text-shadow:0 1px 2px rgba(0,0,0,.5)}
-  .fryst .fryAsset #fryerSlots .fbasket .bar{position:absolute;left:14%;right:14%;bottom:6%;height:6px;z-index:4;
-    border-radius:4px;background:rgba(20,12,4,.55);overflow:hidden;display:none;
-    box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+  .fryst .fryAsset #fryerSlots .fbasket .bar{position:absolute;left:16%;right:16%;bottom:9%;height:7px;z-index:7;
+    border-radius:4px;background:rgba(20,12,4,.6);overflow:hidden;display:none;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.35),0 1px 3px rgba(0,0,0,.4)}
   .fryst .fryAsset #fryerSlots .fbasket .bar.on{display:block}
   .fryst .fryAsset #fryerSlots .fbasket .bar i{display:block;height:100%;width:0;border-radius:4px;
     background:linear-gradient(90deg,#62d487,#39a85c)}
@@ -978,9 +978,9 @@
     filter:drop-shadow(0 4px 5px rgba(20,12,4,.55))}
   .grillst .grillAsset #grillSlots .slot .em svg{width:1em;height:1em;display:block}
   /* barre de cuisson, posée sous le steak */
-  .grillst .grillAsset #grillSlots .slot .bar{position:absolute;left:14%;right:14%;bottom:-2%;height:5px;z-index:4;
+  .grillst .grillAsset #grillSlots .slot .bar{position:absolute;left:32%;right:32%;bottom:2%;height:5px;z-index:7;
     border-radius:4px;background:rgba(20,12,4,.5);overflow:hidden;display:none;
-    box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.25)}
   .grillst .grillAsset #grillSlots .slot .bar.on{display:block}
   .grillst .grillAsset #grillSlots .slot .bar i{display:block;height:100%;width:0;border-radius:4px;
     background:linear-gradient(90deg,#62d487,#39a85c)}
