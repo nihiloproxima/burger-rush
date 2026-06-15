@@ -1,4 +1,4 @@
-export const SERVICE_TIME=300;                   // service de 5 minutes
+export const SERVICE_TIME=180;                   // service de 3 minutes
 export const SAVE_KEY='burgerRush.save.v1';
 export const BASE_COOK={steak:5.0,fries:10.0};   // steak: 5s par face -> 10s total · frites: 10s
 export const POUR_RATE_BASE=0.46;        // fill/sec at fountain lvl 0

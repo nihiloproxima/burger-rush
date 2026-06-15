@@ -15,14 +15,13 @@ describe("stock", () => {
     expect(typeof f.need.bun).toBe("number");
     expect(typeof f.need.fries).toBe("number");
     expect(typeof f.need.soda).toBe("number");
-    // at level 1 (spawnBase: max(3.6, 10.0-level*0.5) = 9.5, avgInt = 10.45):
-    // estClients = clamp(round((300-8)/10.45)+2, 4, 40) = 30
+    // at level 1: estClients = targetCustomers() = 6 + (1-1)*4 = 6
     // pSO = clamp(.30-.012, .12, .30) = .288
     // avgBurg = (1-.288)*(1+min(.4,.06)) = .712*1.06 = .75472
-    // steak/bun = ceil(30 * .75472) = 23
-    expect(f.estClients).toBe(30);
-    expect(f.need.steak).toBe(23);
-    expect(f.need.bun).toBe(23);
+    // steak/bun = ceil(6 * .75472) = 5
+    expect(f.estClients).toBe(6);
+    expect(f.need.steak).toBe(5);
+    expect(f.need.bun).toBe(5);
   });
   it("stockHas is true when stock tracking is off (fresh level 1)", () => {
     // stockOn() returns G.level >= 2; at fresh level 1, stockOn() is false,

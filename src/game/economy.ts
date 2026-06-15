@@ -1,4 +1,4 @@
-import { G, getS, priceMult } from "../core/state";
+import { G, getS, priceMult, targetCustomers } from "../core/state";
 import { $, fmt, clamp } from "../core/util";
 import { TOPPINGS, FLAVORS } from "../config/data";
 import { sfx } from "../audio/audio";
@@ -12,8 +12,9 @@ export const compOf=m=>({cheese:!!m.cheese,salad:!!m.salad,tomato:!!m.tomato,oni
 // ---- objectifs du service ----
 export function makeGoals(){
   const L=G.level, pool=[
-    ()=>({type:'serve',n:6+L,  reward:30+L*8, txt:n=>`Servir ${n} clients`}),
-    ()=>({type:'earn', n:120+L*40,reward:40+L*10,txt:n=>`Gagner ${fmt(n)}💰`}),
+    // objectif « servir » plafonné au nombre de clients du service (sinon impossible)
+    ()=>({type:'serve',n:Math.max(3,Math.round(targetCustomers()*0.7)),  reward:30+L*8, txt:n=>`Servir ${n} clients`}),
+    ()=>({type:'earn', n:90+L*30,reward:40+L*10,txt:n=>`Gagner ${fmt(n)}💰`}),
     ()=>({type:'combo',n:Math.min(8,3+Math.floor(L/2)),reward:35+L*9,txt:n=>`Atteindre un combo x${n}`})
   ];
   const picks=pool.sort(()=>Math.random()-0.5).slice(0,2).map(f=>{const g=f();g.done=false;return g;});

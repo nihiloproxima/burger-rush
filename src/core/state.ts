@@ -19,11 +19,18 @@ export const burnLimit=()=>4.8+G.up.chef*1.1;
 export const pourRate=()=>POUR_RATE_BASE*(1+0.22*G.up.fountain);
 export const maxQueue=()=>3+G.up.queue;
 export const patienceMax=()=>40+G.up.patience*6;   // 40s de patience de base par client
-// arrivée des clients : très espacée aux premiers niveaux (temps morts pour souffler),
-// puis se resserre progressivement jusqu'au palier de 3.6s (≈ niveau 13).
-export const spawnBase=()=>Math.max(3.6,10.0-G.level*0.5);
-// délai avant le tout premier client : généreux au début, se réduit avec les niveaux.
-export const firstSpawnDelay=()=>Math.max(2.0,5.0-G.level*0.5);
+// nombre de clients visé pour le service : 6 au 1er, +4 par niveau (6,10,14,18,…).
+// l'équipement s'améliorant en parallèle, on encaisse une cadence de plus en plus dense.
+export const targetCustomers=()=>6+(G.level-1)*4;
+// délai avant le tout premier client : 15s au début (le temps d'allumer les postes),
+// se réduit doucement avec les niveaux (plancher 7s).
+export const firstSpawnDelay=()=>Math.max(7,15-(G.level-1)*1.5);
+// intervalle moyen entre clients : on répartit la cible sur la fenêtre de service.
+// premiers niveaux -> 15 à 30s (temps morts pour souffler) ; ensuite ça s'accélère.
+export const spawnBase=()=>{
+  const win=SERVICE_TIME-firstSpawnDelay()-18;      // fenêtre utile (tail de 18s pour finir)
+  return Math.max(6,Math.min(30, win/Math.max(1,targetCustomers()-1)));
+};
 export const staffCookInterval=()=>Math.max(3.2,7.5-G.staff.cook*0.9);
 export const staffServerInterval=()=>Math.max(2.6,6.5-G.staff.server*0.8);
 export const priceMult=()=>(1+G.up.price*0.2)*(1+G.prestige*0.25);
@@ -38,7 +45,7 @@ export function createService(): any {
     montage: new Array(G.up.montage).fill(null),
     fount: {cups: new Array(Math.max(1, G.up.cupslots)).fill(null)}, coins: [],
     pass: [], chipId: 0, cid: 0,
-    customers: [], served: 0, lost: 0, earned: 0, tips: 0,
+    customers: [], spawned: 0, served: 0, lost: 0, earned: 0, tips: 0,
     combo: 0, comboT: 0, maxCombo: 0, cookT: staffCookInterval(), serverT: staffServerInterval(),
     goals: null, running: true,
   };

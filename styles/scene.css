@@ -16,8 +16,33 @@
   @keyframes custIn{from{transform:translate(-50%,30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
   .cust.leaving{animation:custOut .4s ease forwards}
   @keyframes custOut{to{transform:translate(-50%,40px);opacity:0}}
-  .cust.served .body{animation:happy .5s}
-  @keyframes happy{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) scale(1.05)}}
+  /* SERVICE RÉUSSI : la figure fait un petit saut de joie (happy, renforcé) +
+     une lueur dorée brève sur le corps (≈0.45s, la classe .served est retirée
+     juste après → l'anim ne joue qu'une fois). */
+  @keyframes happy{0%,100%{transform:translateY(0)}45%{transform:translateY(-14px) scale(1.07)}70%{transform:translateY(-2px) scale(1.02)}}
+  .cust.served .body{animation:happy .5s cubic-bezier(.3,1.5,.5,1),servedGlow .45s ease-out}
+  @keyframes servedGlow{0%{box-shadow:0 6px 12px rgba(0,0,0,.24),inset 0 3px 0 rgba(255,255,255,.3),inset 0 -5px 9px rgba(0,0,0,.14),0 0 0 0 rgba(255,210,90,0)}
+    35%{box-shadow:0 6px 12px rgba(0,0,0,.24),inset 0 3px 0 rgba(255,255,255,.3),inset 0 -5px 9px rgba(0,0,0,.14),0 0 26px 6px rgba(255,210,90,.85)}
+    100%{box-shadow:0 6px 12px rgba(0,0,0,.24),inset 0 3px 0 rgba(255,255,255,.3),inset 0 -5px 9px rgba(0,0,0,.14),0 0 0 0 rgba(255,210,90,0)}}
+  /* ANNEAU radial brillant qui se dilate et s'efface depuis le client servi.
+     pointer-events:none + z-index:-1 pour ne jamais gêner le drag/clic ni
+     pousser la mise en page. Centré sur la FIGURE (à gauche du .cust, comme le
+     halo .urgent), miroir pour les cartes à droite (.cardleft). */
+  .cust.served::after{content:"";position:absolute;left:118px;top:30%;
+    width:80px;height:80px;transform:translateX(-50%) scale(.3);
+    border-radius:50%;z-index:-1;pointer-events:none;opacity:.9;
+    will-change:transform,opacity;
+    background:radial-gradient(circle, rgba(255,255,255,0) 38%, rgba(255,224,130,.9) 50%, rgba(255,200,80,.4) 64%, transparent 72%);
+    animation:servedRing .45s ease-out forwards}
+  .cust.cardleft.served::after{left:auto;right:118px;transform:translateX(50%) scale(.3)}
+  @keyframes servedRing{
+    0%{opacity:.95;transform:translateX(-50%) scale(.3)}
+    100%{opacity:0;transform:translateX(-50%) scale(2.4)}}
+  /* miroir pour les clients dont la figure est à droite : translateX inversé */
+  @keyframes servedRingL{
+    0%{opacity:.95;transform:translateX(50%) scale(.3)}
+    100%{opacity:0;transform:translateX(50%) scale(2.4)}}
+  .cust.cardleft.served::after{animation-name:servedRingL}
   /* drop affordance when an item can be dropped on a customer (the figure is the
      big hitbox): green glow ring on the body + head + a ring on the order card */
   .cust.hover .body{box-shadow:0 0 0 4px var(--green),0 0 18px 4px rgba(70,192,107,.85),0 8px 18px rgba(0,0,0,.28),inset 0 3px 0 rgba(255,255,255,.3)}
@@ -35,8 +60,18 @@
     background:radial-gradient(circle at 50% 32%,#fff,#eef1f5);border:1px solid #e0e6ec;box-shadow:inset 0 1px 0 #fff,0 2px 3px rgba(0,0,0,.1)}
   /* burger ticket that lists extra ingredients grows to fit a chip row underneath */
   .tkt.hasTops{flex-direction:column;height:auto;min-height:42px;padding:3px 4px 4px;gap:2px}
-  .tkt.ok{background:linear-gradient(180deg,#62d487,#39a85c);border-color:#2c8d49;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-  .tkt.ok::after{content:"✓";position:absolute;right:-5px;top:-6px;font-size:11px;color:#fff;background:#2c8d49;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.3);z-index:2}
+  /* ITEM LIVRÉ : le ticket vire au vert avec un flash bref (joue 1× à l'ajout
+     de .ok) puis garde le vert plein. */
+  .tkt.ok{background:linear-gradient(180deg,#62d487,#39a85c);border-color:#2c8d49;box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+    animation:tktDelivered .42s ease-out}
+  @keyframes tktDelivered{
+    0%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 0 rgba(70,220,120,0);transform:scale(1)}
+    30%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 16px 5px rgba(70,220,120,.85);transform:scale(1.06)}
+    100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 0 rgba(70,220,120,0);transform:scale(1)}}
+  /* le badge ✓ vert « pop » avec un rebond d'échelle quand l'item est validé */
+  .tkt.ok::after{content:"✓";position:absolute;right:-5px;top:-6px;font-size:11px;color:#fff;background:#2c8d49;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.3);z-index:2;
+    transform-origin:center;animation:tktCheckPop .42s cubic-bezier(.3,1.7,.5,1)}
+  @keyframes tktCheckPop{0%{transform:scale(0) rotate(-30deg);opacity:0}55%{transform:scale(1.35) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
   .marks{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:13px;line-height:1;white-space:nowrap;letter-spacing:-1px;text-shadow:0 1px 1px rgba(0,0,0,.25)}
   /* legible row of requested extra-ingredient chips under the burger */
   .tops{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:60px}

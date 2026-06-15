@@ -12,7 +12,7 @@ describe("util + data", () => {
     expect(clamp(-1, 0, 3)).toBe(0);
   });
   it("exposes stable game data", () => {
-    expect(SERVICE_TIME).toBe(300);
+    expect(SERVICE_TIME).toBe(180);
     expect(SAVE_KEY).toBe("burgerRush.save.v1");
     expect(TOPPINGS.map((t) => t.k)).toEqual(["cheese", "salad", "tomato", "onion"]);
     expect(Object.keys(FLAVORS)).toContain("cola");

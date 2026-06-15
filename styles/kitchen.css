@@ -622,11 +622,11 @@
     50%{opacity:.42;transform:translateX(2px) scaleY(1.08)}}
 
   /* FRITEUSE : volutes de vapeur au-dessus de la cuve quand allumée.
-     .vat est en overflow:hidden, donc la vapeur vit sur #fryStation. */
+     #fryerSlots est en overflow visible, donc la vapeur vit sur #fryStation. */
   #fryStation.fryon{position:relative}
   #fryStation.fryon::before,
   #fryStation.fryon::after{content:"";position:absolute;left:50%;z-index:6;
-    transform:translateX(-50%);
+    transform:translateX(-50%);will-change:transform,opacity;
     pointer-events:none;width:60%;height:34px;border-radius:50%;
     /* les cuves occupent la moitié médiane de la friteuse */
     top:42%;
@@ -638,17 +638,75 @@
     animation:steamRise 3.2s ease-in-out infinite}
   #fryStation.fryon::after{animation-delay:1.6s;width:46%;height:28px;top:34%}
 
-  /* GRILL : léger mirage de chaleur + fine vapeur au-dessus de la plancha */
+  /* MIRAGE de chaleur (shimmer ondulant) juste au-dessus de la rangée de cuves,
+     superposé sur la barre #fryerSlots — n'apparaît qu'allumée. */
+  .fryst.fryon .fryAsset #fryerSlots{position:relative}
+  .fryst.fryon .fryAsset #fryerSlots::after{content:"";position:absolute;
+    left:-6%;right:-6%;top:-26%;height:30%;z-index:5;pointer-events:none;
+    will-change:transform,opacity;border-radius:50%;
+    background:linear-gradient(180deg, rgba(255,236,200,.22), transparent 70%);
+    filter:blur(2px);
+    animation:heatShimmer 2.4s ease-in-out infinite}
+
+  /* VAPEUR PLUS FORTE au-dessus des paniers qui frient (.fbasket.full) :
+     une volute montante par cuve active, gated par .fryon. Le ::before du
+     panier porte déjà les bulles d'huile et le ::after porte la poignée chromée,
+     donc on rend la vapeur sur la fritaille via .em::before (libre ici). */
+  .fryst.fryon .fryAsset #fryerSlots .fbasket.full .em::before{content:"";
+    position:absolute;left:50%;top:-30%;z-index:2;pointer-events:none;
+    width:60%;height:24px;border-radius:50%;transform:translateX(-50%);
+    will-change:transform,opacity;
+    background:
+      radial-gradient(6px 12px at 36% 70%, rgba(255,255,255,.52), transparent 72%),
+      radial-gradient(7px 14px at 66% 60%, rgba(255,250,240,.44), transparent 72%);
+    filter:blur(2.5px);
+    animation:steamCurl 2.4s ease-in-out infinite}
+  .fryst.fryon .fryAsset #fryerSlots .fbasket.full:nth-child(2n) .em::before{animation-delay:1.2s}
+  /* quand au moins une cuve frit, le shimmer du dessus se renforce un peu */
+  .fryst.fryon .fryAsset #fryerSlots:has(.fbasket.full)::after{
+    background:linear-gradient(180deg, rgba(255,240,210,.34), transparent 70%);
+    animation-duration:1.9s}
+
+  /* GRILL : léger mirage de chaleur + fine vapeur au-dessus de la plancha.
+     Deux nappes de volutes décalées (::before/::after) qui montent au-dessus de
+     la surface flat-top (#grillSlots ≈ top 37%) et s'effacent en boucle. Ne
+     s'affichent QUE lorsque la plancha est allumée (.gril-on). */
   .grillst.gril-on{position:relative}
+  .grillst.gril-on::before,
   .grillst.gril-on::after{content:"";position:absolute;left:50%;top:30%;z-index:6;
     pointer-events:none;width:72%;height:30px;border-radius:50%;
-    transform:translateX(-50%);
+    transform:translateX(-50%);will-change:transform,opacity;
     background:
       radial-gradient(10px 18px at 25% 65%, rgba(255,245,225,.4), transparent 70%),
       radial-gradient(12px 22px at 52% 55%, rgba(255,240,210,.34), transparent 72%),
       radial-gradient(9px 16px at 80% 68%, rgba(255,245,225,.38), transparent 70%);
     filter:blur(3px);
     animation:steamRise 3.6s ease-in-out infinite}
+  /* seconde nappe décalée dans le temps + l'espace : volutes plus rares/plus larges */
+  .grillst.gril-on::before{width:56%;height:24px;top:26%;
+    animation-duration:4.4s;animation-delay:1.8s;opacity:.85}
+
+  /* PLUS de vapeur quand un steak cuit : petite volute qui s'enroule au-dessus
+     de CHAQUE patty en cuisson (#grillSlots .slot.full), gated par .gril-on. */
+  .grillst.gril-on .grillAsset #grillSlots .slot.full{position:relative}
+  .grillst.gril-on .grillAsset #grillSlots .slot.full::after{content:"";
+    position:absolute;left:50%;top:-16%;z-index:7;pointer-events:none;
+    width:42%;height:26px;border-radius:50%;transform:translateX(-50%);
+    will-change:transform,opacity;
+    background:
+      radial-gradient(6px 12px at 38% 70%, rgba(255,255,255,.5), transparent 72%),
+      radial-gradient(7px 14px at 64% 62%, rgba(255,250,240,.42), transparent 72%);
+    filter:blur(2.5px);
+    animation:steamCurl 2.6s ease-in-out infinite}
+  /* deuxième patty décalé pour éviter une vapeur synchrone */
+  .grillst.gril-on .grillAsset #grillSlots .slot.full:nth-child(2n)::after{animation-delay:1.3s}
+  .grillst.gril-on .grillAsset #grillSlots .slot.full:nth-child(3n)::after{animation-delay:.7s}
+  /* volute qui monte EN S'ENROULANT (léger balayage latéral) au-dessus du steak */
+  @keyframes steamCurl{
+    0%{opacity:0;transform:translate(-50%,4px) scaleX(.7)}
+    25%{opacity:.55}
+    60%{opacity:.32;transform:translate(-42%,-14px) scaleX(1)}
+    100%{opacity:0;transform:translate(-58%,-30px) scaleX(1.25)}}
 
   /* HOT FOOD : fine volute de vapeur sur les plats cuits/prêts (subtil) */
   #grillSlots .slot.ready,
@@ -770,14 +828,42 @@
   .fountAsset .cupRow .holder.empty .cupwrap{opacity:.6;filter:grayscale(.35) drop-shadow(0 3px 5px rgba(20,30,40,.3))}
   .fountAsset .cupRow .holder.empty{border-color:#9aa3aa;
     box-shadow:inset 0 4px 9px rgba(40,55,70,.35),0 0 0 1.5px rgba(120,140,155,.35)}
-  /* jet de remplissage + jauge */
-  .fountAsset .cupRow .holder .pour{position:absolute;top:2px;left:50%;transform:translateX(-50%);
-    width:6px;height:46px;border-radius:0 0 3px 3px;z-index:2;
-    background:var(--liq);box-shadow:0 0 7px rgba(120,200,255,.45);overflow:hidden;
+  /* jet de remplissage + jauge.
+     Le .pour lit comme un VRAI jet de liquide : fin filet vertical dans la
+     couleur de la boisson (var(--liq)) qui tombe du bec (haut du holder) dans
+     le gobelet, avec léger balancement (pourwob) + texture qui défile
+     (pourflow). overflow:visible pour laisser éclabousser au pied du jet. */
+  .fountAsset .cupRow .holder .pour{position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:5px;height:52px;border-radius:0 0 3px 3px;z-index:2;overflow:visible;
+    will-change:transform;
+    background:linear-gradient(180deg,
+      color-mix(in srgb,var(--liq) 78%, #fff) 0 6%, var(--liq) 30%, var(--liq));
+    box-shadow:0 0 7px rgba(120,200,255,.45),0 0 3px var(--liq);
     animation:pourwob .4s ease-in-out infinite}
-  .fountAsset .cupRow .holder .pour::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,transparent 0,rgba(255,255,255,.55) 45%,transparent 70%);
-    background-size:100% 60%;animation:pourflow .4s linear infinite}
+  /* reflet/texture qui descend le long du filet (impression d'écoulement) */
+  .fountAsset .cupRow .holder .pour::before{content:"";position:absolute;inset:0;
+    border-radius:inherit;overflow:hidden;
+    background:linear-gradient(180deg,transparent 0,rgba(255,255,255,.6) 45%,transparent 70%);
+    background-size:100% 60%;will-change:background-position;
+    animation:pourflow .4s linear infinite}
+  /* ÉCLABOUSSURE / PÉTILLEMENT au pied du jet, là où il rencontre le gobelet :
+     petites bulles qui jaillissent + nappe lumineuse, en boucle. */
+  .fountAsset .cupRow .holder .pour::after{content:"";position:absolute;
+    left:50%;bottom:-6px;transform:translateX(-50%);
+    width:26px;height:14px;border-radius:50%;pointer-events:none;
+    will-change:transform,opacity;
+    background:
+      radial-gradient(2px 2px at 26% 55%, rgba(255,255,255,.95), transparent 60%),
+      radial-gradient(2.4px 2.4px at 52% 35%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(2px 2px at 74% 58%, rgba(255,255,255,.9), transparent 60%),
+      radial-gradient(60% 80% at 50% 80%, color-mix(in srgb,var(--liq) 60%, #fff), transparent 70%);
+    filter:blur(.3px);
+    animation:pourSplash .5s ease-in-out infinite}
+  /* bulles d'éclaboussure qui sautent puis retombent + nappe qui pulse */
+  @keyframes pourSplash{
+    0%{opacity:.35;transform:translateX(-50%) translateY(2px) scale(.7)}
+    45%{opacity:1;transform:translateX(-50%) translateY(-3px) scale(1.05)}
+    100%{opacity:.35;transform:translateX(-50%) translateY(2px) scale(.8)}}
   .fountAsset .cupRow .holder .fbar{width:78%;height:6px;border-radius:4px;margin-top:4px;z-index:2;
     background:rgba(0,0,0,.18);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
   .fountAsset .cupRow .holder .fbar i{display:block;height:100%;border-radius:4px;

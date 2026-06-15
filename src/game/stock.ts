@@ -1,14 +1,13 @@
-import { G, spawnBase } from "../core/state";
+import { G, targetCustomers } from "../core/state";
 import { $, fmt, clamp } from "../core/util";
 import { INGREDIENTS } from "../config/data";
-import { SERVICE_TIME } from "../config/defaults";
 import { sfx } from "../audio/audio";
 import { saveGame } from "../core/save";
 
 export const stockOn=()=>G.level>=2;
 export function forecast(){
-  const L=G.level, base=spawnBase(), avgInt=base*1.1;
-  const estClients=clamp(Math.round((SERVICE_TIME-8)/avgInt)+2,4,40);
+  const L=G.level;
+  const estClients=targetCustomers();               // la cible exacte de clients du service
   // certains clients ne prennent pas de burger (commandes d'accompagnements) ; les frites
   // et boissons peuvent venir par 2 -> on en tient compte dans la prévision.
   const pSO=clamp(.30-.012*L,.12,.30), pF=clamp(.3+.07*L,0,.85), pS=clamp(.2+.07*L,0,.8);

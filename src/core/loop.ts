@@ -1,4 +1,4 @@
-import { getS, G, staffCookInterval, staffServerInterval, grillSide, grillChar, burnLimit, maxQueue, pourRate, cookT, spawnBase } from "../core/state";
+import { getS, G, staffCookInterval, staffServerInterval, grillSide, grillChar, burnLimit, maxQueue, pourRate, cookT, spawnBase, targetCustomers } from "../core/state";
 import { $, clamp } from "../core/util";
 import { SERVICE_TIME, COMBO_WINDOW } from "../config/defaults";
 import { sfx } from "../audio/audio";
@@ -58,11 +58,11 @@ export function tick(dt){
     const need=S.customers.some(c=>!c.filledB.every(Boolean));
     if(free>=0 && need) grillTap(free); } }
   if(G.staff.server>0){ S.serverT-=dt; if(S.serverT<=0){ S.serverT=staffServerInterval(); autoServe(); } }
-  // spawn
+  // spawn : on s'arrête une fois la cible de clients atteinte (6, 10, 14, … selon le niveau)
   S.spawnT-=dt;
-  if(S.spawnT<=0 && S.customers.length<maxQueue() && S.time>10){   // plus de nouveaux clients à 10s de la fin
-    spawnCustomer();
-    S.spawnT=spawnBase()*(0.85+Math.random()*0.6);
+  if(S.spawnT<=0 && S.spawned<targetCustomers() && S.customers.length<maxQueue() && S.time>8){
+    spawnCustomer(); S.spawned++;
+    S.spawnT=clamp(spawnBase()*(0.85+Math.random()*0.3),6,30);   // gaps 15-30s au début, plus serrés ensuite
   }
   // patience
   for(let i=S.customers.length-1;i>=0;i--){ const c=S.customers[i]; c.patience-=dt;
