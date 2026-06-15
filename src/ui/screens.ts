@@ -3,7 +3,7 @@ import { $, fmt } from "../core/util";
 import { SERVICE_TIME } from "../config/defaults";
 import { UNLOCK_MSG } from "../config/data";
 import { saveGame, repLevel, stars } from "../core/save";
-import { startMusic } from "../audio/audio";
+import { startServiceMusic, stopMusic, stopSizzles, setMusicDynamic } from "../audio/audio";
 import { buildGrill } from "../stations/grill";
 import { buildFryer } from "../stations/fryer";
 import { buildMontage, buildRail } from "../stations/montage";
@@ -34,7 +34,7 @@ export function startService(){
   $('#timerVal').textContent=SERVICE_TIME; $('#timerBar').style.transform='scaleX(1)'; $('#timerPill').style.display='';
   updateMoney(); updateCombo(); updateStars(); renderGoals(); buildDecor(); updateStockHUD();
   show('#serviceScreen'); startLoop();
-  if(G.music) startMusic();
+  if(G.music) startServiceMusic();   // energetic/danceable groove during service
   if(UNLOCK_MSG[G.level]) showBanner(UNLOCK_MSG[G.level]);
 }
 export function updateStars(){
@@ -74,6 +74,9 @@ export function showBanner(txt){
 export function endService(){
   const S=getS();
   S.running=false; stopLoop();
+  stopSizzles();        // kill grill/fryer sizzle when service ends
+  stopMusic();          // service groove stops; menu/shop is quiet (toggle still works)
+  setMusicDynamic(false); // fall back to calm if the user re-enables music on the shop screen
   // on ramasse automatiquement l'argent laissé sur le comptoir (jamais perdu)
   S.coins.forEach(coin=>{ G.money+=(+coin.dataset.amt||0); coin.remove(); }); S.coins=[]; updateMoney();
   $('#earned').textContent='+'+fmt(S.earned)+' 💰';

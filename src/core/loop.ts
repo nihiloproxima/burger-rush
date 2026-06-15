@@ -1,7 +1,7 @@
 import { getS, G, staffCookInterval, staffServerInterval, grillSide, grillChar, burnLimit, maxQueue, pourRate, cookT, spawnBase, targetCustomers } from "../core/state";
 import { $, clamp } from "../core/util";
 import { SERVICE_TIME, COMBO_WINDOW } from "../config/defaults";
-import { sfx } from "../audio/audio";
+import { sfx, setSteakSizzle, setFriesSizzle } from "../audio/audio";
 import { updateGrillSlot, grillTap, updateSteakCounterSlot } from "../stations/grill";
 import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
 import { useStock, stockHas } from "../game/stock";
@@ -74,7 +74,10 @@ export function tick(dt){
       el.classList.toggle('urgent', p<0.25);
       // micro-expression: re-render face only when the mood threshold changes
       const m=customerMood(p);
-      if(m!==c.mood){ c.mood=m; const face=el.querySelector('.face');
+      if(m!==c.mood){
+        // impatience sfx only when the mood WORSENS into worried (2) or angry (3)
+        if(m>c.mood){ if(m===3) sfx.impatient(true); else if(m===2) sfx.impatient(false); }
+        c.mood=m; const face=el.querySelector('.face');
         if(face){ face.innerHTML=customerFaceSvg(c,m);
           face.classList.remove('pop'); void face.offsetWidth; face.classList.add('pop'); } }
     }
@@ -83,6 +86,9 @@ export function tick(dt){
       S.customers.splice(i,1);
     }
   }
+  // 🔊 continuous sizzle — idempotent setters (no restart unless the boolean changes)
+  setSteakSizzle(S.grillOn && S.grill.some(s=>s && (s.phase==='A' || s.phase==='B')));
+  setFriesSizzle(S.fryerOn && S.fryer.some(b=>b && b.state==='cooking'));
 }
 export function loop(ts){
   const S=getS();
