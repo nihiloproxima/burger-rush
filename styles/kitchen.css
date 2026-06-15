@@ -89,7 +89,7 @@
   .scwrap .cslots{display:flex;gap:7px}
   .scslot{background:linear-gradient(180deg,#cdb78e,#a98a5c)!important;border:2px solid #8a6a3c!important}
   .scslot.ready{box-shadow:0 0 10px rgba(120,255,160,.5)!important}
-  .scslot .em{font-size:44px}
+  .scslot .em{font-size:80px}
 
   /* ===================== AMBIANCE « VRAI RESTO » ===================== */
   /* hotte de cuisine au-dessus de la ligne */
@@ -154,13 +154,16 @@
   #kitchen{flex:1 1 auto;min-height:0;gap:7px;padding-bottom:7px}
   #kitchen .krow{flex:1;min-height:0;align-items:stretch}
   #kitchen .station{min-height:0;padding:6px 9px}
-  /* le grill devient la pièce maîtresse */
-  #grillStation{flex:1.7!important}
+  /* GRILL + MONTAGE empilés verticalement dans une seule colonne (grill au-dessus) */
+  .stackcol{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+  .stackcol>#grillStation,
+  .stackcol>#montageStation{flex:1 1 0;min-height:0!important}
   /* (legacy #grillSlots flex/.slot sizing removed — grill is now .grillAsset) */
   /* montage plus grand */
   #montageRow{flex:1;align-items:stretch}
   #montageRow .plate{min-height:0;padding:8px 6px}
-  .stack span{font-size:36px;margin-top:-11px}
+  /* TRIPLED montage burger stack — tall, readable layers on the plate */
+  .stack span{font-size:66px;margin-top:-20px}
   /* fontaine plus grande : géré par le bloc .fountAsset */
   #fountain{flex:1}
   /* friteuse plus grande */
@@ -242,9 +245,10 @@
     align-content:stretch;justify-items:center;margin:0!important;padding:7px 4px!important;background:none!important;box-shadow:none!important;min-height:0;
     align-self:stretch}
   /* cageots CARRÉS : largeur pilotée par la grille, hauteur égale via aspect-ratio */
-  #ingRail .bin{width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:1/1;max-width:132px;max-height:none;align-self:center;
+  #ingRail .bin{width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:1/1;max-width:180px;max-height:none;align-self:center;
     border-radius:9px 9px 14px 14px}
-  #ingRail .bin .heap{inset:13px 7px 16px;font-size:42px}
+  /* TRIPLED crate contents: big heaped ingredients fill the crate (easy to grab) */
+  #ingRail .bin .heap{inset:13px 7px 16px;font-size:66px}
   #ingRail .bin .heap svg{margin:-7px}
   /* un petit liseré "étiquette de bac" en haut pour bien lire le contenu au survol */
   #ingRail .bin .bs{top:-7px;right:-5px;font-size:11px}
@@ -458,7 +462,7 @@
     cursor:grab;touch-action:none;padding:0}
   .fryst .fryAsset #rawFriesBin:active{transform:translateY(1px)}
   .fryst .fryAsset #rawFriesBin .rawHeap{display:flex;justify-content:center;align-items:flex-end;line-height:0;pointer-events:none}
-  .fryst .fryAsset #rawFriesBin .rawHeap svg{width:22px;height:22px;margin:0 -7px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg{width:34px;height:34px;margin:0 -10px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
   .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(1){transform:translateY(3px) rotate(-12deg)}
   .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(2){transform:translateY(-2px) scale(1.1);z-index:2}
   .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(3){transform:translateY(3px) rotate(12deg)}
@@ -476,8 +480,13 @@
     width:46%;height:5px;border-radius:3px;z-index:3;pointer-events:none;
     background:var(--r66-chrome);border:1px solid var(--r66-chrome-edge);
     box-shadow:0 1px 2px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.8)}
-  .fryst .fryAsset #fryerSlots .fbasket .em{font-size:34px;position:relative;z-index:2;line-height:1;
-    filter:drop-shadow(0 2px 3px rgba(60,30,5,.45))}
+  /* FRIES VISIBILITY FIX + BIG: the basket fries icon was only 34px and the pale
+     raw-fries SVG washed out against the amber oil. Make it large (≈64px), force
+     it ABOVE the oil/bubble overlay (high z-index), and give it a soft dark halo
+     so both raw (pale) and cooked (golden) fries read clearly inside the basket. */
+  .fryst .fryAsset #fryerSlots .fbasket .em{font-size:64px;position:relative;z-index:6;line-height:1;
+    filter:drop-shadow(0 2px 3px rgba(20,12,4,.7)) drop-shadow(0 0 5px rgba(20,12,4,.5))}
+  .fryst .fryAsset #fryerSlots .fbasket .em svg{width:1em;height:1em;display:block}
   .fryst .fryAsset #fryerSlots .fbasket .plus{color:rgba(255,255,255,.55);font-size:26px;font-weight:bold;
     text-shadow:0 1px 2px rgba(0,0,0,.5)}
   .fryst .fryAsset #fryerSlots .fbasket .bar{position:absolute;left:14%;right:14%;bottom:6%;height:6px;z-index:4;
@@ -500,9 +509,10 @@
   @keyframes fryboilA{0%{transform:translateY(8px);opacity:0}20%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
 
   /* 3) CARTONS de frites dans le bac de maintien au chaud */
-  .fryst .fryAsset #friesCounter{left:23%;width:54%;top:77%;height:11.5%;
-    display:flex;flex-direction:row;gap:5px;align-items:stretch;justify-content:center}
-  .fryst .fryAsset #friesCounter .cslot{flex:1 1 0;min-width:0;max-width:46px;aspect-ratio:auto;
+  /* warming-bin cartons: widened + raised so the BIG fries inside are not clipped */
+  .fryst .fryAsset #friesCounter{left:17%;width:66%;top:72%;height:18%;
+    display:flex;flex-direction:row;gap:8px;align-items:stretch;justify-content:center}
+  .fryst .fryAsset #friesCounter .cslot{flex:1 1 0;min-width:0;max-width:74px;aspect-ratio:auto;
     position:relative;overflow:visible;border-radius:4px 4px 7px 7px;
     background:var(--r66-tray2);border:1px solid var(--r66-chrome-edge);
     box-shadow:inset 0 2px 4px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.6);
@@ -515,7 +525,12 @@
   .fryst .fryAsset #friesCounter .cslot.full.ready::before{content:"";position:absolute;left:0;right:0;bottom:0;
     height:40%;z-index:0;pointer-events:none;border-radius:0 0 6px 6px;
     background:linear-gradient(180deg,#fff,#f1e4cf)}
-  .fryst .fryAsset #friesCounter .cslot.full.ready .em{position:relative;z-index:2;font-size:26px;transform:translateY(-14%);line-height:1}
+  /* BIG fries carton: enlarge the fries icon (≈52px) and lift it above the carton
+     red body + white band so the golden fries clearly poke out of the carton */
+  .fryst .fryAsset #friesCounter .cslot .em{position:relative;z-index:3;font-size:52px;line-height:1;
+    filter:drop-shadow(0 2px 3px rgba(40,15,5,.6))}
+  .fryst .fryAsset #friesCounter .cslot.full.ready .em{position:relative;z-index:3;font-size:52px;transform:translateY(-16%);line-height:1}
+  .fryst .fryAsset #friesCounter .cslot .em svg{width:1em;height:1em;display:block}
   .fryst .fryAsset #friesCounter .cslot.full.ready .em{animation:rdy 1s infinite}
 
   /* INTERRUPTEUR INTÉGRÉ : bascule rouge moulée sur la carrosserie, témoin lumineux */
@@ -663,8 +678,11 @@
      #cupSrc (pile à glisser), .spouts/.spout[data-f] (gros boutons
      parfum), #cupRow/.holder[data-drop=cupholder] (alcôves à gobelets).
      Palette --r66-* partagée (définie plus bas). ============== */
-  #fountain{flex:1;display:flex;min-height:0}
-  .fountAsset{position:relative;flex:1;align-self:stretch;
+  #fountain{flex:1;display:flex;min-height:0;min-width:0;max-width:100%;overflow:hidden}
+  /* la machine Soda Bar tient ENTIÈREMENT dans sa colonne : largeur bornée,
+     centrée, aucun débordement vers le mur droit de la cuisine */
+  .fountAsset{position:relative;flex:0 1 auto;align-self:stretch;
+    width:auto;max-width:100%;
     aspect-ratio:300/360;max-height:100%;margin:0 auto;
     display:flex;align-items:stretch;justify-content:center}
   /* illustration SVG décorative, remplit le conteneur */
@@ -678,7 +696,7 @@
     border:none;background:none;cursor:grab;touch-action:none;padding:0;
     filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
   .fountAsset .cupSrc:active{transform:translateY(2px)}
-  .fountAsset .cupSrc .cupStack{display:block;line-height:0;font-size:clamp(40px,7vh,58px)}
+  .fountAsset .cupSrc .cupStack{display:block;line-height:0;font-size:clamp(58px,10vh,84px)}
   .fountAsset .cupSrc .cupStack svg{width:1em;height:1em}
   .fountAsset .cupSrc .srcLbl{font-size:9px;font-weight:800;letter-spacing:.3px;
     color:#fff;background:var(--r66-red);border-radius:6px;padding:1px 5px;
@@ -743,7 +761,7 @@
       radial-gradient(85% 55% at 50% 0%, rgba(255,255,255,.9), transparent 60%),
       linear-gradient(180deg,#e8eef2,#cdd8df 70%,#b7c3cb)}
   /* GOBELET bien grand et net dans chaque alcôve */
-  .fountAsset .cupRow .holder .cupwrap{font-size:clamp(46px,8vh,68px);
+  .fountAsset .cupRow .holder .cupwrap{font-size:clamp(64px,11vh,94px);
     line-height:1;display:flex;align-items:center;justify-content:center;z-index:2;
     filter:drop-shadow(0 4px 6px rgba(20,30,40,.38))}
   /* GOBELET VIDE en attente de parfum : un peu grisé + invite « parfum ↑ » */
@@ -867,8 +885,9 @@
   .grillst .grillAsset #grillSlots .slot .plus{color:rgba(60,55,50,.30);font-size:22px;font-weight:bold;
     text-shadow:0 1px 0 rgba(255,255,255,.4)}
   /* le patty repose DIRECTEMENT sur la plancha (ombre de contact, aucune poêle) */
-  .grillst .grillAsset #grillSlots .slot .em{position:relative;z-index:2;font-size:40px;line-height:1;
-    filter:drop-shadow(0 4px 4px rgba(20,12,4,.5))}
+  /* BIG steaks searing on the flat-top — large, easy-to-grab patties */
+  .grillst .grillAsset #grillSlots .slot .em{position:relative;z-index:2;font-size:74px;line-height:1;
+    filter:drop-shadow(0 4px 5px rgba(20,12,4,.55))}
   .grillst .grillAsset #grillSlots .slot .em svg{width:1em;height:1em;display:block}
   /* barre de cuisson, posée sous le steak */
   .grillst .grillAsset #grillSlots .slot .bar{position:absolute;left:14%;right:14%;bottom:-2%;height:5px;z-index:4;
@@ -953,9 +972,13 @@
       inset 6px 0 9px rgba(255,255,255,.35),
       inset -5px 0 9px rgba(0,0,0,.16)}
 
-  /* PLAN DE PREP INOX BROSSÉ encastré, sur lequel reposent les assiettes */
+  /* PLAN DE PREP INOX BROSSÉ encastré, sur lequel reposent les assiettes.
+     La zone montage est désormais demi-hauteur (grill empilé au-dessus) :
+     les assiettes se posent en GRILLE 2×2 pour loger jusqu'à 4 plats. */
   .montst #montageRow{flex:1;position:relative;border-radius:10px;
-    padding:8px 10px;justify-content:center;align-items:center;gap:18px;
+    padding:8px 10px;
+    display:grid !important;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;
+    gap:10px 14px;place-items:center;
     background:
       repeating-linear-gradient(93deg, rgba(255,255,255,.30) 0 1px, transparent 1px 4px),
       var(--r66-steel);
@@ -963,9 +986,13 @@
     box-shadow:inset 0 2px 5px rgba(40,55,70,.30),inset 0 -2px 0 rgba(255,255,255,.45),
       0 1px 2px rgba(0,0,0,.2)}
 
-  /* ASSIETTES CÉRAMIQUE rondes (blanc/crème + liseré + reflet) */
+  /* ASSIETTES CÉRAMIQUE rondes (blanc/crème + liseré + reflet).
+     Dans la grille 2×2 les assiettes se dimensionnent sur la cellule
+     (carré, plafonnées) pour rester grandes et nettes. */
+  /* LARGE ceramic plates — big drop targets that take real space */
   .montst #montageRow .plate{
-    flex:0 0 auto !important;width:min(22vw,134px);height:min(22vw,134px);
+    flex:0 0 auto !important;
+    width:min(100%, 26vw, 190px);height:auto;aspect-ratio:1/1;max-height:100%;
     min-height:0 !important;border-radius:50% !important;padding:0 !important;
     position:relative;display:flex;align-items:center;justify-content:center;
     border:none !important;
