@@ -67,6 +67,11 @@
 
   .ghost{position:fixed;transform:translate(-50%,-50%);font-size:40px;pointer-events:none;z-index:999;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));will-change:left,top}
   .ghost .marks{top:-10px;font-size:16px;position:absolute;left:50%;transform:translateX(-50%)}
+  /* objets plus gros sous le doigt pour les saisir/déposer plus facilement */
+  .ghost-steak,.ghost-rawsteak{font-size:54px}
+  .ghost-drink{font-size:56px}
+  .ghost-fries,.ghost-cookedfries,.ghost-rawfries{font-size:50px}
+  .ghost-burger{font-size:50px}
 
   /* stock indicator sur les stations */
   .stk{font-size:10px;font-weight:bold;color:#6a7a84;background:#fff;border:1px solid #d8e0e6;border-radius:999px;padding:1px 6px;box-shadow:inset 0 1px 0 #fff}
@@ -101,7 +106,7 @@
   .scwrap .cslots{display:flex;gap:7px}
   .scslot{background:linear-gradient(180deg,#cdb78e,#a98a5c)!important;border:2px solid #8a6a3c!important}
   .scslot.ready{box-shadow:0 0 10px rgba(120,255,160,.5)!important}
-  .scslot .em{font-size:34px}
+  .scslot .em{font-size:44px}
 
   /* ===================== AMBIANCE « VRAI RESTO » ===================== */
   /* hotte de cuisine au-dessus de la ligne */
@@ -110,7 +115,7 @@
     repeating-linear-gradient(91deg, rgba(120,70,20,0) 0 40px, rgba(120,70,20,.06) 40px 42px),
     repeating-linear-gradient(0deg, rgba(90,55,15,0) 0 6px, rgba(90,55,15,.045) 6px 7px),
     linear-gradient(168deg,#e6b15a,#d79a44 55%,#c2862f)}
-  .hood{position:relative;height:18px;margin:0 -3px 8px;border-radius:8px 8px 5px 5px;display:flex;align-items:center;justify-content:center;z-index:1;
+  .hood{position:relative;height:13px;margin:0 -3px 5px;border-radius:8px 8px 5px 5px;display:flex;align-items:center;justify-content:center;z-index:1;
     background:repeating-linear-gradient(95deg,rgba(255,255,255,0) 0 5px,rgba(120,140,155,.07) 5px 6px),linear-gradient(180deg,#f4f7f9,#c5d0d7 60%,#aab6be);
     border:1px solid #9faab2;box-shadow:0 5px 12px rgba(0,0,0,.28),inset 0 1px 0 #fff,inset 0 -3px 5px rgba(0,0,0,.12)}
   .hood b{font-size:9px;letter-spacing:3px;color:#6f7c85;font-weight:bold}
@@ -236,11 +241,12 @@
   /* ============================================================
      MODE CUISINE IMMERSIVE — la cuisine domine, le comptoir reste pour servir
      ============================================================ */
-  /* proportions : comptoir clients compact en haut, cuisine en grand */
-  #counterArea{flex:0 0 30%;min-height:116px}
-  #kitchen{flex:1 1 auto;min-height:0;gap:8px;padding-bottom:9px}
+  /* proportions : on donne plus de hauteur au comptoir (grandes cartes de commande
+     « big » à 2 burgers s'affichent en entier) et on densifie la cuisine */
+  #counterArea{flex:0 0 40%;min-height:188px}
+  #kitchen{flex:1 1 auto;min-height:0;gap:7px;padding-bottom:7px}
   #kitchen .krow{flex:1;min-height:0;align-items:stretch}
-  #kitchen .station{min-height:0;padding:9px 11px}
+  #kitchen .station{min-height:0;padding:6px 9px}
   /* le grill devient la pièce maîtresse */
   #grillStation{flex:1.7!important}
   #grillSlots{flex:1;align-items:stretch}
@@ -248,7 +254,7 @@
   /* montage plus grand */
   #montageRow{flex:1;align-items:stretch}
   #montageRow .plate{min-height:0;padding:8px 6px}
-  .stack span{font-size:30px;margin-top:-10px}
+  .stack span{font-size:36px;margin-top:-11px}
   /* fontaine plus grande */
   #fountain{flex:1}
   #fountain .holder{flex:1;min-height:0}
@@ -370,7 +376,7 @@
   #ingRail .bin .bs{top:-7px;right:-5px;font-size:11px}
   /* éléments un peu plus grands partout */
   #grillSlots .slot{width:min(20vw,126px)!important;height:min(20vw,126px)!important}
-  #grillSlots .slot .em{font-size:48px!important}
+  #grillSlots .slot .em{font-size:62px!important}
   #montageRow .plate{width:min(22vw,134px)!important;height:min(22vw,134px)!important}
   /* FRITEUSE : empilée verticalement -> cuve LARGE avec 2 paniers haut/bas */
   .fryst{gap:7px}
@@ -399,8 +405,8 @@
     border:2px solid #6e2d15 !important;
     border-radius:18px !important;
     box-shadow:0 20px 38px rgba(40,15,5,.5), inset 0 3px 0 rgba(255,200,150,.4), inset 0 -8px 14px rgba(0,0,0,.35) !important;
-    padding:14px !important;
-    display:flex;flex-direction:column;gap:10px;
+    padding:9px !important;
+    display:flex;flex-direction:column;gap:7px;
     overflow:visible !important;
   }
   /* Lueur de braises sous le grill — déborde en bas */
@@ -743,7 +749,7 @@
     box-shadow:inset 0 2px 4px rgba(0,0,0,.18), inset 0 -1px 0 rgba(255,255,255,.6), 0 4px 8px rgba(30,20,8,.25)}
   .cwrap .cslots{display:flex;gap:6px;flex:1}
   /* emplacement vide = casier inox du plateau chauffant */
-  .cwrap .cslot{font-size:32px;border-radius:5px 5px 7px 7px !important;
+  .cwrap .cslot{font-size:40px;border-radius:5px 5px 7px 7px !important;
     background:linear-gradient(180deg,#d4dde3,#b7c3cb) !important;border:1px solid #9fb0ba !important;
     box-shadow:inset 0 2px 4px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.5) !important}
   /* carton de frites rouge/blanc rempli et prêt (amélioration du pass précédent) */
@@ -875,13 +881,13 @@
      SVG (width:1em) restait minuscule. On en fait une vraie grille et on
      impose une font-size lisible sur .cupwrap pour que le gobelet 1em
      fasse ~48-58px. */
-  #fountain .cupRow{flex:1;min-height:108px;display:grid;
+  #fountain .cupRow{flex:1;min-height:132px;display:grid;
     grid-auto-flow:column;grid-auto-columns:1fr;gap:7px;align-items:stretch}
-  #fountain .cupRow .holder{flex:initial;min-height:0;height:auto;
+  #fountain .cupRow .holder{flex:initial;min-height:120px;height:auto;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    padding:6px 4px;gap:3px;overflow:hidden;position:relative}
+    padding:9px 6px;gap:3px;overflow:hidden;position:relative}
   /* GOBELET bien grand et net dans chaque emplacement */
-  #fountain .cupRow .holder .cupwrap{font-size:clamp(46px,7.2vh,60px) !important;
+  #fountain .cupRow .holder .cupwrap{font-size:clamp(58px,9vh,76px) !important;
     line-height:1;display:flex;align-items:center;justify-content:center;
     filter:drop-shadow(0 4px 6px rgba(20,30,40,.35))}
   /* EMPLACEMENT VIDE : lit clairement « pose un gobelet sous la buse » */

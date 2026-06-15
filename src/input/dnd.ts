@@ -42,11 +42,11 @@ export function onUp(e){
   if(!d)return;
   if(d.el)d.el.classList.remove('dragging');
   if(d.ghost)d.ghost.remove();
-  if(d.active) handleDrop(d,dropAt(e.clientX,e.clientY));
+  if(d.active) handleDrop(d,dropAt(e.clientX,e.clientY,d.dragKind));
   else if(d.tap) d.tap();
 }
 export function makeGhost(){
-  const g=document.createElement('div'); g.className='ghost';
+  const g=document.createElement('div'); g.className='ghost ghost-'+drag.dragKind;
   const K=drag.dragKind, topI=k=>{const t=TOPPINGS.find(x=>x.k===k);return t?t.ico:'';};
   g.innerHTML = K==='steak' ? ICONS.pattyCooked
     : K==='rawsteak' ? ICONS.pattyRaw
@@ -61,27 +61,53 @@ export function makeGhost(){
   g.style.left=drag.startX+'px'; g.style.top=drag.startY+'px';
   document.body.appendChild(g); drag.ghost=g;
 }
-export function dropAt(x,y){
-  const el=document.elementFromPoint(x,y); if(!el)return null;
-  const t=el.closest('[data-drop]'); if(!t)return null;
+// ── est-ce que ce type de drop accepte le dragKind courant ? (règles de validité inchangées)
+export function dropKindValid(dragKind,kind){
+  const K=dragKind;
+  if(K==='steak') return (kind==='montage'||kind==='trash'||kind==='steakcounter');
+  if(K==='bun'||K==='cheese'||K==='salad'||K==='tomato'||K==='onion') return kind==='montage';
+  if(K==='rawsteak') return kind==='grillplate';
+  if(K==='burger') return (kind==='cust'||kind==='pass'||kind==='trash');
+  if(K==='rawfries') return kind==='fryer';
+  if(K==='cookedfries') return (kind==='frycounter'||kind==='trash');
+  if(K==='drink'||K==='fries') return (kind==='cust'||kind==='pass'||kind==='trash'); // servir, stocker, jeter
+  return kind==='cust';
+}
+function targetInfo(t){
   return {kind:(t as any).dataset.drop,cid:(t as any).dataset.cid?+(t as any).dataset.cid:null,idx:(t as any).dataset.idx?+(t as any).dataset.idx:null,el:t};
+}
+// hitboxes tolérantes : si le pointeur n'est pas pile sur une cible VALIDE, on cherche la
+// cible valide la plus proche dont le rect gonflé (~28px) contient le point, sinon le centre
+// valide le plus proche dans ~70px. Snap facile, sans jamais accepter une cible invalide.
+const INFLATE=28, NEAR=70;
+export function dropAt(x,y,dragKind?){
+  const dk = dragKind===undefined ? (drag?drag.dragKind:null) : dragKind;
+  // 1) cible directement sous le pointeur
+  const el=document.elementFromPoint(x,y);
+  if(el){ const t=el.closest('[data-drop]');
+    if(t && (dk==null || dropKindValid(dk,(t as any).dataset.drop))) return targetInfo(t); }
+  // pas de dragKind connu → comportement strict d'origine (pas de snap)
+  if(dk==null) return null;
+  // 2) parmi toutes les cibles VALIDES, prendre la meilleure : rect gonflé contenant le point,
+  //    sinon le centre le plus proche dans NEAR px ; en cas d'égalité, le centre le plus proche.
+  let best=null, bestInflated=false, bestD=Infinity;
+  const nodes=document.querySelectorAll('[data-drop]');
+  for(let i=0;i<nodes.length;i++){ const node=nodes[i] as HTMLElement;
+    if(!dropKindValid(dk,node.dataset.drop)) continue;
+    const r=node.getBoundingClientRect(); if(r.width===0&&r.height===0) continue;
+    const cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const d=Math.hypot(x-cx,y-cy);
+    const inflated=(x>=r.left-INFLATE&&x<=r.right+INFLATE&&y>=r.top-INFLATE&&y<=r.bottom+INFLATE);
+    if(inflated){
+      if(!bestInflated || d<bestD){ best=node; bestInflated=true; bestD=d; }
+    } else if(!bestInflated && d<=NEAR && d<bestD){ best=node; bestD=d; }
+  }
+  return best?targetInfo(best):null;
 }
 export function hoverHi(x,y){
   const t=dropAt(x,y), el=t?t.el:null;
-  let valid=false;
-  if(t){
-    const K=drag.dragKind;
-    if(K==='steak') valid = (t.kind==='montage'||t.kind==='trash'||t.kind==='steakcounter');
-    else if(K==='bun'||K==='cheese'||K==='salad'||K==='tomato'||K==='onion') valid = t.kind==='montage';
-    else if(K==='rawsteak') valid = t.kind==='grillplate';
-    else if(K==='burger') valid = (t.kind==='cust'||t.kind==='pass'||t.kind==='trash');
-    else if(K==='rawfries') valid = t.kind==='fryer';
-    else if(K==='cookedfries') valid = (t.kind==='frycounter'||t.kind==='trash');
-    else if(K==='drink'||K==='fries') valid = (t.kind==='cust'||t.kind==='pass'||t.kind==='trash');  // servir, stocker au passe, ou jeter
-    else valid = t.kind==='cust';
-  }
   if(hoverEl&&hoverEl!==el)hoverEl.classList.remove('hover');
-  if(valid){ el.classList.add('hover'); hoverEl=el; } else hoverEl=null;
+  if(el){ el.classList.add('hover'); hoverEl=el; } else hoverEl=null;
 }
 export function clearHover(){ if(hoverEl)hoverEl.classList.remove('hover'); hoverEl=null; }
 

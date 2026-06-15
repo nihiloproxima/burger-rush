@@ -219,8 +219,9 @@
 
   /* --- LAYER 1 : la salle à manger derrière les clients --- */
   /* On repeint le fond de #counterArea en « mur chaud + sol » pour suggérer une salle */
+  /* NB : plus d'overflow:hidden ici — il rognait le haut des grandes cartes de commande.
+     Le décor de salle (.diningRoom) se clippe lui-même via son propre overflow:hidden. */
   #counterArea{
-    overflow:hidden;
     background:
       /* lumière douce du plafond */
       radial-gradient(120% 70% at 50% -8%, rgba(255,238,205,.40), transparent 58%),
@@ -276,7 +277,7 @@
   /* clients toujours au-dessus de la salle + scrim de lisibilité derrière les bulles.
      z-index 6 : les CARTES de commande passent au-dessus de la vignette (#counterArea::after z4)
      et du rebord (z5) pour rester nettes et jamais assombries/occultées. */
-  #clients{position:relative;z-index:6;padding-top:30px}
+  #clients{position:relative;z-index:6;padding-top:46px}
   /* scrim doux derrière la zone des clients pour que les bulles « COMMANDE » restent lisibles */
   #clients::before{content:"";position:absolute;left:0;right:0;top:0;height:62%;z-index:-1;pointer-events:none;
     background:radial-gradient(120% 100% at 50% 0%, rgba(35,20,8,.34), transparent 72%)}
