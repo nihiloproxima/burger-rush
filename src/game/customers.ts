@@ -1,4 +1,4 @@
-import { getS, G, patienceMax } from "../core/state";
+import { getS, G, patienceMax, maxQueue } from "../core/state";
 import { $, clamp } from "../core/util";
 import { ICONS, compMarks, drinkSvg, OUT } from "../assets/icons";
 import { TOPPINGS } from "../config/data";
@@ -152,7 +152,12 @@ export function spawnCustomer(){
   else if(type==='hurry'){ value=Math.round(value*1.2); pmul=0.55; }
   else if(type==='big'){ value=Math.round(value*1.15); pmul=1.3; }
   const col=BODY_COLORS[Math.floor(Math.random()*BODY_COLORS.length)];
-  const c={id:++S.cid,order,value,type,
+  // FIXED SLOTS: assign the first free slot (0..N-1) from the currently-present
+  // customers; the customer keeps this slot for its whole life so nobody reflows.
+  const N=maxQueue();
+  const used=new Set(S.customers.map(c=>c.slot));
+  let slot=0; while(used.has(slot)) slot++;
+  const c={id:++S.cid,order,value,type,slot,
     filledB:order.burgers.map(()=>false), filledF:0, filledS:0,
     maxP:patienceMax()*pmul,patience:patienceMax()*pmul,
     look:null,mood:0,col};
@@ -161,6 +166,10 @@ export function spawnCustomer(){
   const hint=$('#emptyHint'); if(hint)hint.style.display='none';
   const el=document.createElement('div'); el.className='cust'+(type!=='normal'?' '+type:''); el.id='cust-'+c.id;
   el.dataset.drop='cust'; el.dataset.cid=c.id;
+  // position absolutely at the slot's centre; CSS translateX(-50%) centres it.
+  el.style.left=(((slot+0.5)/N)*100)+'%';
+  // card on the LEFT for right-half slots so it never runs off-screen.
+  if(slot>=N/2) el.classList.add('cardleft');
   let tickets='';
   order.burgers.forEach((b,i)=>{ tickets+=`<div class="tkt${toppingChips(b)?' hasTops':''}" data-b="${i}">${ICONS.burger}${compMarks(b)}${toppingChips(b)}</div>`; });
   if(order.fries) tickets+=`<div class="tkt" data-k="fries">${ICONS.fries}</div>`;
