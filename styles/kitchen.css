@@ -154,17 +154,7 @@
   #grillSlots .slot.ready{box-shadow:0 0 14px rgba(120,255,160,.7)}
   #grillSlots .slot.warn{box-shadow:0 0 14px rgba(255,190,60,.85)}
   #grillSlots .slot.burnt{box-shadow:none}
-  /* friteuse : bain d'huile (bouillonne quand allumée) */
-  .fbaskets{border-radius:9px;padding:4px;border:2px solid #9a7330;position:relative;overflow:hidden;
-    background:radial-gradient(70% 60% at 50% 65%,rgba(255,205,95,.55),transparent 75%),linear-gradient(180deg,#e3b063,#c5893a);
-    box-shadow:inset 0 3px 7px rgba(120,70,20,.55)}
-  .fryst.fryon .fbaskets::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-    background:radial-gradient(3px 3px at 28% 72%,rgba(255,255,255,.8),transparent 60%),radial-gradient(2px 2px at 52% 55%,rgba(255,255,255,.7),transparent 60%),radial-gradient(2.5px 2.5px at 74% 78%,rgba(255,255,255,.7),transparent 60%),radial-gradient(2px 2px at 40% 60%,rgba(255,255,255,.6),transparent 60%);
-    animation:fryboil 1.1s linear infinite}
-  @keyframes fryboil{0%{transform:translateY(5px);opacity:0}30%{opacity:1}100%{transform:translateY(-12px);opacity:0}}
-  .fbasket{background:rgba(255,255,255,.10)!important;border:2px solid rgba(80,55,20,.55);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
-  .fbasket .em{position:relative;z-index:1}
-  .fbasket.ready{background:radial-gradient(circle at 50% 35%,#fff6dc,#ffd98c)!important;border-color:var(--yellow-d);box-shadow:0 0 11px rgba(242,169,0,.55)}
+  /* (legacy fryer "bain d'huile" block removed — fryer is now .fryAsset) */
   /* bacs façon gastro inox */
   .rawbin,.cupSrc,.lidSrc{border-radius:7px 7px 11px 11px;background:linear-gradient(180deg,#fbfdfe,#d3dde4 70%,#c2ccd3);border:2px solid #aab6be;
     box-shadow:inset 0 2px 3px #fff,inset 0 -4px 7px rgba(0,0,0,.14),0 3px 0 #97a3ab}
@@ -355,12 +345,7 @@
   #montageRow .plate .ph{font-size:0}
   #montageRow .plate .ph::after{content:"";}
 
-  /* --- LA FRITEUSE : paniers grillagés dans la cuve --- */
-  .fbasket{border-radius:9px!important;
-    background:repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, transparent 2px 6px), rgba(40,28,10,.28)!important;
-    border:2px solid rgba(255,255,255,.45)!important;
-    box-shadow:inset 0 0 0 2px rgba(0,0,0,.18), inset 0 2px 5px rgba(0,0,0,.3)!important}
-  .fbasket.ready{background:radial-gradient(circle at 50% 35%,#fff6dc,#ffd98c)!important;border-color:var(--yellow-d)!important;box-shadow:0 0 12px rgba(242,169,0,.6)!important}
+  /* (legacy fryer "paniers grillagés" block removed — fryer is now .fryAsset) */
 
   /* ============================================================
      ERGONOMIE — bacs d'ingrédients au CENTRE
@@ -378,21 +363,9 @@
   #grillSlots .slot{width:min(20vw,126px)!important;height:min(20vw,126px)!important}
   #grillSlots .slot .em{font-size:62px!important}
   #montageRow .plate{width:min(22vw,134px)!important;height:min(22vw,134px)!important}
-  /* FRITEUSE : empilée verticalement -> cuve LARGE avec 2 paniers haut/bas */
-  .fryst{gap:7px}
-  .fryrow{flex-direction:column!important;gap:7px;flex:1;min-height:0}
-  .fryst .rawbin{flex:0 0 40px!important;width:100%;flex-direction:row;justify-content:center;align-items:center;gap:6px;font-size:26px}
-  .fryst .fbaskets{flex:1;flex-direction:column!important;gap:8px;min-height:0}
-  .fryst .fbasket{aspect-ratio:auto!important;flex:1 1 0!important;min-height:0!important;width:100%}
-  .fryst .fbasket .em{font-size:40px!important}
-  .cwrap{flex:0 0 auto}
-  .cwrap .cslots{display:flex;gap:6px}
-  .cwrap .cslot{font-size:32px}
+  /* (legacy fryer "cuve LARGE" + "2 GROS slots" blocks removed — see .fryAsset) */
   /* poste boisson : on évite le holder trop étiré */
   #fountain .holder{max-height:150px;align-self:stretch}
-
-  /* FRITEUSE : 2 GROS slots de frites bien visibles */
-  .fryst .fbasket .em{font-size:58px!important}
 
   /* ============================================================
      WARM-WOOD DINER VISUAL OVERHAUL — maquette-A fidelity
@@ -507,23 +480,7 @@
   #ingRail .bin:active{transform:translateY(3px);box-shadow:0 6px 12px rgba(40,15,5,.4), inset 0 2px 0 rgba(255,255,255,.5) !important}
   .bin.lift{box-shadow:0 18px 26px rgba(40,15,5,.5), inset 0 2px 0 rgba(255,255,255,.5) !important;transform:translateY(-4px)}
 
-  /* ---- FRITEUSE : boîtes de frites brandées ---- */
-  /* on dore la friteuse avec un fond huile chaude plus riche */
-  .fbaskets{
-    background:
-      radial-gradient(70% 60% at 50% 65%, rgba(255,205,95,.60), transparent 75%),
-      linear-gradient(180deg, #e8c55a, #c5893a) !important;
-  }
-  /* paniers dans l'huile (grille métallique) */
-  .fbasket{
-    background:repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 2px, transparent 2px 6px),
-      rgba(40,28,10,.28) !important;
-    border:2px solid rgba(255,200,100,.5) !important;
-  }
-  .fbasket.ready{
-    background:radial-gradient(circle at 50% 35%, #fff6dc, #ffd98c) !important;
-    border-color:var(--yellow-d) !important;
-  }
+  /* (legacy fryer "boîtes de frites brandées" block removed — see .fryAsset) */
 
   /* ---- BOUTEILLES DE SAUCE décoratives (optionnel via CSS :root backdrop) ---- */
   /* Pas de DOM sauce-bottles dans le jeu; on enrichit visuellement le rail */
@@ -662,174 +619,127 @@
      ============================================================ */
   /* on neutralise l'ancien fond bois/station de la friteuse */
   .fryst{background:none !important;border:none !important;box-shadow:none !important;
-    border-radius:0 !important;overflow:visible !important;position:relative}
+    border-radius:0 !important;overflow:visible !important;position:relative;
+    display:flex;flex-direction:column;gap:5px}
 
-  /* CORPS CHROME (capot bombé inox) qui coiffe rail + cuves */
-  .fryst .machineBody.fryerBody{position:relative;display:flex;flex-direction:column;gap:5px;
-    flex:1;min-height:0;
-    border-radius:16px 16px 9px 9px;padding:6px 8px 12px;
-    background:var(--r66-chrome);
-    border:1.5px solid var(--r66-chrome-edge);
-    box-shadow:0 12px 22px rgba(30,14,2,.42),
-      inset 0 2px 0 rgba(255,255,255,.85),
-      inset 0 -3px 8px rgba(0,0,0,.22),
-      inset 6px 0 9px rgba(255,255,255,.35),
-      inset -5px 0 9px rgba(0,0,0,.16)}
+  /* ============================================================
+     L'ASSET : illustration SVG « Fryer B — Twin Vats » + overlays
+     posés en %, par-dessus, au bon endroit. Le SVG porte le ratio
+     (300x420), on le centre dans la colonne sans rectangle vide.
+     ============================================================ */
+  .fryst .fryAsset{position:relative;flex:1;min-height:0;width:100%;
+    aspect-ratio:300/420;max-height:100%;margin:0 auto;align-self:center}
+  .fryst .fryAsset .fryArt{position:absolute;inset:0;width:100%;height:100%;
+    filter:drop-shadow(0 10px 18px rgba(30,14,2,.42))}
+  /* huile chaude : lueur quand allumée */
+  .fryst .fryAsset .fryArt .oilWell{transition:filter .25s}
+  .fryst:not(.fryon) .fryAsset .fryArt .oilWell{filter:saturate(.6) brightness(.92)}
+  .fryst.fryon .fryAsset .fryArt .oilWell{filter:saturate(1.08) brightness(1.06) drop-shadow(0 0 4px rgba(255,170,60,.6))}
 
-  /* ---- RAIL CHROMÉ AÉRIEN portant le bol de frites crues ---- */
-  .fryst .fryRail{position:relative;height:14px;margin:1px 4px 0;z-index:3;pointer-events:none}
-  /* barre horizontale chromée */
-  .fryst .fryRail .railBar{position:absolute;left:6%;right:6%;top:0;height:9px;border-radius:5px;
-    background:var(--r66-chrome);border:1px solid var(--r66-chrome-edge);
-    box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.85)}
-  /* deux montants chromés qui descendent vers les épaules du corps */
-  .fryst .fryRail .railPost{position:absolute;top:6px;width:6px;height:16px;border-radius:0 0 3px 3px;
-    background:var(--r66-chrome-v);border:1px solid var(--r66-chrome-edge);border-top:none;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-  .fryst .fryRail .railPost-l{left:7%}
-  .fryst .fryRail .railPost-r{right:7%}
-  /* potence centrale d'où pend le bol */
-  .fryst .fryRail .railHanger{position:absolute;left:50%;top:7px;transform:translateX(-50%);
-    width:6px;height:12px;border-radius:0 0 3px 3px;
-    background:var(--r66-chrome-v);border:1px solid var(--r66-chrome-edge);border-top:none;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  /* tous les overlays fonctionnels : posés sur l'asset */
+  .fryst .fryAsset .fryOv{position:absolute;z-index:2}
 
-  /* ---- ZONE BOL + CUVES : bol centré au-dessus, cuves en dessous ---- */
-  .fryst .fryrow{display:flex !important;flex-direction:column !important;
-    align-items:center;gap:6px;flex:1;min-height:0;position:relative;z-index:1}
-
-  /* 1) BOL INOX de frites crues, suspendu (centré) sous le rail (drag source) */
-  .fryst .rawbin{
-    flex:0 0 auto !important;width:62% !important;max-width:160px;margin-top:-2px;
-    position:relative;overflow:hidden;
-    flex-direction:row !important;justify-content:center;align-items:center;gap:0;
-    padding:6px 10px 5px !important;border-radius:40px 40px 14px 14px !important;
-    background:
-      radial-gradient(120% 85% at 50% 0%, rgba(255,255,255,.95), transparent 55%),
-      linear-gradient(180deg,#eef2f5 0%,#bcc6cd 50%,#8a939a 100%) !important;
-    border:1.5px solid var(--r66-chrome-edge) !important;
-    box-shadow:0 8px 14px rgba(30,20,8,.35), inset 0 2px 3px #fff, inset 0 -8px 13px rgba(60,75,90,.3), inset 0 0 0 2px rgba(255,255,255,.3) !important;
-  }
-  .fryst .rawbin:active{transform:translateY(2px);box-shadow:0 4px 8px rgba(30,20,8,.3), inset 0 2px 3px #fff, inset 0 -8px 13px rgba(60,75,90,.3) !important}
-  /* reflet courbe du métal */
-  .fryst .rawbin .binShine{position:absolute;top:4px;left:12%;right:12%;height:9px;border-radius:50%;z-index:0;pointer-events:none;
-    background:linear-gradient(180deg, rgba(255,255,255,.85), transparent);filter:blur(1px)}
-  /* monticule de frites crues qui dépasse du bol */
-  .fryst .rawbin .rawHeap{display:flex;justify-content:center;align-items:flex-end;line-height:0;position:relative;z-index:1;pointer-events:none}
-  .fryst .rawbin .rawHeap svg{width:28px !important;height:28px !important;margin:0 -8px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-  .fryst .rawbin .rawHeap svg:nth-child(1){transform:translateY(4px) rotate(-12deg)}
-  .fryst .rawbin .rawHeap svg:nth-child(2){transform:translateY(-3px) scale(1.12);z-index:2}
-  .fryst .rawbin .rawHeap svg:nth-child(3){transform:translateY(4px) rotate(12deg)}
-  .fryst .rawbin span{position:relative;z-index:2;align-self:center;margin-left:5px;font-size:8px}
-
-  /* 2) RANGÉE DE CUVES JUMELLES : conteneur transparent qui aligne les cuves */
-  .fryst .vat{flex:1;min-height:0;width:100%;position:relative;
-    background:none;border:none;box-shadow:none;border-radius:0;padding:0;
-    display:flex;align-items:stretch}
-  .fryst .vat .oilSurface{display:none}
-  /* la rangée : chaque .fbasket = une cuve chromée indépendante */
-  .fryst .vat .fbaskets{flex:1;display:flex;flex-direction:row !important;gap:7px;min-height:0;
+  /* 1) BOL de frites crues, suspendu au rail (drag source) */
+  .fryst .fryAsset #rawFriesBin{left:34.7%;width:30.6%;top:16.5%;height:9.5%;
+    display:flex;align-items:center;justify-content:center;gap:0;
     background:none !important;border:none !important;box-shadow:none !important;
-    border-radius:0 !important;padding:0 !important;align-items:stretch;overflow:visible !important}
-  /* on neutralise l'ancienne couche de bulles posée sur le conteneur (désormais transparent) */
-  .fryst.fryon .vat .fbaskets::after,.fryst .vat .fbaskets::before{display:none !important}
+    cursor:grab;touch-action:none;padding:0}
+  .fryst .fryAsset #rawFriesBin:active{transform:translateY(1px)}
+  .fryst .fryAsset #rawFriesBin .rawHeap{display:flex;justify-content:center;align-items:flex-end;line-height:0;pointer-events:none}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg{width:22px;height:22px;margin:0 -7px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(1){transform:translateY(3px) rotate(-12deg)}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(2){transform:translateY(-2px) scale(1.1);z-index:2}
+  .fryst .fryAsset #rawFriesBin .rawHeap svg:nth-child(3){transform:translateY(3px) rotate(12deg)}
+  .fryst .fryAsset #rawFriesBin span:last-child{font-size:8px;font-weight:bold;color:#41474d;margin-left:4px}
 
-  /* CHAQUE CUVE CHROMÉE (gère N cuves : flex:1 1 0 → largeur égale) */
-  .fryst .vat .fbasket{aspect-ratio:auto !important;flex:1 1 0 !important;min-height:0 !important;min-width:0 !important;
-    width:auto;position:relative;overflow:hidden;z-index:1;
-    border-radius:8px 8px 11px 11px !important;
-    padding:0 !important;
-    background:var(--r66-chrome-v) !important;
-    border:1.5px solid var(--r66-chrome-edge) !important;
-    box-shadow:0 8px 13px rgba(30,20,8,.4), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 6px rgba(0,0,0,.25) !important}
-  /* bain d'huile interne de la cuve (creux ambré) */
-  .fryst .vat .fbasket::before{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:5px;z-index:0;
-    pointer-events:none;border-radius:5px;
-    background:
-      radial-gradient(85% 55% at 50% 35%, rgba(255,230,150,.55), transparent 80%),
-      var(--r66-oil);
-    border:1.5px solid #6e4a12;
-    box-shadow:inset 0 4px 8px rgba(110,65,15,.6), inset 0 -3px 6px rgba(120,75,25,.5)}
-  /* poignée du panier grillagé qui dépasse en haut */
-  .fryst .vat .fbasket::after{content:"";position:absolute;left:50%;top:-1px;transform:translateX(-50%);
-    width:24px;height:5px;border-radius:3px;z-index:3;pointer-events:none;
+  /* 2) RANGÉE DE CUVES : la barre de paniers posée sur les cuves d'huile */
+  .fryst .fryAsset #fryerSlots{left:16.7%;width:66.6%;top:40%;height:22.8%;
+    display:flex;flex-direction:row;gap:0;align-items:stretch}
+  .fryst .fryAsset #fryerSlots .fbasket{flex:1 1 0;min-width:0;max-width:none;aspect-ratio:auto;
+    position:relative;overflow:visible;border-radius:7px;margin:0 1.4%;
+    background:none;border:none;box-shadow:none;
+    display:flex;align-items:center;justify-content:center}
+  /* poignée chromée du panier qui dépasse */
+  .fryst .fryAsset #fryerSlots .fbasket::after{content:"";position:absolute;left:50%;top:-7%;transform:translateX(-50%);
+    width:46%;height:5px;border-radius:3px;z-index:3;pointer-events:none;
     background:var(--r66-chrome);border:1px solid var(--r66-chrome-edge);
     box-shadow:0 1px 2px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.8)}
-  /* contenu (les frites crues/cuites) au-dessus de l'huile + filet grillagé */
-  .fryst .vat .fbasket .em{font-size:40px !important;position:relative;z-index:2;
-    filter:drop-shadow(0 2px 3px rgba(60,30,5,.4))}
-  /* barre de progression de cuisson, lisible au bas de la cuve (sur l'huile) */
-  .fryst .vat .fbasket{display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .fryst .vat .fbasket .bar{position:absolute;left:9px;right:9px;bottom:9px;height:6px;z-index:4;
-    background:rgba(20,12,4,.5) !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.25) !important}
-  .fryst .vat .fbasket .bar i{background:linear-gradient(90deg,#62d487,#39a85c)}
-
-  /* huile CHAUDE (allumée) : lueur ambrée + bulles montantes par cuve */
-  .fryst.fryon .vat .fbasket::before{
+  .fryst .fryAsset #fryerSlots .fbasket .em{font-size:34px;position:relative;z-index:2;line-height:1;
+    filter:drop-shadow(0 2px 3px rgba(60,30,5,.45))}
+  .fryst .fryAsset #fryerSlots .fbasket .plus{color:rgba(255,255,255,.55);font-size:26px;font-weight:bold;
+    text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .fryst .fryAsset #fryerSlots .fbasket .bar{position:absolute;left:14%;right:14%;bottom:6%;height:6px;z-index:4;
+    border-radius:4px;background:rgba(20,12,4,.55);overflow:hidden;display:none;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+  .fryst .fryAsset #fryerSlots .fbasket .bar.on{display:block}
+  .fryst .fryAsset #fryerSlots .fbasket .bar i{display:block;height:100%;width:0;border-radius:4px;
+    background:linear-gradient(90deg,#62d487,#39a85c)}
+  .fryst .fryAsset #fryerSlots .fbasket.paused{opacity:.7}
+  .fryst .fryAsset #fryerSlots .fbasket.ready{cursor:grab}
+  .fryst .fryAsset #fryerSlots .fbasket.ready .em{animation:rdy 1s infinite}
+  /* bulles montantes par cuve quand allumée */
+  .fryst.fryon .fryAsset #fryerSlots .fbasket.full::before{content:"";position:absolute;left:8%;right:8%;
+    bottom:8%;top:30%;z-index:1;pointer-events:none;border-radius:5px;
     background:
-      radial-gradient(85% 60% at 50% 40%, rgba(255,238,160,.8), transparent 82%),
-      var(--r66-oil-hot)}
-  .fryst.fryon .vat .fbasket{box-shadow:0 8px 13px rgba(40,20,4,.45), inset 0 1px 0 rgba(255,255,255,.85),
-    inset 0 -3px 6px rgba(0,0,0,.25), 0 0 16px rgba(255,150,40,.32) !important}
-  /* couche de bulles montantes (gate par .fryon) */
-  .fryst.fryon .vat .fbasket .em::before,
-  .fryst.fryon .vat .fbasket .em::after{content:"";position:absolute;left:-22px;right:-22px;bottom:-30px;height:60px;z-index:-1;
-    pointer-events:none;
-    background:
-      radial-gradient(3px 3px at 22% 80%, rgba(255,255,255,.85), transparent 60%),
-      radial-gradient(2.4px 2.4px at 50% 90%, rgba(255,255,255,.7), transparent 60%),
-      radial-gradient(3px 3px at 74% 82%, rgba(255,255,255,.8), transparent 60%),
-      radial-gradient(2.2px 2.2px at 36% 94%, rgba(255,255,255,.6), transparent 60%);
+      radial-gradient(3px 3px at 24% 80%, rgba(255,255,255,.85), transparent 60%),
+      radial-gradient(2.4px 2.4px at 52% 92%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(3px 3px at 76% 82%, rgba(255,255,255,.8), transparent 60%);
     animation:fryboilA 1.8s linear infinite}
-  .fryst.fryon .vat .fbasket .em::after{animation:fryboilB 2.4s linear infinite;animation-delay:.6s;
-    background:
-      radial-gradient(2.6px 2.6px at 16% 78%, rgba(255,255,255,.7), transparent 60%),
-      radial-gradient(3px 3px at 60% 84%, rgba(255,255,255,.8), transparent 60%),
-      radial-gradient(2.4px 2.4px at 88% 80%, rgba(255,255,255,.7), transparent 60%)}
-  @keyframes fryboilA{0%{transform:translateY(6px);opacity:0}20%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
-  @keyframes fryboilB{0%{transform:translateY(8px);opacity:0}25%{opacity:1}100%{transform:translateY(-48px);opacity:0}}
-  /* huile FROIDE (éteinte) : calme, désaturée */
-  .fryst:not(.fryon) .vat .fbasket::before{filter:saturate(.62) brightness(.93)}
+  @keyframes fryboilA{0%{transform:translateY(8px);opacity:0}20%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
 
-  /* cuve PRÊTE (frites cuites) : halo doré chaud */
-  .fryst .vat .fbasket.ready::before{
-    background:radial-gradient(circle at 50% 40%, #fff6dc, #ffd98c) !important;
-    border-color:var(--yellow-d) !important}
-  .fryst .vat .fbasket.ready{
-    box-shadow:0 0 14px rgba(242,169,0,.55), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 6px rgba(0,0,0,.25) !important}
+  /* 3) CARTONS de frites dans le bac de maintien au chaud */
+  .fryst .fryAsset #friesCounter{left:23%;width:54%;top:77%;height:11.5%;
+    display:flex;flex-direction:row;gap:5px;align-items:stretch;justify-content:center}
+  .fryst .fryAsset #friesCounter .cslot{flex:1 1 0;min-width:0;max-width:46px;aspect-ratio:auto;
+    position:relative;overflow:visible;border-radius:4px 4px 7px 7px;
+    background:var(--r66-tray2);border:1px solid var(--r66-chrome-edge);
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.6);
+    display:flex;align-items:center;justify-content:center}
+  .fryst .fryAsset #friesCounter .cslot .plus{color:#9aa6ae;font-size:18px;font-weight:bold}
+  /* carton rouge/blanc rempli + prêt */
+  .fryst .fryAsset #friesCounter .cslot.full.ready{cursor:grab;border:none;border-radius:3px 3px 7px 7px;
+    background:linear-gradient(100deg,#c9362c,#f15a4c 46%,#d23b30 100%);
+    box-shadow:0 6px 11px rgba(40,15,5,.42), inset -3px 0 5px rgba(120,20,10,.45), inset 3px 0 6px rgba(255,255,255,.4)}
+  .fryst .fryAsset #friesCounter .cslot.full.ready::before{content:"";position:absolute;left:0;right:0;bottom:0;
+    height:40%;z-index:0;pointer-events:none;border-radius:0 0 6px 6px;
+    background:linear-gradient(180deg,#fff,#f1e4cf)}
+  .fryst .fryAsset #friesCounter .cslot.full.ready .em{position:relative;z-index:2;font-size:26px;transform:translateY(-14%);line-height:1}
+  .fryst .fryAsset #friesCounter .cslot.full.ready .em{animation:rdy 1s infinite}
 
-  /* 3) BAC DE MAINTIEN AU CHAUD CHROMÉ avec cartons de frites prêts */
-  .cwrap{flex:0 0 auto;align-items:stretch;gap:6px;position:relative;
-    border-radius:9px;padding:18px 6px 6px;margin-top:2px;
-    background:var(--r66-chrome);
-    border:1.5px solid var(--r66-chrome-edge);
-    box-shadow:0 9px 16px rgba(30,14,2,.4), inset 0 2px 0 rgba(255,255,255,.85),
-      inset 0 -3px 8px rgba(0,0,0,.22), inset 6px 0 9px rgba(255,255,255,.3)}
-  /* bandeau rouge émaillé en haut du bac avec libellé */
-  .cwrap .clabel{position:absolute;left:6px;right:6px;top:4px;height:13px;z-index:2;
-    display:flex;align-items:center;justify-content:center;border-radius:5px;
-    background:var(--r66-red);border:1px solid #7e1620;
-    color:#fdf3df;font-family:Georgia,serif;font-style:italic;font-weight:800;
-    font-size:8px;letter-spacing:1px;text-transform:uppercase;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.25)}
-  .cwrap .cslots{display:flex;gap:6px;flex:1}
-  /* casier vide = niche inox du plateau chauffant */
-  .cwrap .cslot{font-size:38px;border-radius:5px 5px 8px 8px !important;
-    background:var(--r66-tray2) !important;border:1.5px solid var(--r66-chrome-edge) !important;
-    box-shadow:inset 0 2px 4px rgba(0,0,0,.28), inset 0 -1px 0 rgba(255,255,255,.6) !important}
-  /* CARTON de frites rouge/blanc rempli et prêt */
-  .cwrap .cslot.full.ready{position:relative;overflow:visible;
-    border:none !important;border-radius:4px 4px 8px 8px !important;
-    background:linear-gradient(100deg, #c9362c, #f15a4c 46%, #d23b30 100%) !important;
-    box-shadow:0 9px 15px rgba(40,15,5,.42), inset -3px 0 5px rgba(120,20,10,.45), inset 3px 0 6px rgba(255,255,255,.4) !important;
-    cursor:grab}
-  /* bande blanche basse du carton */
-  .cwrap .cslot.full.ready::before{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:0;pointer-events:none;
-    background:linear-gradient(180deg,#fff,#f1e4cf);border-radius:0 0 6px 6px;
-    box-shadow:inset 0 2px 3px rgba(0,0,0,.08)}
-  .cwrap .cslot.full.ready::after{content:"";position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:46%;height:5px;border-radius:3px;z-index:1;pointer-events:none;
-    background:repeating-linear-gradient(90deg,#e0c8a0 0 3px,transparent 3px 6px);opacity:.7}
-  .cwrap .cslot.full.ready .em{position:relative;z-index:2;transform:translateY(-14%)}
+  /* INTERRUPTEUR INTÉGRÉ : bascule rouge moulée sur la carrosserie, témoin lumineux */
+  .fryst .fryAsset .frySwitch{position:absolute;z-index:3;left:50%;transform:translateX(-50%);
+    top:63.5%;width:24%;height:6.4%;padding:0;cursor:pointer;border:none;
+    border-radius:7px;
+    background:linear-gradient(180deg,#3a4047,#23282d);
+    box-shadow:0 2px 4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18),
+      inset 0 -2px 4px rgba(0,0,0,.5)}
+  /* le levier basculant (chrome) — position HAUTE = éteint */
+  .fryst .fryAsset .frySwitch::before{content:"";position:absolute;left:6%;top:14%;width:34%;height:72%;
+    border-radius:5px;z-index:1;transition:left .16s, background .16s;
+    background:linear-gradient(180deg,#f4f7f9,#aeb7be 55%,#7f888f);
+    box-shadow:0 2px 3px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -2px 3px rgba(0,0,0,.3)}
+  /* témoin lumineux (éteint = sombre) */
+  .fryst .fryAsset .frySwitch::after{content:"";position:absolute;right:9%;top:50%;transform:translateY(-50%);
+    width:12%;aspect-ratio:1;border-radius:50%;z-index:1;transition:background .16s, box-shadow .16s;
+    background:radial-gradient(circle at 38% 32%,#7a3034,#3a1416);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+  /* libellé allumée/éteinte (réglé par le JS) sous le témoin, discret */
+  .fryst .fryAsset .frySwitch .frySwLabel{position:absolute;left:0;right:0;bottom:-86%;
+    text-align:center;font-size:8px;font-weight:bold;letter-spacing:.3px;
+    color:#6a7a84;text-shadow:0 1px 0 rgba(255,255,255,.6);pointer-events:none}
+  /* état ALLUMÉ : levier basculé, fond rouge, témoin vert lumineux */
+  .fryst .fryAsset .frySwitch.on{background:linear-gradient(180deg,#e0444a,#a91d28);
+    box-shadow:0 2px 5px rgba(160,30,40,.5), inset 0 1px 0 rgba(255,255,255,.3),
+      inset 0 -2px 4px rgba(0,0,0,.4), 0 0 9px rgba(232,69,60,.45)}
+  .fryst .fryAsset .frySwitch.on::before{left:60%;
+    background:linear-gradient(180deg,#fff,#d6ffe2 55%,#9be8b6)}
+  .fryst .fryAsset .frySwitch.on::after{
+    background:radial-gradient(circle at 38% 32%,#d6ffe2,#3fd06a 60%,#1f7e43);
+    box-shadow:0 0 7px rgba(70,220,120,.9), inset 0 1px 0 rgba(255,255,255,.7)}
+  .fryst .fryAsset .frySwitch.on .frySwLabel{color:#1c5b2e;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+  /* .shead de la friteuse : on garde les éléments (stock/cap) mais discrets */
+  .fryst>.shead{font-size:10px;color:var(--ink-soft);min-height:14px;flex:0 0 auto}
 
   /* ---------- INTERRUPTEURS À BASCULE (#fryPower / #grillPower) ---------- */
   /* On garde le texte 'allumée/éteinte/allumé/éteint' réglé par le JS, à droite du knob. */
@@ -991,9 +901,10 @@
   #fryStation.fryon{position:relative}
   #fryStation.fryon::before,
   #fryStation.fryon::after{content:"";position:absolute;left:50%;z-index:6;
+    transform:translateX(-50%);
     pointer-events:none;width:60%;height:34px;border-radius:50%;
-    /* la cuve occupe la moitié médiane de la friteuse */
-    top:38%;
+    /* les cuves occupent la moitié médiane de la friteuse */
+    top:42%;
     background:
       radial-gradient(9px 16px at 30% 70%, rgba(255,255,255,.5), transparent 70%),
       radial-gradient(11px 20px at 55% 60%, rgba(255,255,255,.42), transparent 72%),
@@ -1018,11 +929,11 @@
 
   /* HOT FOOD : fine volute de vapeur sur les plats cuits/prêts (subtil) */
   #grillSlots .slot.ready,
-  .fryst .vat .fbasket.ready,
-  .cwrap .cslot.full.ready{position:relative}
+  .fryst .fryAsset #fryerSlots .fbasket.ready,
+  .fryst .fryAsset #friesCounter .cslot.full.ready{position:relative}
   #grillSlots .slot.ready::before,
-  .fryst .vat .fbasket.ready .em::after,
-  .cwrap .cslot.full.ready .em::before{content:"";position:absolute;left:50%;top:-6px;z-index:5;
+  .fryst .fryAsset #fryerSlots .fbasket.ready .em::after,
+  .fryst .fryAsset #friesCounter .cslot.full.ready .em::before{content:"";position:absolute;left:50%;top:-6px;z-index:5;
     pointer-events:none;width:60%;height:18px;border-radius:50%;transform:translateX(-50%);
     background:radial-gradient(8px 13px at 50% 70%, rgba(255,255,255,.45), transparent 72%);
     filter:blur(2px);animation:steamRise 3s ease-in-out infinite;opacity:.6}
