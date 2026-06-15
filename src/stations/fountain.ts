@@ -10,9 +10,16 @@ import { beginInteraction } from "../input/dnd";
 // ---- fountain : taper un parfum -> gobelet se remplit -> fermer -> client ----
 export function buildFountain(){
   const S=getS();
-  const spouts=unlockedFlavors().map(f=>`<button class="spout" data-f="${f}" style="--fc:${FLAVORS[f].c}">${FLAVORS[f].n}</button>`).join('');
+  const spouts=unlockedFlavors().map(f=>`<button class="spout" data-f="${f}" style="--fc:${FLAVORS[f].c}"><span class="pip"></span><span class="lvl">${FLAVORS[f].n}</span></button>`).join('');
+  // Route 66 retro-diner chrome dressing : tout est purement décoratif (aria-hidden,
+  // jamais de handler) et entoure le markup fonctionnel inchangé (.spouts/.spout + #cupRow/.holder).
   $('#fountain').innerHTML=
-   `<div class="spouts">${spouts}</div>
+   `<div class="machineBody">
+      <div class="sign" aria-hidden="true"><span class="signPlate">Soda Bar</span></div>
+      <div class="spouts">${spouts}</div>
+      <div class="spoutNeck" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <div class="tray" aria-hidden="true"></div>
     <div class="cupRow" id="cupRow"></div>`;
   $('#fountain').querySelectorAll('.spout').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); spoutTap((b as HTMLElement).dataset.f); }));
   const row=$('#cupRow');

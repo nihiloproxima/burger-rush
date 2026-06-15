@@ -970,3 +970,159 @@
     z-index:4;pointer-events:none;border-radius:50%;
     background:linear-gradient(180deg,rgba(255,255,255,.5),transparent);filter:blur(1px);opacity:.65}
   #montageRow .plate::before{top:9%;height:18%;left:16%;right:46%;opacity:.8}
+
+  /* ============================================================
+     ROUTE 66 — RETRO DINER CHROME SODA FOUNTAIN
+     Direction "C" du mockup (mockups/fountain-mockups.html) :
+     corps chrome, bandeau émaillé rouge, plaque crème « Soda Bar »,
+     leviers chrome (les .spout), becs de cygne, plateau-égouttoir
+     chromé sur pieds. Tout le décor est dans .machineBody/.sign/
+     .spoutNeck/.tray (aria-hidden, aucun handler). Le markup réel
+     (.spouts/.spout[data-f], #cupRow/.holder) est conservé tel quel.
+     Ce bloc est placé en dernier pour gagner la cascade ; les
+     variables chromées sont locales. ============================== */
+  #fountain{
+    --r66-chrome:linear-gradient(100deg,#8d959c 0%,#f4f7f9 16%,#aeb7be 38%,#e9eef1 54%,#7f888f 74%,#d3dade 88%,#6a727a 100%);
+    --r66-chrome-edge:#5e666d;
+    --r66-red:linear-gradient(180deg,#e0444a,#a91d28);
+    --r66-cream:linear-gradient(180deg,#fdf3df,#f0dcb0);
+    --r66-tray:linear-gradient(180deg,#b9c0c6,#e9eef1 50%,#7f888f);
+    display:flex;flex-direction:column;gap:5px;position:relative}
+
+  /* ---- CORPS CHROME : capot bombé qui coiffe les leviers + becs ---- */
+  #fountain .machineBody{position:relative;display:flex;flex-direction:column;gap:6px;
+    border-radius:18px 18px 9px 9px;padding:0 7px 16px;
+    background:var(--r66-chrome);
+    border:1.5px solid var(--r66-chrome-edge);
+    box-shadow:0 9px 16px rgba(30,14,2,.4),
+      inset 0 2px 0 rgba(255,255,255,.85),
+      inset 0 -3px 8px rgba(0,0,0,.22),
+      inset 6px 0 9px rgba(255,255,255,.35),
+      inset -5px 0 9px rgba(0,0,0,.16)}
+  /* streaks spéculaires verticaux du chrome */
+  #fountain .machineBody::before{content:"";position:absolute;left:14px;top:46px;bottom:14px;width:5px;
+    border-radius:3px;background:rgba(255,255,255,.7);pointer-events:none;z-index:1}
+  #fountain .machineBody::after{content:"";position:absolute;right:18px;top:46px;bottom:14px;width:3px;
+    border-radius:2px;background:rgba(0,0,0,.16);pointer-events:none;z-index:1}
+
+  /* ---- BANDEAU ÉMAILLÉ ROUGE + ENSEIGNE CRÈME « Soda Bar » ---- */
+  #fountain .sign{position:relative;z-index:2;margin:0 -7px 2px;pointer-events:none;
+    display:flex;align-items:center;justify-content:center;
+    height:34px;border-radius:17px 17px 4px 4px;
+    background:var(--r66-red);border:1.5px solid #7e1620;border-bottom:none;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 8px rgba(0,0,0,.25),
+      0 2px 4px rgba(0,0,0,.25)}
+  #fountain .sign::before{content:"";position:absolute;left:18%;right:18%;top:5px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.3)}
+  #fountain .signPlate{position:relative;z-index:1;
+    padding:2px 14px;border-radius:6px;
+    background:var(--r66-cream);border:1.5px solid #c9a85c;
+    color:#b3242c;font-family:Georgia,"Times New Roman",serif;font-style:italic;
+    font-weight:800;font-size:14px;letter-spacing:.5px;line-height:1.3;
+    box-shadow:0 1px 2px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.7)}
+
+  /* ---- LEVIERS CHROME (les .spout) : palette chrome + pip coloré + label ---- */
+  #fountain .spouts{flex:0 0 auto;position:relative;z-index:2;
+    display:flex;flex-direction:column;gap:5px;justify-content:center;
+    background:none !important;border-radius:0;padding:0;box-shadow:none !important}
+  #fountain .spouts .spout{position:relative;display:flex;align-items:center;gap:7px;
+    border:1px solid var(--r66-chrome-edge) !important;border-radius:8px;
+    padding:6px 9px;cursor:pointer;text-align:left;overflow:hidden;
+    background:var(--r66-chrome) !important;
+    color:#33383d !important;font-weight:800;font-size:11px;letter-spacing:.3px;
+    text-shadow:0 1px 0 rgba(255,255,255,.7) !important;
+    box-shadow:0 3px 0 #aab3ba,inset 0 1px 0 rgba(255,255,255,.85),
+      inset 0 -3px 6px rgba(0,0,0,.16) !important}
+  /* fine arête spéculaire du levier chrome */
+  #fountain .spouts .spout::after{content:"";position:absolute;left:8%;right:8%;top:3px;height:4px;
+    border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none}
+  #fountain .spouts .spout:active{transform:translateY(3px);
+    box-shadow:0 0 0 #aab3ba,inset 0 1px 0 rgba(255,255,255,.7) !important}
+  /* pastille colorée = identité du parfum (porte --fc) */
+  #fountain .spouts .spout .pip{flex:0 0 auto;width:12px;height:12px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff, var(--fc,#6b4636) 75%);
+    box-shadow:0 0 0 1.5px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.7),0 1px 2px rgba(0,0,0,.3)}
+  #fountain .spouts .spout .lvl{position:relative;z-index:1;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+
+  /* ---- BECS DE CYGNE CHROME sous le capot, au-dessus des gobelets ---- */
+  #fountain .spoutNeck{position:relative;z-index:2;height:18px;margin:2px 12px -8px;
+    pointer-events:none;
+    display:flex;align-items:flex-end;justify-content:space-around}
+  #fountain .spoutNeck i{position:relative;width:7px;height:14px;
+    border-radius:0 0 5px 5px;
+    background:linear-gradient(90deg,#7f888f,#e9eef1 45%,#9aa3aa);
+    box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+  /* embout / sortie du bec */
+  #fountain .spoutNeck i::after{content:"";position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
+    width:9px;height:6px;border-radius:0 0 4px 4px;
+    background:linear-gradient(180deg,#cdd5db,#7f888f);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+
+  /* ---- PLATEAU-ÉGOUTTOIR CHROME SUR PIEDS, sous les becs ---- */
+  #fountain .tray{position:relative;z-index:0;height:14px;margin:-2px 5px 1px;
+    pointer-events:none;
+    border-radius:5px;background:var(--r66-tray);border:1px solid var(--r66-chrome-edge);
+    box-shadow:0 4px 7px rgba(30,14,2,.3),inset 0 1px 0 rgba(255,255,255,.8),
+      inset 0 -2px 3px rgba(0,0,0,.2);
+    background-image:
+      repeating-linear-gradient(90deg,transparent 0 12px,rgba(94,102,109,.55) 12px 13px),
+      var(--r66-tray)}
+  /* deux petits pieds chromés */
+  #fountain .tray::before,#fountain .tray::after{content:"";position:absolute;bottom:-4px;
+    width:8px;height:5px;border-radius:0 0 3px 3px;
+    background:linear-gradient(180deg,#cdd5db,#7f888f);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+  #fountain .tray::before{left:16%}
+  #fountain .tray::after{right:16%}
+
+  /* ---- NOOKS / PORTE-GOBELETS sur le plateau chrome ----
+     On garde la grille existante (gobelets gros et nets) mais on rhabille
+     chaque .holder en alcôve chrome creusée dans le plateau. */
+  #fountain .cupRow{flex:1;min-height:120px;display:grid;
+    grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;align-items:stretch}
+  #fountain .cupRow .holder{position:relative;overflow:hidden;
+    border:1.5px solid var(--r66-chrome-edge) !important;
+    border-radius:5px 5px 12px 12px !important;
+    background:
+      radial-gradient(85% 55% at 50% 0%, rgba(255,255,255,.85), transparent 60%),
+      linear-gradient(180deg,#dce4ea 0%,#c2ccd3 70%,#aab4bc 100%) !important;
+    box-shadow:inset 0 4px 9px rgba(40,55,70,.4),
+      inset 0 -2px 0 rgba(255,255,255,.55),
+      0 5px 9px rgba(30,14,2,.28) !important}
+  /* grille d'égouttage chromée au fond de l'alcôve */
+  #fountain .cupRow .holder::before{content:"";position:absolute;left:10%;right:10%;bottom:5px;height:7px;z-index:0;
+    pointer-events:none;border-radius:3px;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.6) 0 2px, rgba(94,102,109,.5) 2px 5px);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+  /* emplacement VIDE : alcôve nue + invite gobelet */
+  #fountain .cupRow .holder:not(.full){
+    background:
+      radial-gradient(70% 45% at 50% 0%, rgba(255,255,255,.7), transparent 60%),
+      linear-gradient(180deg,#dce4ea,#bcc7cf) !important;
+    border-style:dashed !important}
+  #fountain .cupRow .holder:not(.full) .hint{font-size:0 !important}
+  #fountain .cupRow .holder:not(.full) .hint::after{content:"🥤" !important;
+    font-size:32px !important;opacity:.4 !important;
+    filter:grayscale(.2) drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+  /* gobelet REMPLI / posé : fond chrome plus clair + reflet */
+  #fountain .cupRow .holder.full{
+    background:
+      radial-gradient(85% 55% at 50% 0%, rgba(255,255,255,.9), transparent 60%),
+      linear-gradient(180deg,#e8eef2,#cdd8df 70%,#b7c3cb) !important}
+  /* GOBELET bien grand et net (on conserve la grosse taille récente) */
+  #fountain .cupRow .holder .cupwrap{font-size:clamp(56px,9vh,74px) !important;
+    line-height:1;display:flex;align-items:center;justify-content:center;z-index:2;
+    filter:drop-shadow(0 4px 6px rgba(20,30,40,.38))}
+  /* jet + jauge de remplissage */
+  #fountain .cupRow .holder .pour{height:52px;z-index:2}
+  #fountain .cupRow .holder .fbar{width:78%;margin-top:5px;z-index:2}
+  #fountain .cupRow .holder .ftag{position:relative;z-index:2;color:#56636d;
+    text-shadow:0 1px 0 rgba(255,255,255,.5)}
+  /* ÉTATS : prêt-à-fermer (ambre) vs fermé (vert) — bien distincts */
+  #fountain .cupRow .holder.ready{border-color:var(--yellow-d) !important;
+    box-shadow:0 0 14px rgba(242,169,0,.4), inset 0 4px 9px rgba(40,55,70,.3) !important}
+  #fountain .cupRow .holder.ready .ftag{color:#9a6b00}
+  #fountain .cupRow .holder.capped{border-color:var(--green) !important;cursor:grab;
+    box-shadow:0 0 0 2px rgba(70,192,107,.35), 0 0 16px rgba(70,192,107,.5),
+      inset 0 4px 9px rgba(40,55,70,.3) !important}
+  #fountain .cupRow .holder.capped .ftag{color:var(--green-d)}
+  #fountain .cupRow .holder.dragging{opacity:.4}
