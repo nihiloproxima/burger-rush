@@ -5,7 +5,7 @@ import { sfx, setSteakSizzle, setFriesSizzle } from "../audio/audio";
 import { updateGrillSlot, grillTap, updateSteakCounterSlot } from "../stations/grill";
 import { updateFryerSlot, updateCounterSlot } from "../stations/fryer";
 import { useStock, stockHas } from "../game/stock";
-import { updateFountain } from "../stations/fountain";
+import { updateFountain, placeCup } from "../stations/fountain";
 import { updateMontagePlate } from "../stations/montage";
 import { spawnCustomer, autoServe, customerMood, customerFaceSvg } from "../game/customers";
 import { updateCombo, floatText } from "../game/economy";
@@ -26,6 +26,12 @@ export function tick(dt){
       updateGrillSlot(i); }
     else if(s.phase==='B'){ if(S.grillOn) s.t+=dt; if(s.t>=SI){ s.phase='ready'; s.readyT=0; } updateGrillSlot(i); }
     else if(s.phase==='ready'){ s.readyT+=dt; if(!G.up.noburn && s.readyT>=burnLimit()){ s.phase='burnt'; sfx.burn(); } updateGrillSlot(i); }
+  }
+  // 🍔 dressage auto des steaks : un steak cuit se pose tout seul sur une assiette qui a un pain (sans steak)
+  if(G.up.autoplate){
+    for(let i=0;i<S.grill.length;i++){ const s=S.grill[i]; if(s&&s.phase==='ready'){
+      const p=S.montage.findIndex(m=>m&&m.bun&&!m.steak);
+      if(p>=0){ S.montage[p].steak=true; S.grill[i]=null; updateGrillSlot(i); updateMontagePlate(p); sfx.pop(); } } }
   }
   // 🤖 tapis à steaks : les steaks prêts filent au comptoir tout seuls
   if(G.up.autosteak && S.steakCounter.length){
@@ -59,6 +65,12 @@ export function tick(dt){
     cup.fill+=dt*pourRate();
     if(cup.fill>=1){ cup.fill=1; cup.state='filled'; sfx.pop(); if(G.up.autocap) cup.state='capped'; }   // 🧢 capsule auto
     updateFountain(i);
+  }
+  // 🥤 distributeur auto : place un gobelet vide dans un emplacement libre tant qu'une boisson est attendue
+  if(G.up.autocup){
+    const need=S.customers.reduce((a,c)=>{const sodaN=c.order.sodaN||(c.order.soda?1:0);return a+Math.max(0,sodaN-c.filledS);},0);
+    const inProgress=S.fount.cups.filter(x=>x).length + S.pass.filter(c=>c.kind==='drink').length;
+    if(need>inProgress){ const free=S.fount.cups.findIndex(x=>x==null); if(free>=0) placeCup(free); }
   }
   // combo timer
   if(S.combo>0){ S.comboT+=dt; if(S.comboT>COMBO_WINDOW){ S.combo=0; updateCombo(); } }
