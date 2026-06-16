@@ -209,13 +209,13 @@
   .cust.cardleft{justify-content:flex-end}
   .cust.cardleft>.body{order:2}
   .cust.cardleft>.bubble{order:1}
-  .cust .body{width:236px;height:206px;border-radius:114px 114px 42px 42px}
-  .cust .body .collar{width:98px;height:50px;border-radius:0 0 54px 54px}
-  .cust .body .head{width:154px;height:162px;top:-106px;border-radius:50% 50% 46% 46%}
-  .cust .body .head::before,.cust .body .head::after{top:70px;width:29px;height:37px}
-  .cust .body .head .hair{height:84px}
-  .cust .body .head .hair::after{left:24px;top:20px;width:41px;height:27px}
-  .cust .body .head .face{top:24px;font-size:74px}
+  .cust .body{width:165px;height:144px;border-radius:80px 80px 29px 29px}
+  .cust .body .collar{width:69px;height:35px;border-radius:0 0 38px 38px}
+  .cust .body .head{width:108px;height:113px;top:-74px;border-radius:50% 50% 46% 46%}
+  .cust .body .head::before,.cust .body .head::after{top:49px;width:20px;height:26px}
+  .cust .body .head .hair{height:59px}
+  .cust .body .head .hair::after{left:17px;top:14px;width:29px;height:19px}
+  .cust .body .head .face{top:17px;font-size:52px}
 
   /* ── ORDER CARD TO THE SIDE ─────────────────────────────────────────────
      The card sits BESIDE the figure (in-flow, see flex order rules above) so the
