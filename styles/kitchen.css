@@ -164,8 +164,8 @@
   /* montage plus grand */
   #montageRow{flex:1;align-items:stretch}
   #montageRow .plate{min-height:0;padding:8px 6px}
-  /* TRIPLED montage burger stack — tall, readable layers on the plate */
-  .stack span{font-size:66px;margin-top:-20px}
+  /* montage burger stack — compact : couches qui se chevauchent fort pour tenir dans l'assiette */
+  .stack span{font-size:52px;margin-top:-34px}
   /* fontaine plus grande : géré par le bloc .fountAsset */
   #fountain{flex:1}
   /* friteuse plus grande */

@@ -6,4 +6,4 @@ export const DRAG_THRESH=8;
 export const COMBO_WINDOW=4.5;           // s between serves to keep combo
 export const DEFAULT_UP={grill:1,fryer:1,friesCounter:1,montage:1,fountain:0,speed:0,chef:0,queue:0,patience:0,price:0,icetea:0,fanta:0,autoflip:0,noburn:0,autofry:0,steakCounter:0,autosteak:0,cupslots:1,autocap:0,autobun:0,autoplate:0,autocup:0};
 export const DEFAULT_STAFF={cook:0,server:0};
-export const DEFAULT_STOCK={steak:0,bun:0,fries:0,soda:0};
+export const DEFAULT_STOCK={steak:0,bun:0,fries:0,soda:0,tomato:0,salad:0,onion:0};
