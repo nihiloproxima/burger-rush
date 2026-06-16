@@ -4,33 +4,33 @@ import { ICONS } from "../assets/icons";
 import { sfx } from "../audio/audio";
 import { beginInteraction } from "../input/dnd";
 
-const VB_W = 460, VB_H = 230; // viewBox PAYSAGE de l'asset SVG (plancha large « Grill A »)
+const VB_W = 560, VB_H = 200; // viewBox PAYSAGE WIDE & SHALLOW de l'asset SVG (plancha large « Grill A »)
 
 // Construit l'illustration SVG du corps de la plancha pour N foyers (1..4).
-// « Grill A — Flat-Top Diner Griddle » version PAYSAGE : capot chrome large,
-// dosseret émaillé rouge en bandeau supérieur + plaque crème « Grill », surface
-// flat-top inox/chrome BROSSÉE LARGE (pas de poêle), liseré chrome, molettes
-// diner et un INTERRUPTEUR À BASCULE moulé dans la carrosserie (témoin lumineux).
+// « Grill A — Flat-Top Diner Griddle » version PAYSAGE LARGE & BASSE (~2.8:1) :
+// dosseret émaillé rouge en MINCE bandeau supérieur + plaque crème « Grill »,
+// surface flat-top inox/chrome BROSSÉE TRÈS LARGE (pas de poêle), liseré chrome,
+// petites molettes diner et un INTERRUPTEUR À BASCULE moulé dans la carrosserie.
 // Purement décoratif (aria-hidden, jamais de handler) ; les éléments de jeu sont
-// posés EN OVERLAY par-dessus. Le viewBox 460x230 (~2:1) remplit la largeur de
-// la colonne (comme le montage en dessous) sans bandes vides.
+// posés EN OVERLAY par-dessus. Le viewBox 560x200 (~2.8:1) remplit la largeur de
+// la colonne (comme le montage en dessous) tout en restant COURT en hauteur.
 function grillSvg(n:number):string{
-  // surface utile flat-top : LARGE, occupe la majeure partie de la largeur.
-  const surfX=40, surfY=78, surfW=380, surfH=86;
+  // surface utile flat-top : TRÈS LARGE et basse, occupe la majeure partie de la largeur.
+  const surfX=30, surfY=58, surfW=500, surfH=78;
   // griddle grain lines (horizontales) sur la surface utile
   let lines='';
-  for(let y=surfY+14; y<surfY+surfH-6; y+=18){
+  for(let y=surfY+14; y<surfY+surfH-6; y+=16){
     lines+=`<line x1="${surfX+8}" y1="${y}" x2="${surfX+surfW-8}" y2="${y}"/>`;
   }
-  // molettes de contrôle : N + 1 (au moins 3) réparties sur le bandeau de droite,
-  // sous la surface (l'interrupteur occupe la zone centrale via l'overlay).
+  // molettes de contrôle : N + 1 (au moins 3) réparties sur le bandeau bas à gauche,
+  // sous la surface (l'interrupteur occupe la zone droite via l'overlay).
   const knobN=Math.max(3,n);
   let knobs='';
-  const kx0=70, kx1=178;
+  const kx0=70, kx1=240;
   for(let i=0;i<knobN;i++){
     const cx = knobN===1 ? (kx0+kx1)/2 : kx0 + (kx1-kx0)*i/(knobN-1);
-    knobs+=`<circle cx="${cx.toFixed(1)}" cy="196" r="10" fill="url(#ga-knob)" stroke="#5e666d" stroke-width="1.5"/>`+
-      `<rect x="${(cx-1.5).toFixed(1)}" y="189" width="3" height="8" rx="1.5" fill="#b3242c"/>`;
+    knobs+=`<circle cx="${cx.toFixed(1)}" cy="168" r="9" fill="url(#ga-knob)" stroke="#5e666d" stroke-width="1.5"/>`+
+      `<rect x="${(cx-1.5).toFixed(1)}" y="162" width="3" height="7" rx="1.5" fill="#b3242c"/>`;
   }
   return `<svg class="grillArt" viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" focusable="false">
   <defs>
@@ -68,31 +68,31 @@ function grillSvg(n:number):string{
     </linearGradient>
   </defs>
 
-  <ellipse cx="230" cy="216" rx="216" ry="12" fill="url(#ga-shadow)"/>
+  <ellipse cx="280" cy="188" rx="264" ry="10" fill="url(#ga-shadow)"/>
 
-  <!-- ===== DOSSERET ÉMAILLÉ ROUGE (bandeau haut) + plaque crème « Grill » ===== -->
-  <rect x="20" y="8" width="420" height="40" rx="11" fill="url(#ga-red)" stroke="#7e1620" stroke-width="2"/>
-  <rect x="30" y="13" width="400" height="9" rx="4.5" fill="rgba(255,255,255,0.28)"/>
-  <rect x="184" y="13" width="92" height="30" rx="7" fill="url(#ga-cream)" stroke="#c9a85c" stroke-width="1.5"/>
-  <text x="230" y="35" text-anchor="middle" font-size="19" font-weight="800" fill="#b3242c"
+  <!-- ===== DOSSERET ÉMAILLÉ ROUGE (mince bandeau haut) + plaque crème « Grill » ===== -->
+  <rect x="16" y="6" width="528" height="28" rx="9" fill="url(#ga-red)" stroke="#7e1620" stroke-width="2"/>
+  <rect x="26" y="10" width="508" height="6" rx="3" fill="rgba(255,255,255,0.28)"/>
+  <rect x="234" y="9" width="92" height="22" rx="6" fill="url(#ga-cream)" stroke="#c9a85c" stroke-width="1.5"/>
+  <text x="280" y="26" text-anchor="middle" font-size="16" font-weight="800" fill="#b3242c"
         font-family="Georgia,'Times New Roman',serif" font-style="italic" letter-spacing="1">Grill</text>
 
-  <!-- ===== CORPS / CAPOT CHROME (large) ===== -->
-  <rect x="14" y="56" width="432" height="158" rx="16" fill="url(#ga-chrome)" stroke="#5e666d" stroke-width="2"/>
-  <rect x="26" y="64" width="6" height="142" rx="3" fill="rgba(255,255,255,0.7)"/>
-  <rect x="428" y="64" width="4" height="142" rx="2" fill="rgba(0,0,0,0.16)"/>
+  <!-- ===== CORPS / CAPOT CHROME (large & bas) ===== -->
+  <rect x="10" y="40" width="540" height="142" rx="14" fill="url(#ga-chrome)" stroke="#5e666d" stroke-width="2"/>
+  <rect x="22" y="48" width="6" height="126" rx="3" fill="rgba(255,255,255,0.7)"/>
+  <rect x="532" y="48" width="4" height="126" rx="2" fill="rgba(0,0,0,0.16)"/>
 
   <!-- ===== LISERÉ CHROME autour de la surface ===== -->
-  <rect x="${surfX-10}" y="${surfY-10}" width="${surfW+20}" height="${surfH+20}" rx="13" fill="url(#ga-rim)" stroke="#5e666d" stroke-width="1.5"/>
-  <!-- ===== SURFACE FLAT-TOP inox/chrome brossé LARGE (PAS de poêle) ===== -->
-  <rect x="${surfX}" y="${surfY}" width="${surfW}" height="${surfH}" rx="8" fill="url(#ga-surface)" stroke="#7f888f" stroke-width="1"/>
+  <rect x="${surfX-9}" y="${surfY-9}" width="${surfW+18}" height="${surfH+18}" rx="11" fill="url(#ga-rim)" stroke="#5e666d" stroke-width="1.5"/>
+  <!-- ===== SURFACE FLAT-TOP inox/chrome brossé TRÈS LARGE (PAS de poêle) ===== -->
+  <rect x="${surfX}" y="${surfY}" width="${surfW}" height="${surfH}" rx="7" fill="url(#ga-surface)" stroke="#7f888f" stroke-width="1"/>
   <!-- joints/grain de plancha (subtils) -->
   <g stroke="rgba(255,255,255,0.16)" stroke-width="1">${lines}</g>
   <!-- lustre poli statique -->
-  <ellipse cx="130" cy="100" rx="120" ry="22" fill="url(#ga-sheen)"/>
+  <ellipse cx="150" cy="80" rx="150" ry="18" fill="url(#ga-sheen)"/>
   <!-- voile de chaleur chaud (ne s'allume qu'avec .gril-on, via CSS) -->
   <g class="grillHeatSheen">
-    <rect x="${surfX}" y="${surfY}" width="${surfW}" height="${surfH}" rx="8"
+    <rect x="${surfX}" y="${surfY}" width="${surfW}" height="${surfH}" rx="7"
           fill="rgba(255,150,60,0.16)"/>
   </g>
 
@@ -100,8 +100,8 @@ function grillSvg(n:number):string{
   ${knobs}
 
   <!-- ===== PIEDS CHROME ===== -->
-  <rect x="44" y="214" width="16" height="12" rx="5" fill="url(#ga-chrome-v)" stroke="#5e666d"/>
-  <rect x="400" y="214" width="16" height="12" rx="5" fill="url(#ga-chrome-v)" stroke="#5e666d"/>
+  <rect x="40" y="182" width="16" height="10" rx="5" fill="url(#ga-chrome-v)" stroke="#5e666d"/>
+  <rect x="504" y="182" width="16" height="10" rx="5" fill="url(#ga-chrome-v)" stroke="#5e666d"/>
 </svg>`;
 }
 
