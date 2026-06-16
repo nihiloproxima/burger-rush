@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potager 2D — maquette</title>
+<style>
+  :root{
+    --ink:#3a2417;--ink-soft:#8a6f5c;
+    --red:#e8453c;--red-d:#c5342c;--yellow:#ffc83d;--yellow-d:#f2a900;
+    --green:#46c06b;--green-d:#33a456;
+    --wood1:#e6b15a;--wood2:#d79a44;--wood3:#c2862f;--wood-edge:#9c6420;
+    --crate:#caa46a;--crate-d:#a9824a;--crate-band:#8a6638;
+    --soil:#6b4a2e;--soil-d:#4e3420;--soil-l:#7e5836;
+    --inset-hi:inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(140% 100% at 50% 0%,#3a2a52,#1d1430);min-height:100vh;
+    display:flex;align-items:flex-start;justify-content:center;padding:22px;overflow-x:hidden}
+  .frame{width:980px;max-width:100%;border-radius:20px;overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);background:#ece3d6}
+  .note{color:#cdbfae;font-size:13px;text-align:center;margin:14px auto 0;max-width:900px;line-height:1.6}
+
+  /* ---- header plank ---- */
+  .topbar{display:flex;align-items:center;gap:12px;padding:12px 18px;
+    background:linear-gradient(180deg,var(--wood1),var(--wood3));
+    border-bottom:4px solid var(--wood-edge);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.25)}
+  .topbar h2{font-size:22px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25);letter-spacing:.5px}
+  .topbar .sub{color:#5b3c18;font-weight:bold;font-size:12px;opacity:.85}
+  .pill{margin-left:auto;background:linear-gradient(180deg,#fff,#ffe9b8);padding:7px 14px;border-radius:999px;
+    font-weight:bold;font-size:16px;color:#7a4e12;box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(0,0,0,.2)}
+
+  /* ---- the garden scene ---- */
+  .scene{position:relative;height:430px;overflow:hidden;
+    background:linear-gradient(180deg,#bfe6f2 0%,#d9f0ea 42%,#cdeec0 60%,#bfe1a8 62%,#a9d489 100%)}
+  .sun{position:absolute;top:24px;right:48px;width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,#fff3b0,#ffd23d 60%,#f9b417);
+    box-shadow:0 0 40px 12px rgba(255,210,80,.55)}
+  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.92;
+    box-shadow:0 6px 14px rgba(120,140,160,.25)}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .c1{top:42px;left:60px;width:120px;height:34px}
+  .c1::before{width:56px;height:56px;top:-26px;left:18px}
+  .c1::after{width:42px;height:42px;top:-18px;left:64px}
+  .c2{top:96px;left:300px;width:90px;height:26px;opacity:.8}
+  .c2::before{width:40px;height:40px;top:-18px;left:14px}
+  .c2::after{width:32px;height:32px;top:-12px;left:46px}
+  /* picket fence at the horizon */
+  .fence{position:absolute;left:0;right:0;top:150px;height:46px;display:flex;gap:10px;padding:0 24px;opacity:.95}
+  .fence i{flex:1;background:linear-gradient(180deg,#fbf1de,#e8d8bd);border:2px solid #cdb591;border-radius:5px 5px 0 0;
+    position:relative;box-shadow:0 2px 3px rgba(0,0,0,.12)}
+  .fence i::after{content:"";position:absolute;top:14px;left:-6px;right:-6px;height:7px;background:#e8d8bd;border:2px solid #cdb591;border-radius:3px}
+  /* dark earth strip the beds sit on */
+  .ground{position:absolute;left:0;right:0;bottom:0;height:210px;
+    background:linear-gradient(180deg,#a9d489 0,#8cbf6c 18%,#7d5a39 19%,#6b4a2e 100%)}
+
+  /* ---- garden beds row ---- */
+  .beds{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;gap:22px;padding:0 26px;z-index:2}
+  .bed{width:200px}
+  .plotbox{position:relative;height:120px;border-radius:14px;
+    background:linear-gradient(180deg,var(--soil-l),var(--soil) 45%,var(--soil-d));
+    border:5px solid var(--crate-d);
+    box-shadow:inset 0 6px 12px rgba(0,0,0,.35),inset 0 -3px 0 rgba(255,255,255,.06),0 8px 14px rgba(0,0,0,.28);
+    display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  /* soil furrow texture */
+  .plotbox::before{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;
+    background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.10) 22px 26px)}
+  /* wooden corner pegs */
+  .plotbox::after{content:"";position:absolute;top:-5px;left:-5px;right:-5px;height:8px;border-radius:6px;
+    background:repeating-linear-gradient(90deg,var(--crate) 0 14px,var(--crate-d) 14px 16px)}
+  .sign{margin-top:8px;text-align:center;font-weight:bold;font-size:13px;color:#5b3c18}
+
+  /* state pills + buttons */
+  .act{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:5;
+    border:none;border-radius:11px;padding:7px 14px;font-weight:bold;font-size:13px;color:#fff;cursor:pointer;
+    box-shadow:0 4px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+  .act.plant{background:linear-gradient(180deg,#9c6f43,#7c5430)}
+  .act.water{background:linear-gradient(180deg,#4ab2e8,#2e8fcf);box-shadow:0 4px 0 #2675ad,inset 0 1px 0 rgba(255,255,255,.45)}
+  .act.harvest{background:linear-gradient(180deg,#62d487,#33a456);box-shadow:0 4px 0 #2c8d49,inset 0 1px 0 rgba(255,255,255,.5);animation:bob 1.1s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
+  .status{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:bold;
+    color:#fff;background:rgba(0,0,0,.32);padding:3px 9px;border-radius:999px;white-space:nowrap}
+
+  /* ---- plants (CSS art) ---- */
+  .plant{position:relative;margin-bottom:26px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+  .stem{position:absolute;left:50%;bottom:0;width:6px;transform:translateX(-50%);
+    background:linear-gradient(180deg,#5aa54a,#3d7e35);border-radius:4px}
+  .leaf{position:absolute;width:26px;height:18px;background:linear-gradient(180deg,#6fc35a,#4d9b3f);border-radius:0 80% 0 80%;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+  .bush{width:74px;height:58px;border-radius:50% 50% 46% 46%;
+    background:radial-gradient(circle at 38% 32%,#7fce63,#4f9f40 70%);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 10px rgba(0,0,0,.18)}
+  .berry{position:absolute;width:20px;height:20px;border-radius:50%;
+    background:radial-gradient(circle at 36% 30%,#ff8a6a,#e8453c 65%,#c5342c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 3px rgba(0,0,0,.25)}
+  .sprout{width:30px;height:22px}
+  .sprout .leaf{width:18px;height:13px}
+  .ripe-glow{position:absolute;inset:-16px;border-radius:50%;z-index:-1;
+    background:radial-gradient(circle,rgba(255,224,130,.85),transparent 65%);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
+  .drop{position:absolute;color:#cdeeff;font-size:13px;animation:fall 1.4s linear infinite}
+  @keyframes fall{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+
+  /* ---- seed shelf (bottom appro bar) ---- */
+  .shelf{display:flex;align-items:center;gap:14px;padding:14px 20px;
+    background:linear-gradient(180deg,var(--crate),var(--crate-d));border-top:4px solid var(--crate-band)}
+  .shelf .label{font-weight:bold;color:#5b3c18;font-size:13px;margin-right:4px}
+  .seed{background:linear-gradient(180deg,#fff,#fff2d4);border:2px solid #e6c98b;border-radius:12px;
+    padding:8px 12px;font-weight:bold;font-size:14px;color:#6b4a16;cursor:pointer;display:flex;align-items:center;gap:7px;
+    box-shadow:0 3px 0 #d8b878,inset 0 1px 0 #fff}
+  .seed .price{background:var(--yellow);color:#7a4e12;border-radius:999px;padding:1px 8px;font-size:12px}
+  .waterall{margin-left:auto;background:linear-gradient(180deg,#4ab2e8,#2e8fcf);color:#fff;border:none;
+    border-radius:12px;padding:10px 16px;font-weight:bold;font-size:14px;cursor:pointer;
+    box-shadow:0 4px 0 #2675ad,inset 0 1px 0 rgba(255,255,255,.45)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="topbar">
+    <h2>🌱 Mon Potager</h2>
+    <span class="sub">Service 5 terminé — prépare le prochain</span>
+    <span class="pill">💰 240</span>
+  </div>
+
+  <div class="scene">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="fence"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ground"></div>
+
+    <div class="beds">
+      <!-- 1: empty -->
+      <div class="bed">
+        <div class="plotbox">
+          <button class="act plant">+ planter</button>
+        </div>
+        <div class="sign">Parcelle vide</div>
+      </div>
+
+      <!-- 2: sprout, needs water -->
+      <div class="bed">
+        <div class="plotbox">
+          <span class="status">tomate · jeune pousse</span>
+          <div class="plant sprout">
+            <div class="stem" style="height:18px"></div>
+            <div class="leaf" style="left:-2px;bottom:12px;transform:rotate(-20deg)"></div>
+            <div class="leaf" style="right:-2px;bottom:12px;transform:scaleX(-1) rotate(-20deg)"></div>
+          </div>
+          <button class="act water">💧 arroser</button>
+        </div>
+        <div class="sign">🍅 Tomate</div>
+      </div>
+
+      <!-- 3: growing, watered -->
+      <div class="bed">
+        <div class="plotbox">
+          <span class="status">salade · arrosée ✓</span>
+          <div class="drop" style="left:40%">💧</div>
+          <div class="drop" style="left:60%;animation-delay:.6s">💧</div>
+          <div class="plant">
+            <div class="stem" style="height:26px"></div>
+            <div class="bush" style="width:60px;height:46px;background:radial-gradient(circle at 40% 30%,#9bd97f,#5fae4a 70%)"></div>
+          </div>
+          <span class="status" style="top:auto;bottom:8px;background:rgba(0,0,0,.28)">prête dans 1 service</span>
+        </div>
+        <div class="sign">🥬 Salade</div>
+      </div>
+
+      <!-- 4: ripe, harvest -->
+      <div class="bed">
+        <div class="plotbox">
+          <span class="status" style="background:#e8453c">MÛR · ×3</span>
+          <div class="plant">
+            <div class="ripe-glow"></div>
+            <div class="stem" style="height:30px"></div>
+            <div class="bush"></div>
+            <div class="berry" style="left:8px;bottom:8px"></div>
+            <div class="berry" style="right:8px;bottom:14px"></div>
+            <div class="berry" style="left:50%;bottom:0;transform:translateX(-50%)"></div>
+          </div>
+          <button class="act harvest">🧺 récolter</button>
+        </div>
+        <div class="sign">🍅 Tomate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="shelf">
+    <span class="label">Graines :</span>
+    <button class="seed">🍅 Tomate <span class="price">4💰</span></button>
+    <button class="seed">🥬 Salade <span class="price">3💰</span></button>
+    <button class="seed">🧅 Oignon <span class="price">3💰</span></button>
+    <button class="waterall">💧 Tout arroser</button>
+  </div>
+</div>
+
+<p class="note">Maquette dans le style du jeu (palette bois/crème, ombres douces, boutons bombés, plants dessinés en CSS).<br>
+Les 4 parcelles montrent les 4 états : <b>vide</b> · <b>jeune pousse (à arroser)</b> · <b>arrosée (en attente)</b> · <b>mûre (à récolter)</b>.</p>
+</body>
+</html>
