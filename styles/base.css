@@ -16,8 +16,9 @@
   body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--ink);
     background:radial-gradient(140% 100% at 50% 0%,#3a2a52,#1d1430);
     display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;user-select:none}
-  #game{position:relative;display:flex;flex-direction:column;overflow:hidden;
-    width:100vw;height:100vh;height:100dvh;background:#ece3d6}
+  /* fixed design box (1600x900) scaled uniformly to fit any viewport — see fitGame() in main.ts */
+  #game{position:relative;display:flex;flex-direction:column;overflow:hidden;flex:0 0 auto;
+    width:1600px;height:900px;background:#ece3d6;transform-origin:center center}
 
   .pill{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.12));padding:6px 12px;border-radius:999px;
     font-weight:bold;font-size:14px;display:flex;align-items:center;gap:5px;white-space:nowrap;

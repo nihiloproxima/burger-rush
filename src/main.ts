@@ -50,3 +50,13 @@ updateMoney();
   dropTopping:(k,p)=>handleDrop({dragKind:k,source:{type:'bin'}},{kind:'montage',idx:p}),
   dropBurger:(p,cid)=>handleDrop({dragKind:'burger',source:{type:'montage',i:p},comp:compOf(getS().montage[p])},{kind:'cust',cid}),
   setLevel:n=>{G.level=n;}, setXp:n=>{G.xp=n;} };
+
+// ---- responsive : on met à l'échelle la boîte de design fixe (1600x900) pour
+//      remplir n'importe quel écran (uniforme, centrée par le flex du body, letterbox) ----
+function fitGame(){
+  const g=document.getElementById('game'); if(!g)return;
+  const s=Math.min(window.innerWidth/1600, window.innerHeight/900);
+  g.style.transform='scale('+s+')'; document.documentElement.style.setProperty('--gs', String(s));
+}
+fitGame();
+window.addEventListener('resize', fitGame);

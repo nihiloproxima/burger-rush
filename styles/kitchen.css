@@ -47,7 +47,7 @@
 
   /* (legacy .fountBody/.nozzle/.stream/.glass fountain body removed — see .fountAsset) */
 
-  .ghost{position:fixed;transform:translate(-50%,-50%);font-size:40px;pointer-events:none;z-index:999;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));will-change:left,top}
+  .ghost{position:fixed;transform:translate(-50%,-50%) scale(var(--gs,1));transform-origin:center;font-size:40px;pointer-events:none;z-index:999;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));will-change:left,top}
   .ghost .marks{top:-10px;font-size:16px;position:absolute;left:50%;transform:translateX(-50%)}
   /* objets plus gros sous le doigt pour les saisir/déposer plus facilement */
   .ghost-steak,.ghost-rawsteak{font-size:54px}
@@ -224,7 +224,7 @@
 
   /* --- LE MONTAGE : des ASSIETTES rondes blanches --- */
   #montageRow{justify-content:center;align-items:center;gap:20px}
-  #montageRow .plate{flex:0 0 auto!important;width:min(21vw,128px);height:min(21vw,128px);min-height:0!important;
+  #montageRow .plate{flex:0 0 auto!important;width:128px;height:128px;min-height:0!important;
     border-radius:50%!important;padding:0!important;position:relative;
     display:flex;align-items:center;justify-content:center;
     background:radial-gradient(circle at 42% 34%, #ffffff, #eef2f5 58%, #ccd5db)!important;
@@ -254,7 +254,7 @@
   #ingRail .bin .bs{top:-7px;right:-5px;font-size:11px}
   /* éléments un peu plus grands partout */
   /* (legacy #grillSlots .slot round-pan sizing removed — see .grillAsset) */
-  #montageRow .plate{width:min(22vw,134px)!important;height:min(22vw,134px)!important}
+  #montageRow .plate{width:134px!important;height:134px!important}
   /* (legacy fryer "cuve LARGE" + "2 GROS slots" blocks removed — see .fryAsset) */
   /* poste boisson : géré par le bloc .fountAsset (fin de fichier) */
 
@@ -756,7 +756,7 @@
     border:none;background:none;cursor:grab;touch-action:none;padding:0;
     filter:drop-shadow(0 4px 5px rgba(0,0,0,.3))}
   .fountAsset .cupSrc:active{transform:translateY(2px)}
-  .fountAsset .cupSrc .cupStack{display:block;line-height:0;font-size:clamp(58px,10vh,84px)}
+  .fountAsset .cupSrc .cupStack{display:block;line-height:0;font-size:84px}
   .fountAsset .cupSrc .cupStack svg{width:1em;height:1em}
   .fountAsset .cupSrc .srcLbl{font-size:9px;font-weight:800;letter-spacing:.3px;
     color:#fff;background:var(--r66-red);border-radius:6px;padding:1px 5px;
@@ -821,7 +821,7 @@
       radial-gradient(85% 55% at 50% 0%, rgba(255,255,255,.9), transparent 60%),
       linear-gradient(180deg,#e8eef2,#cdd8df 70%,#b7c3cb)}
   /* GOBELET bien grand et net dans chaque alcôve */
-  .fountAsset .cupRow .holder .cupwrap{font-size:clamp(64px,11vh,94px);
+  .fountAsset .cupRow .holder .cupwrap{font-size:92px;
     line-height:1;display:flex;align-items:center;justify-content:center;z-index:2;
     filter:drop-shadow(0 4px 6px rgba(20,30,40,.38))}
   /* GOBELET VIDE en attente de parfum : un peu grisé + invite « parfum ↑ » */
@@ -1086,7 +1086,7 @@
   /* LARGE ceramic plates — big drop targets that take real space */
   .montst #montageRow .plate{
     flex:0 0 auto !important;
-    width:min(100%, 26vw, 190px);height:auto;aspect-ratio:1/1;max-height:100%;
+    width:min(100%,190px);height:auto;aspect-ratio:1/1;max-height:100%;
     min-height:0 !important;border-radius:50% !important;padding:0 !important;
     position:relative;display:flex;align-items:center;justify-content:center;
     border:none !important;
